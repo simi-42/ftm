@@ -2726,6 +2726,15 @@
    "site_checked": "2026-11-27",
    "site": "quo.com",
    "last_ok": "2026-11-28"
+  },
+  "workday:havas|wd3|GroupExternalCareerSite": {
+   "company": "Havas",
+   "origin": "via Hidden Jobs",
+   "added": "2026-11-28",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-11-28",
+   "last_ok": "2026-11-28"
   }
  }
 }

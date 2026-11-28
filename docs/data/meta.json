@@ -1,13 +1,13 @@
 {
- "updated": "2026-11-28T05:19:08+00:00",
- "duration_s": 84,
+ "updated": "2026-11-28T17:04:38+00:00",
+ "duration_s": 56,
  "full": false,
  "counts": {
-  "open": 5285,
-  "new_today": 55,
-  "hu_yes": 134,
+  "open": 5319,
+  "new_today": 89,
+  "hu_yes": 137,
   "alerts": 0,
-  "closed_recent": 324
+  "closed_recent": 326
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 662,
+   "count": 686,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 18,
+   "count": 17,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 8,
+   "count": 9,
    "error": null,
    "note": null,
    "impact": false,
@@ -613,7 +613,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 30,
+   "count": 26,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 169,
+   "count": 172,
    "error": null,
    "note": null,
    "impact": true,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2246 pages, 4 design, 4 opened"
+   "via": "sitemap: 2223 pages, 4 design, 4 opened"
   },
   {
    "id": "impactroles",
@@ -883,14 +883,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://www.impactpool.org/search?q=designer",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "devex",
@@ -955,7 +955,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 2,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": true,
@@ -990,15 +990,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 403 Forbidden https://climate.jobs/",
    "note": null,
    "impact": true,
    "direct": "https://climate.jobs/",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "conservationcareers",
@@ -1062,15 +1062,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
-   "count": 1,
-   "error": null,
+   "ok": false,
+   "count": 0,
+   "error": "FetchError: 403 Forbidden https://nextbillion.net/jobs/",
    "note": null,
    "impact": true,
    "direct": "https://nextbillion.net/jobs/",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "impactinvestingcareers",
@@ -1494,15 +1494,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 403 Forbidden https://greenjobs.net/",
    "note": null,
    "impact": true,
    "direct": "https://greenjobs.net/",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "impactopportunity",
@@ -1603,13 +1603,13 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://nofluffjobs.com/hu/ux",
    "closed": false,
-   "why": "needs_js",
+   "why": "ok",
    "via": "page"
   },
   {
@@ -1657,7 +1657,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 16,
+   "count": 15,
    "error": null,
    "note": null,
    "impact": false,
@@ -1927,13 +1927,33 @@
   "on": true
  },
  "boards": {
-  "tracked": 202,
-  "ok": 196,
+  "tracked": 203,
+  "ok": 193,
   "failed": [
+   {
+    "key": "generic:https://zerowasteeurope.eu/join-us/donate/",
+    "company": "Zero Waste Europe",
+    "error": "FetchError: 403 Forbidden https://zerowasteeurope.eu/join-us/donate/"
+   },
+   {
+    "key": "generic:https://niok.hu/karrier/",
+    "company": "NIOK",
+    "error": "FetchError: 403 Forbidden https://niok.hu/karrier/"
+   },
    {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/orbisk/jobs"
+   },
+   {
+    "key": "generic:https://wwf.hu/karrier/",
+    "company": "WWF Hungary",
+    "error": "FetchError: 403 Forbidden https://wwf.hu/karrier/"
+   },
+   {
+    "key": "generic:https://ultinous.com/careers/",
+    "company": "Ultinous",
+    "error": "FetchError: 403 Forbidden https://ultinous.com/careers/"
    },
    {
     "key": "ashby:toggl",
@@ -1961,7 +1981,7 @@
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
    }
   ],
-  "discovered": 35
+  "discovered": 36
  },
  "companies": {
   "total": 480,
@@ -1969,10 +1989,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 15,
-  "results": 100,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 22,
+  "jobs": 0,
   "errors": 0
  },
  "llm": {
