@@ -1,13 +1,13 @@
 {
- "updated": "2026-11-29T05:25:31+00:00",
- "duration_s": 224,
+ "updated": "2026-11-29T17:04:59+00:00",
+ "duration_s": 48,
  "full": false,
  "counts": {
-  "open": 5291,
-  "new_today": 75,
-  "hu_yes": 141,
+  "open": 5293,
+  "new_today": 91,
+  "hu_yes": 132,
   "alerts": 0,
-  "closed_recent": 408
+  "closed_recent": 423
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 686,
+   "count": 683,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 14,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 23,
+   "count": 25,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 9,
+   "count": 8,
    "error": null,
    "note": null,
    "impact": false,
@@ -649,7 +649,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 2,
+   "count": 3,
    "error": null,
    "note": null,
    "impact": true,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 168,
+   "count": 171,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,14 +739,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 28,
+   "count": 29,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://4dayweek.io/remote-jobs/design",
    "closed": false,
    "why": "ok",
-   "via": "page links"
+   "via": "feed + page links"
   },
   {
    "id": "remoteclimate",
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2145 pages, 3 design, 3 opened"
+   "via": "sitemap: 2117 pages, 3 design, 3 opened"
   },
   {
    "id": "impactroles",
@@ -1231,7 +1231,7 @@
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "no_match",
+   "why": "unclear",
    "via": "feed"
   },
   {
@@ -1242,15 +1242,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: TimeoutError https://www.globaljobs.org/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://www.globaljobs.org/",
    "closed": false,
-   "why": "error",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "peacebuilding",
@@ -1603,13 +1603,13 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://nofluffjobs.com/hu/ux",
    "closed": false,
-   "why": "no_match",
+   "why": "ok",
    "via": "page"
   },
   {
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 18,
+   "count": 17,
    "error": null,
    "note": null,
    "impact": false,
@@ -1783,7 +1783,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 10,
+   "count": 11,
    "error": null,
    "note": null,
    "impact": false,
@@ -1928,7 +1928,7 @@
  },
  "boards": {
   "tracked": 204,
-  "ok": 198,
+  "ok": 197,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1974,10 +1974,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 15,
-  "results": 102,
-  "boards_found": 1,
-  "jobs": 23,
+  "queries": 0,
+  "results": 0,
+  "boards_found": 0,
+  "jobs": 0,
   "errors": 0
  },
  "llm": {
