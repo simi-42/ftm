@@ -1,13 +1,13 @@
 {
- "updated": "2026-11-28T18:21:43+00:00",
- "duration_s": 47,
+ "updated": "2026-11-29T05:25:31+00:00",
+ "duration_s": 224,
  "full": false,
  "counts": {
-  "open": 5323,
-  "new_today": 94,
-  "hu_yes": 131,
+  "open": 5291,
+  "new_today": 75,
+  "hu_yes": 141,
   "alerts": 0,
-  "closed_recent": 327
+  "closed_recent": 408
  },
  "sources": [
   {
@@ -145,7 +145,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 7,
+   "count": 6,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 17,
+   "count": 14,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 25,
+   "count": 23,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 172,
+   "count": 168,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,14 +739,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 29,
+   "count": 28,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://4dayweek.io/remote-jobs/design",
    "closed": false,
    "why": "ok",
-   "via": "feed + page links"
+   "via": "page links"
   },
   {
    "id": "remoteclimate",
@@ -829,14 +829,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 2,
+   "count": 1,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2220 pages, 4 design, 4 opened"
+   "via": "sitemap: 2145 pages, 3 design, 3 opened"
   },
   {
    "id": "impactroles",
@@ -1242,15 +1242,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: TimeoutError https://www.globaljobs.org/",
    "note": null,
    "impact": true,
    "direct": "https://www.globaljobs.org/",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "error",
+   "via": null
   },
   {
    "id": "peacebuilding",
@@ -1333,14 +1333,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 18,
+   "count": 17,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8452 pages, 29 design, 28 opened"
+   "via": "sitemap: 8471 pages, 28 design, 27 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1603,13 +1603,13 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://nofluffjobs.com/hu/ux",
    "closed": false,
-   "why": "ok",
+   "why": "no_match",
    "via": "page"
   },
   {
@@ -1657,7 +1657,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 15,
+   "count": 14,
    "error": null,
    "note": null,
    "impact": false,
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 19,
+   "count": 18,
    "error": null,
    "note": null,
    "impact": false,
@@ -1790,7 +1790,7 @@
    "direct": "https://anywhereroles.com/?q=product%20designer",
    "closed": false,
    "why": "ok",
-   "via": "page links"
+   "via": "feed + page links"
   },
   {
    "id": "anywhereroles-ux",
@@ -1801,14 +1801,14 @@
    "search": false,
    "adapter": "generic",
    "ok": true,
-   "count": 10,
+   "count": 11,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://anywhereroles.com/?q=ux%20designer",
    "closed": false,
    "why": "ok",
-   "via": "page links"
+   "via": "feed + page links"
   },
   {
    "id": "digic-pictures-is1j",
@@ -1884,51 +1884,51 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-11-27T14:30:03.844045+00:00",
+  "generated_at": "2026-11-28T14:30:03.092302+00:00",
   "ok": true,
-  "read": "2026-11-27",
-  "jobs": 5304,
-  "rows": 75975,
-  "seconds": 27,
+  "read": "2026-11-29",
+  "jobs": 5297,
+  "rows": 75823,
+  "seconds": 33,
   "sources": [
    "wttj",
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "ashby": 759,
-   "eures": 616,
-   "smartrecruiters": 458,
-   "workday": 409,
-   "greenhouse": 321,
-   "successfactors": 267,
-   "workable": 255,
-   "teamtailor": 193,
-   "oracle": 182,
-   "welcometothejungle": 170,
-   "lever": 145,
-   "wellfound": 134,
-   "phenom": 109,
-   "recruitee": 100,
-   "bamboohr": 99,
-   "personio": 98,
+   "ashby": 760,
+   "eures": 612,
+   "smartrecruiters": 460,
+   "workday": 408,
+   "greenhouse": 315,
+   "successfactors": 272,
+   "workable": 253,
+   "teamtailor": 189,
+   "oracle": 181,
+   "welcometothejungle": 174,
+   "lever": 151,
+   "wellfound": 133,
+   "phenom": 105,
    "zoho_recruit": 98,
-   "breezy": 79,
+   "bamboohr": 98,
+   "recruitee": 98,
+   "personio": 96,
    "manatal": 78,
-   "jazzhr": 63,
-   "eightfold": 53,
-   "join_com": 49,
+   "breezy": 78,
+   "jazzhr": 60,
+   "eightfold": 54,
+   "join_com": 50,
    "icims": 42,
-   "pinpoint": 37,
+   "pinpoint": 38,
    "jibe": 33
   },
-  "covered_boards": 70658,
+  "covered_boards": 70656,
   "skipped_boards": 216,
   "on": true
  },
  "boards": {
-  "tracked": 203,
-  "ok": 197,
+  "tracked": 204,
+  "ok": 198,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1959,9 +1959,14 @@
     "key": "teamtailor:tt",
     "company": "Oda",
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
+   },
+   {
+    "key": "teamtailor:na",
+    "company": "Hybrid",
+    "error": "FetchError: 404 Not Found https://na.teamtailor.com/jobs.rss"
    }
   ],
-  "discovered": 36
+  "discovered": 37
  },
  "companies": {
   "total": 480,
@@ -1969,10 +1974,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
-  "boards_found": 0,
-  "jobs": 0,
+  "queries": 15,
+  "results": 102,
+  "boards_found": 1,
+  "jobs": 23,
   "errors": 0
  },
  "llm": {

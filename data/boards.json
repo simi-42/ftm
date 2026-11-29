@@ -2402,20 +2402,12 @@
   }
  },
  "discovered": {
-  "workday:condenast|wd115|CondeCareers": {
-   "company": "Condenast",
-   "origin": "via Hidden Jobs",
-   "added": "2026-11-23",
-   "fails": 0,
-   "last_ok": "2026-11-28",
-   "site_checked": "2026-11-23"
-  },
   "ashby:vesoma": {
    "company": "Vesoma",
    "origin": "via Hidden Jobs",
    "added": "2026-11-23",
    "fails": 0,
-   "last_ok": "2026-11-28",
+   "last_ok": "2026-11-29",
    "site_checked": "2026-11-23",
    "site": "vesoma.com"
   },
@@ -2424,7 +2416,7 @@
    "origin": "via Hidden Jobs",
    "added": "2026-11-23",
    "fails": 0,
-   "last_ok": "2026-11-28",
+   "last_ok": "2026-11-29",
    "site_checked": "2026-11-23",
    "site": "letly.ai"
   },
@@ -2433,7 +2425,7 @@
    "origin": "via Hidden Jobs",
    "added": "2026-11-23",
    "fails": 0,
-   "last_ok": "2026-11-28",
+   "last_ok": "2026-11-29",
    "site_checked": "2026-11-23",
    "site": "jackandjill.ai"
   },
@@ -2442,7 +2434,7 @@
    "origin": "via Earlybird portfolio jobs",
    "added": "2026-11-23",
    "fails": 0,
-   "last_ok": "2026-11-28",
+   "last_ok": "2026-11-29",
    "site_checked": "2026-11-23",
    "site": "qd-st.com"
   },
@@ -2454,7 +2446,7 @@
    "tags": [],
    "site_checked": "2026-11-24",
    "site": "pensionbee.com",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "personio:headsquare-gmbh|com": {
    "company": "Headsquare",
@@ -2464,7 +2456,7 @@
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "headsquare.group",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "workable:trybe-2": {
    "company": "Trybe",
@@ -2473,7 +2465,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "recruitee:easypost": {
    "company": "EasyPost",
@@ -2482,7 +2474,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "recruitee:wellis1": {
    "company": "Wellis",
@@ -2491,7 +2483,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "workable:epignosis": {
    "company": "Epignosis",
@@ -2500,7 +2492,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "workday:heinz|wd1|KraftHeinz_Careers_UR": {
    "company": "Kraft Heinz UR",
@@ -2509,7 +2501,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "workable:valis": {
    "company": "Valis",
@@ -2518,7 +2510,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "teamtailor:hyphen": {
    "company": "Hyphen",
@@ -2528,7 +2520,7 @@
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "hyphenteam.com",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "personio:yatta|com": {
    "company": "Yatta",
@@ -2538,7 +2530,7 @@
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "yatta.de",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "workday:onepoint|wd3|WepointCA": {
    "company": "Onepoint",
@@ -2547,7 +2539,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "ashby:bsteuern": {
    "company": "b'steuern",
@@ -2557,7 +2549,7 @@
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "bsteuern.com",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "workable:critical-manufacturing": {
    "company": "Critical Manufacturing",
@@ -2567,7 +2559,7 @@
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "criticalmanufacturing.com",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "workday:zrg|wd3|jobs": {
    "company": "ZRG Partners",
@@ -2576,7 +2568,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "workable:raydar": {
    "company": "Raydar",
@@ -2585,7 +2577,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "recruitee:picqer": {
    "company": "Picqer",
@@ -2594,7 +2586,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "ashby:3ive": {
    "company": "3ive",
@@ -2604,7 +2596,7 @@
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "3ive.ai",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "teamtailor:homeexchange": {
    "company": "HomeExchange",
@@ -2614,7 +2606,7 @@
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "homeexchange.com",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "oracle:fa-ewdg-saasfaprod1.fa.ocs.oraclecloud.com|CX": {
    "company": "Cyncly",
@@ -2623,7 +2615,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "oracle:fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001": {
    "company": "Atruvia",
@@ -2632,7 +2624,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "oracle:fa-exhj-saasfaprod1.fa.ocs.oraclecloud.com|CX": {
    "company": "Virtuos",
@@ -2641,7 +2633,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "oracle:ebet.fa.em3.oraclecloud.com|CX": {
    "company": "Compare the Market",
@@ -2650,7 +2642,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "ashby:Zable": {
    "company": "Lendable",
@@ -2660,7 +2652,7 @@
    "tags": [],
    "site_checked": "2026-11-26",
    "site": "zable.co.uk",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "ashby:alpaca": {
    "company": "alpaca research",
@@ -2678,7 +2670,7 @@
    "tags": [],
    "site_checked": "2026-11-26",
    "site": "zable.co.uk",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "workday:quickbase|wd504|External": {
    "company": "Quickbase",
@@ -2687,7 +2679,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-27",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "teamtailor:unleash-amby": {
    "company": "Unleash",
@@ -2697,7 +2689,7 @@
    "tags": [],
    "site_checked": "2026-11-27",
    "site": "getunleash.io",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "recruitee:invisix": {
    "company": "Invisix",
@@ -2706,7 +2698,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-27",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "workable:multiplicaa": {
    "company": "Multiplicaa",
@@ -2715,7 +2707,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-27",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "ashby:quo": {
    "company": "Quo",
@@ -2725,7 +2717,7 @@
    "tags": [],
    "site_checked": "2026-11-27",
    "site": "quo.com",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
   },
   "workday:havas|wd3|GroupExternalCareerSite": {
    "company": "Havas",
@@ -2734,7 +2726,24 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-28",
-   "last_ok": "2026-11-28"
+   "last_ok": "2026-11-29"
+  },
+  "workable:friends-from-the-city": {
+   "company": "Friends From The City",
+   "origin": "search",
+   "added": "2026-11-29",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-11-29",
+   "last_ok": "2026-11-29"
+  },
+  "teamtailor:na": {
+   "company": "Hybrid",
+   "origin": "via UX Jobs",
+   "added": "2026-11-29",
+   "fails": 1,
+   "tags": [],
+   "site_checked": "2026-11-29"
   }
  }
 }
