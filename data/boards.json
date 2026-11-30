@@ -2462,10 +2462,10 @@
    "company": "Trybe",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-29"
+   "last_ok": "2026-11-30"
   },
   "recruitee:easypost": {
    "company": "EasyPost",
@@ -2489,10 +2489,10 @@
    "company": "Epignosis",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-29"
+   "last_ok": "2026-11-30"
   },
   "workday:heinz|wd1|KraftHeinz_Careers_UR": {
    "company": "Kraft Heinz UR",
@@ -2507,10 +2507,10 @@
    "company": "Valis",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-29"
+   "last_ok": "2026-11-30"
   },
   "teamtailor:hyphen": {
    "company": "Hyphen",
@@ -2555,11 +2555,11 @@
    "company": "Critical Manufacturing",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "criticalmanufacturing.com",
-   "last_ok": "2026-11-29"
+   "last_ok": "2026-11-30"
   },
   "workday:zrg|wd3|jobs": {
    "company": "ZRG Partners",
@@ -2574,10 +2574,10 @@
    "company": "Raydar",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-11-29"
+   "last_ok": "2026-11-30"
   },
   "recruitee:picqer": {
    "company": "Picqer",
@@ -2658,7 +2658,7 @@
    "company": "alpaca research",
    "origin": "via Hidden Jobs",
    "added": "2026-11-26",
-   "fails": 8,
+   "fails": 9,
    "tags": [],
    "site_checked": "2026-11-26"
   },
@@ -2704,10 +2704,10 @@
    "company": "Multiplicaa",
    "origin": "via UX Jobs",
    "added": "2026-11-27",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-27",
-   "last_ok": "2026-11-29"
+   "last_ok": "2026-11-30"
   },
   "ashby:quo": {
    "company": "Quo",
@@ -2732,16 +2732,16 @@
    "company": "Friends From The City",
    "origin": "search",
    "added": "2026-11-29",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-29",
-   "last_ok": "2026-11-29"
+   "last_ok": "2026-11-30"
   },
   "teamtailor:na": {
    "company": "Hybrid",
    "origin": "via UX Jobs",
    "added": "2026-11-29",
-   "fails": 3,
+   "fails": 4,
    "tags": [],
    "site_checked": "2026-11-29"
   },
@@ -2761,6 +2761,16 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-30",
+   "last_ok": "2026-11-30"
+  },
+  "ashby:re-cap": {
+   "company": "Remote",
+   "origin": "via UX Jobs",
+   "added": "2026-11-30",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-11-30",
+   "site": "re-cap.com",
    "last_ok": "2026-11-30"
   }
  }
