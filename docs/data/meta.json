@@ -1,13 +1,13 @@
 {
- "updated": "2026-11-30T17:23:48+00:00",
- "duration_s": 226,
- "full": true,
+ "updated": "2026-12-01T06:39:21+00:00",
+ "duration_s": 168,
+ "full": false,
  "counts": {
-  "open": 5753,
-  "new_today": 534,
-  "hu_yes": 164,
+  "open": 5773,
+  "new_today": 105,
+  "hu_yes": 169,
   "alerts": 0,
-  "closed_recent": 468
+  "closed_recent": 508
  },
  "sources": [
   {
@@ -145,7 +145,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 6,
+   "count": 5,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 17,
+   "count": 16,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 24,
+   "count": 22,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 7,
+   "count": 6,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 171,
+   "count": 168,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 29,
+   "count": 32,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2086 pages, 3 design, 3 opened"
+   "via": "sitemap: 2147 pages, 3 design, 3 opened"
   },
   {
    "id": "impactroles",
@@ -1026,15 +1026,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 429 Too Many Requests https://www.joshswaterjobs.com/",
    "note": null,
    "impact": true,
    "direct": "https://www.joshswaterjobs.com/",
    "closed": false,
-   "why": "no_match",
-   "via": "feed"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "thejobfeed",
@@ -1231,7 +1231,7 @@
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "unclear",
+   "why": "no_match",
    "via": "feed"
   },
   {
@@ -1333,14 +1333,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 17,
+   "count": 16,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8443 pages, 28 design, 27 opened"
+   "via": "sitemap: 8391 pages, 26 design, 26 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1603,13 +1603,13 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://nofluffjobs.com/hu/ux",
    "closed": false,
-   "why": "ok",
+   "why": "needs_js",
    "via": "page"
   },
   {
@@ -1657,7 +1657,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 14,
+   "count": 15,
    "error": null,
    "note": null,
    "impact": false,
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 15,
+   "count": 14,
    "error": null,
    "note": null,
    "impact": false,
@@ -1693,7 +1693,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 33,
+   "count": 34,
    "error": null,
    "note": null,
    "impact": false,
@@ -1783,14 +1783,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 10,
+   "count": 11,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://anywhereroles.com/?q=product%20designer",
    "closed": false,
    "why": "ok",
-   "via": "page links"
+   "via": "feed + page links"
   },
   {
    "id": "anywhereroles-ux",
@@ -1801,14 +1801,14 @@
    "search": false,
    "adapter": "generic",
    "ok": true,
-   "count": 10,
+   "count": 11,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://anywhereroles.com/?q=ux%20designer",
    "closed": false,
    "why": "ok",
-   "via": "page links"
+   "via": "feed + page links"
   },
   {
    "id": "digic-pictures-is1j",
@@ -1884,12 +1884,12 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-11-30T08:52:56.094013+00:00",
+  "generated_at": "2026-11-30T15:30:03.438503+00:00",
   "ok": true,
-  "read": "2026-11-30",
+  "read": "2026-12-01",
   "jobs": 5969,
-  "rows": 74634,
-  "seconds": 48,
+  "rows": 74491,
+  "seconds": 44,
   "sources": [
    "wttj",
    "wwr",
@@ -1897,8 +1897,8 @@
   ],
   "by_source": {
    "ashby": 760,
-   "builtin": 612,
-   "eures": 609,
+   "builtin": 617,
+   "eures": 602,
    "workday": 506,
    "smartrecruiters": 458,
    "greenhouse": 316,
@@ -1910,11 +1910,11 @@
    "lever": 150,
    "wellfound": 131,
    "phenom": 101,
-   "zoho_recruit": 98,
    "bamboohr": 98,
+   "zoho_recruit": 97,
    "recruitee": 97,
    "personio": 95,
-   "manatal": 78,
+   "manatal": 79,
    "breezy": 78,
    "jazzhr": 63,
    "eightfold": 53,
@@ -1927,8 +1927,8 @@
   "on": true
  },
  "boards": {
-  "tracked": 210,
-  "ok": 203,
+  "tracked": 211,
+  "ok": 205,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1961,17 +1961,12 @@
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
    },
    {
-    "key": "ashby:alpaca",
-    "company": "alpaca research",
-    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/alpaca?includeCompensation=true"
-   },
-   {
     "key": "teamtailor:na",
     "company": "Hybrid",
     "error": "FetchError: 404 Not Found https://na.teamtailor.com/jobs.rss"
    }
   ],
-  "discovered": 40
+  "discovered": 42
  },
  "companies": {
   "total": 480,
@@ -1979,10 +1974,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 29,
-  "results": 166,
+  "queries": 15,
+  "results": 98,
   "boards_found": 0,
-  "jobs": 35,
+  "jobs": 22,
   "errors": 0
  },
  "llm": {
