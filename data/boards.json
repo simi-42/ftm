@@ -2741,7 +2741,7 @@
    "company": "Hybrid",
    "origin": "via UX Jobs",
    "added": "2026-11-29",
-   "fails": 5,
+   "fails": 6,
    "tags": [],
    "site_checked": "2026-11-29"
   },
@@ -2784,6 +2784,15 @@
   },
   "personio:personio|com": {
    "company": "Personio",
+   "origin": "via UX Jobs",
+   "added": "2026-12-01",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-01",
+   "last_ok": "2026-12-01"
+  },
+  "workday:expedia|wd108|private": {
+   "company": "Workday",
    "origin": "via UX Jobs",
    "added": "2026-12-01",
    "fails": 0,

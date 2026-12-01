@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-01T06:39:21+00:00",
- "duration_s": 168,
+ "updated": "2026-12-01T18:16:17+00:00",
+ "duration_s": 125,
  "full": false,
  "counts": {
-  "open": 5773,
-  "new_today": 105,
-  "hu_yes": 169,
+  "open": 5780,
+  "new_today": 230,
+  "hu_yes": 165,
   "alerts": 0,
-  "closed_recent": 508
+  "closed_recent": 626
  },
  "sources": [
   {
@@ -253,13 +253,13 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://remoteok.com/api",
    "closed": false,
-   "why": "ok",
+   "why": "no_match",
    "via": null
   },
   {
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 16,
+   "count": 18,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 22,
+   "count": 21,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 16,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": false,
@@ -559,7 +559,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 26,
+   "count": 28,
    "error": null,
    "note": "Moved to careers.speedinvest.com",
    "impact": false,
@@ -595,7 +595,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 32,
+   "count": 34,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 168,
+   "count": 171,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 32,
+   "count": 33,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2147 pages, 3 design, 3 opened"
+   "via": "sitemap: 2185 pages, 3 design, 3 opened"
   },
   {
    "id": "impactroles",
@@ -1063,14 +1063,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://nextbillion.net/jobs/",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "impactinvestingcareers",
@@ -1153,7 +1153,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 2,
    "error": null,
    "note": null,
    "impact": true,
@@ -1609,7 +1609,7 @@
    "impact": false,
    "direct": "https://nofluffjobs.com/hu/ux",
    "closed": false,
-   "why": "needs_js",
+   "why": "no_match",
    "via": "page"
   },
   {
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 14,
+   "count": 19,
    "error": null,
    "note": null,
    "impact": false,
@@ -1747,7 +1747,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 10,
+   "count": 9,
    "error": null,
    "note": null,
    "impact": false,
@@ -1783,14 +1783,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 11,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://anywhereroles.com/?q=product%20designer",
    "closed": false,
    "why": "ok",
-   "via": "feed + page links"
+   "via": "page links"
   },
   {
    "id": "anywhereroles-ux",
@@ -1801,14 +1801,14 @@
    "search": false,
    "adapter": "generic",
    "ok": true,
-   "count": 11,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://anywhereroles.com/?q=ux%20designer",
    "closed": false,
    "why": "ok",
-   "via": "feed + page links"
+   "via": "page links"
   },
   {
    "id": "digic-pictures-is1j",
@@ -1884,51 +1884,51 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-11-30T15:30:03.438503+00:00",
+  "generated_at": "2026-12-01T14:30:03.258193+00:00",
   "ok": true,
   "read": "2026-12-01",
-  "jobs": 5969,
-  "rows": 74491,
-  "seconds": 44,
+  "jobs": 5938,
+  "rows": 74257,
+  "seconds": 39,
   "sources": [
    "wttj",
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "ashby": 760,
-   "builtin": 617,
-   "eures": 602,
-   "workday": 506,
-   "smartrecruiters": 458,
-   "greenhouse": 316,
-   "successfactors": 271,
-   "workable": 255,
-   "teamtailor": 191,
+   "ashby": 756,
+   "builtin": 633,
+   "eures": 606,
+   "workday": 502,
+   "smartrecruiters": 454,
+   "greenhouse": 308,
+   "successfactors": 266,
+   "workable": 253,
+   "teamtailor": 183,
    "oracle": 179,
-   "welcometothejungle": 153,
-   "lever": 150,
-   "wellfound": 131,
-   "phenom": 101,
-   "bamboohr": 98,
-   "zoho_recruit": 97,
-   "recruitee": 97,
-   "personio": 95,
+   "welcometothejungle": 159,
+   "lever": 157,
+   "wellfound": 132,
+   "recruitee": 98,
+   "phenom": 96,
+   "zoho_recruit": 96,
+   "bamboohr": 96,
+   "personio": 91,
    "manatal": 79,
-   "breezy": 78,
-   "jazzhr": 63,
-   "eightfold": 53,
-   "join_com": 52,
-   "icims": 41,
-   "pinpoint": 38
+   "breezy": 76,
+   "jazzhr": 60,
+   "eightfold": 52,
+   "join_com": 51,
+   "pinpoint": 36,
+   "jibe": 34
   },
   "covered_boards": 70656,
   "skipped_boards": 217,
   "on": true
  },
  "boards": {
-  "tracked": 211,
-  "ok": 205,
+  "tracked": 212,
+  "ok": 206,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1966,7 +1966,7 @@
     "error": "FetchError: 404 Not Found https://na.teamtailor.com/jobs.rss"
    }
   ],
-  "discovered": 42
+  "discovered": 43
  },
  "companies": {
   "total": 480,
@@ -1974,10 +1974,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 15,
-  "results": 98,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 22,
+  "jobs": 0,
   "errors": 0
  },
  "llm": {
