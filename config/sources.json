@@ -1100,6 +1100,16 @@
    "enabled": true,
    "search": true,
    "added": "2026-11-27"
+  },
+  {
+   "id": "ixdf-ek67",
+   "name": "IXDF",
+   "url": "https://ixdf.org",
+   "adapter": "auto",
+   "origin": "added by you",
+   "enabled": true,
+   "search": true,
+   "added": "2026-12-02"
   }
  ]
 }
