@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-01T18:16:17+00:00",
- "duration_s": 125,
+ "updated": "2026-12-02T06:25:31+00:00",
+ "duration_s": 160,
  "full": false,
  "counts": {
-  "open": 5780,
-  "new_today": 230,
-  "hu_yes": 165,
+  "open": 5794,
+  "new_today": 61,
+  "hu_yes": 156,
   "alerts": 0,
-  "closed_recent": 626
+  "closed_recent": 636
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 683,
+   "count": 591,
    "error": null,
    "note": null,
    "impact": false,
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 45,
+   "count": 44,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 18,
+   "count": 15,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 21,
+   "count": 18,
    "error": null,
    "note": null,
    "impact": false,
@@ -577,7 +577,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 24,
+   "count": 22,
    "error": null,
    "note": "Moved to talent.seedcamp.com",
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 171,
+   "count": 167,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 33,
+   "count": 34,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2185 pages, 3 design, 3 opened"
+   "via": "sitemap: 2181 pages, 3 design, 3 opened"
   },
   {
    "id": "impactroles",
@@ -1026,15 +1026,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 429 Too Many Requests https://www.joshswaterjobs.com/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://www.joshswaterjobs.com/",
    "closed": false,
-   "why": "blocked",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "thejobfeed",
@@ -1333,14 +1333,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 16,
+   "count": 13,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8391 pages, 26 design, 26 opened"
+   "via": "sitemap: 8377 pages, 23 design, 23 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 19,
+   "count": 17,
    "error": null,
    "note": null,
    "impact": false,
@@ -1693,7 +1693,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 34,
+   "count": 33,
    "error": null,
    "note": null,
    "impact": false,
@@ -1783,14 +1783,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 10,
+   "count": 12,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://anywhereroles.com/?q=product%20designer",
    "closed": false,
    "why": "ok",
-   "via": "page links"
+   "via": "feed + page links"
   },
   {
    "id": "anywhereroles-ux",
@@ -1801,14 +1801,14 @@
    "search": false,
    "adapter": "generic",
    "ok": true,
-   "count": 10,
+   "count": 12,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://anywhereroles.com/?q=ux%20designer",
    "closed": false,
    "why": "ok",
-   "via": "page links"
+   "via": "feed + page links"
   },
   {
    "id": "digic-pictures-is1j",
@@ -1927,7 +1927,7 @@
   "on": true
  },
  "boards": {
-  "tracked": 212,
+  "tracked": 214,
   "ok": 206,
   "failed": [
    {
@@ -1961,12 +1961,17 @@
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
    },
    {
-    "key": "teamtailor:na",
-    "company": "Hybrid",
-    "error": "FetchError: 404 Not Found https://na.teamtailor.com/jobs.rss"
+    "key": "greenhouse-eu:finom",
+    "company": "Finom",
+    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/finom/jobs"
+   },
+   {
+    "key": "greenhouse-eu:larkinlanefilmsbudapest",
+    "company": "Larkin Lane Films Budapest Kft.",
+    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/larkinlanefilmsbudapest/jobs"
    }
   ],
-  "discovered": 43
+  "discovered": 46
  },
  "companies": {
   "total": 480,
@@ -1974,10 +1979,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 15,
+  "results": 95,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 19,
   "errors": 0
  },
  "llm": {
