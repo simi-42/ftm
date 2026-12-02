@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T06:25:31+00:00",
- "duration_s": 160,
+ "updated": "2026-12-02T09:05:37+00:00",
+ "duration_s": 84,
  "full": false,
  "counts": {
-  "open": 5794,
-  "new_today": 61,
+  "open": 5783,
+  "new_today": 68,
   "hu_yes": 156,
   "alerts": 0,
-  "closed_recent": 636
+  "closed_recent": 661
  },
  "sources": [
   {
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 44,
+   "count": 43,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 15,
+   "count": 18,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 18,
+   "count": 19,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2181 pages, 3 design, 3 opened"
+   "via": "sitemap: 2162 pages, 3 design, 3 opened"
   },
   {
    "id": "impactroles",
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 17,
+   "count": 15,
    "error": null,
    "note": null,
    "impact": false,
@@ -1783,7 +1783,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 12,
+   "count": 11,
    "error": null,
    "note": null,
    "impact": false,
@@ -1801,7 +1801,7 @@
    "search": false,
    "adapter": "generic",
    "ok": true,
-   "count": 12,
+   "count": 11,
    "error": null,
    "note": null,
    "impact": false,
@@ -1881,6 +1881,24 @@
    "closed": false,
    "why": "needs_js",
    "via": "page"
+  },
+  {
+   "id": "ixdf-ek67",
+   "name": "IXDF",
+   "url": "https://ixdf.org",
+   "origin": "added by you",
+   "enabled": true,
+   "search": true,
+   "adapter": "generic",
+   "ok": true,
+   "count": 8,
+   "error": null,
+   "note": null,
+   "impact": false,
+   "direct": "https://ixdf.org",
+   "closed": false,
+   "why": "ok",
+   "via": "feed + page links"
   }
  ],
  "stapply": {
@@ -1979,10 +1997,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 15,
-  "results": 95,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 19,
+  "jobs": 0,
   "errors": 0
  },
  "llm": {
