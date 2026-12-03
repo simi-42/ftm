@@ -2804,7 +2804,7 @@
    "company": "Finom",
    "origin": "via Hidden Jobs",
    "added": "2026-12-02",
-   "fails": 4,
+   "fails": 5,
    "tags": [],
    "site_checked": "2026-12-02",
    "site": "finom.co"
@@ -2822,9 +2822,65 @@
    "company": "Larkin Lane Films Budapest Kft.",
    "origin": "via Hidden Jobs",
    "added": "2026-12-02",
-   "fails": 4,
+   "fails": 5,
    "tags": [],
    "site_checked": "2026-12-02"
+  },
+  "workable:mindwave-1": {
+   "company": "MindWave",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-03",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-03",
+   "last_ok": "2026-12-03"
+  },
+  "greenhouse-eu:skdse": {
+   "company": "Skdse",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-03",
+   "fails": 1,
+   "tags": [],
+   "site_checked": "2026-12-03"
+  },
+  "ashby:Payward": {
+   "company": "Payward",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-03",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-03",
+   "site": "payward.com",
+   "last_ok": "2026-12-03"
+  },
+  "ashby:refractal": {
+   "company": "Refractal",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-03",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-03",
+   "site": "refractal-ai.com",
+   "last_ok": "2026-12-03"
+  },
+  "ashby:cypress-labs": {
+   "company": "Cypress Labs",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-03",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-03",
+   "site": "workwithcypress.com",
+   "last_ok": "2026-12-03"
+  },
+  "oracle:eeho.fa.us2.oraclecloud.com|jobearch": {
+   "company": "OPOWER",
+   "origin": "via Accel portfolio jobs",
+   "added": "2026-12-03",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-03",
+   "last_ok": "2026-12-03"
   }
  }
 }

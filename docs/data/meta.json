@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-03T06:42:46+00:00",
- "duration_s": 148,
+ "updated": "2026-12-03T18:17:04+00:00",
+ "duration_s": 155,
  "full": false,
  "counts": {
-  "open": 5648,
-  "new_today": 34,
-  "hu_yes": 148,
+  "open": 5728,
+  "new_today": 194,
+  "hu_yes": 165,
   "alerts": 0,
-  "closed_recent": 797
+  "closed_recent": 875
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 591,
+   "count": 588,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 20,
+   "count": 19,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 15,
+   "count": 14,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 7,
+   "count": 8,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 20,
+   "count": 22,
    "error": null,
    "note": null,
    "impact": false,
@@ -487,7 +487,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 16,
+   "count": 18,
    "error": null,
    "note": null,
    "impact": true,
@@ -577,7 +577,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 20,
+   "count": 24,
    "error": null,
    "note": "Moved to talent.seedcamp.com",
    "impact": false,
@@ -595,7 +595,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 34,
+   "count": 30,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 160,
+   "count": 167,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 36,
+   "count": 35,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2153 pages, 3 design, 3 opened"
+   "via": "sitemap: 2164 pages, 3 design, 3 opened"
   },
   {
    "id": "impactroles",
@@ -883,14 +883,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 0,
+   "count": 2,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://www.impactpool.org/search?q=designer",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "ok",
+   "via": "page links"
   },
   {
    "id": "devex",
@@ -1303,7 +1303,7 @@
    "impact": true,
    "direct": "https://myimpact.work/en/home",
    "closed": false,
-   "why": "unclear",
+   "why": "no_match",
    "via": "page"
   },
   {
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 16,
+   "count": 19,
    "error": null,
    "note": null,
    "impact": false,
@@ -1747,7 +1747,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 9,
+   "count": 7,
    "error": null,
    "note": null,
    "impact": false,
@@ -1783,14 +1783,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 10,
+   "count": 11,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://anywhereroles.com/?q=product%20designer",
    "closed": false,
    "why": "ok",
-   "via": "page links"
+   "via": "feed + page links"
   },
   {
    "id": "anywhereroles-ux",
@@ -1801,14 +1801,14 @@
    "search": false,
    "adapter": "generic",
    "ok": true,
-   "count": 10,
+   "count": 11,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://anywhereroles.com/?q=ux%20designer",
    "closed": false,
    "why": "ok",
-   "via": "page links"
+   "via": "feed + page links"
   },
   {
    "id": "digic-pictures-is1j",
@@ -1891,7 +1891,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 8,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": false,
@@ -1902,51 +1902,51 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-02T14:30:04.170854+00:00",
+  "generated_at": "2026-12-03T14:30:03.832087+00:00",
   "ok": true,
-  "read": "2026-12-02",
-  "jobs": 5951,
-  "rows": 74285,
-  "seconds": 46,
+  "read": "2026-12-03",
+  "jobs": 5987,
+  "rows": 74349,
+  "seconds": 49,
   "sources": [
    "wttj",
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "ashby": 753,
-   "eures": 624,
-   "builtin": 620,
-   "workday": 509,
-   "smartrecruiters": 456,
-   "greenhouse": 308,
-   "successfactors": 261,
-   "workable": 254,
-   "lever": 181,
-   "oracle": 177,
-   "teamtailor": 177,
-   "welcometothejungle": 153,
-   "wellfound": 126,
-   "recruitee": 99,
-   "phenom": 97,
-   "bamboohr": 97,
-   "zoho_recruit": 92,
+   "ashby": 756,
+   "builtin": 627,
+   "eures": 626,
+   "workday": 512,
+   "smartrecruiters": 460,
+   "greenhouse": 307,
+   "successfactors": 264,
+   "workable": 259,
+   "lever": 205,
+   "teamtailor": 178,
+   "oracle": 175,
+   "welcometothejungle": 145,
+   "wellfound": 129,
+   "recruitee": 100,
+   "phenom": 99,
+   "bamboohr": 95,
    "personio": 91,
+   "zoho_recruit": 91,
    "manatal": 82,
-   "breezy": 76,
+   "breezy": 77,
    "jazzhr": 60,
    "eightfold": 55,
-   "join_com": 51,
-   "pinpoint": 36,
-   "jibe": 33
+   "join_com": 47,
+   "pinpoint": 37,
+   "amazon": 32
   },
-  "covered_boards": 70656,
+  "covered_boards": 70655,
   "skipped_boards": 217,
   "on": true
  },
  "boards": {
-  "tracked": 214,
-  "ok": 206,
+  "tracked": 220,
+  "ok": 212,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1987,9 +1987,14 @@
     "key": "greenhouse-eu:larkinlanefilmsbudapest",
     "company": "Larkin Lane Films Budapest Kft.",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/larkinlanefilmsbudapest/jobs"
+   },
+   {
+    "key": "greenhouse-eu:skdse",
+    "company": "Skdse",
+    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/skdse/jobs"
    }
   ],
-  "discovered": 46
+  "discovered": 52
  },
  "companies": {
   "total": 480,
@@ -1997,10 +2002,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 15,
-  "results": 94,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 18,
+  "jobs": 0,
   "errors": 0
  },
  "llm": {
