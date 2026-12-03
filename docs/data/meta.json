@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T18:11:00+00:00",
- "duration_s": 196,
+ "updated": "2026-12-03T06:42:46+00:00",
+ "duration_s": 148,
  "full": false,
  "counts": {
-  "open": 5818,
-  "new_today": 200,
-  "hu_yes": 167,
+  "open": 5648,
+  "new_today": 34,
+  "hu_yes": 148,
   "alerts": 0,
-  "closed_recent": 767
+  "closed_recent": 797
  },
  "sources": [
   {
@@ -253,13 +253,13 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://remoteok.com/api",
    "closed": false,
-   "why": "no_match",
+   "why": "ok",
    "via": null
   },
   {
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 16,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 20,
+   "count": 15,
    "error": null,
    "note": null,
    "impact": false,
@@ -342,14 +342,14 @@
    "enabled": true,
    "search": false,
    "adapter": "rss",
-   "ok": false,
-   "count": 0,
-   "error": "FetchError: 403 Forbidden https://jobspresso.co/?feed=job_feed&search_keywords=designer",
+   "ok": true,
+   "count": 7,
+   "error": null,
    "note": null,
    "impact": false,
    "direct": "https://jobspresso.co/?feed=job_feed&search_keywords=designer",
    "closed": false,
-   "why": "blocked",
+   "why": "ok",
    "via": null
   },
   {
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 163,
+   "count": 160,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 33,
+   "count": 36,
    "error": null,
    "note": null,
    "impact": false,
@@ -775,14 +775,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://goodjobs.eu/jobs?query=designer",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "ok",
+   "via": "page links"
   },
   {
    "id": "ycjobs",
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2167 pages, 3 design, 3 opened"
+   "via": "sitemap: 2153 pages, 3 design, 3 opened"
   },
   {
    "id": "impactroles",
@@ -936,15 +936,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 403 Forbidden https://unjobs.org/search/designer",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://unjobs.org/search/designer",
    "closed": false,
-   "why": "blocked",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "devnetjobs",
@@ -1026,15 +1026,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 429 Too Many Requests https://www.joshswaterjobs.com/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://www.joshswaterjobs.com/",
    "closed": false,
-   "why": "blocked",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "thejobfeed",
@@ -1303,7 +1303,7 @@
    "impact": true,
    "direct": "https://myimpact.work/en/home",
    "closed": false,
-   "why": "no_match",
+   "why": "unclear",
    "via": "page"
   },
   {
@@ -1333,14 +1333,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 13,
+   "count": 16,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8377 pages, 23 design, 23 opened"
+   "via": "sitemap: 8369 pages, 26 design, 26 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1404,15 +1404,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: URLError https://www.hacesfalta.org/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://www.hacesfalta.org/",
    "closed": false,
-   "why": "error",
-   "via": null
+   "why": "needs_js",
+   "via": "page"
   },
   {
    "id": "nachhaltigejobs",
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 17,
+   "count": 16,
    "error": null,
    "note": null,
    "impact": false,
@@ -1693,7 +1693,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 32,
+   "count": 33,
    "error": null,
    "note": null,
    "impact": false,
@@ -1946,7 +1946,7 @@
  },
  "boards": {
   "tracked": 214,
-  "ok": 207,
+  "ok": 206,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1997,10 +1997,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 15,
+  "results": 94,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 18,
   "errors": 0
  },
  "llm": {
