@@ -2839,7 +2839,7 @@
    "company": "Skdse",
    "origin": "via Hidden Jobs",
    "added": "2026-12-03",
-   "fails": 2,
+   "fails": 3,
    "tags": [],
    "site_checked": "2026-12-03"
   },
@@ -2899,6 +2899,24 @@
    "tags": [],
    "site_checked": "2026-12-04",
    "site": "teamtailor-cdn.com",
+   "last_ok": "2026-12-04"
+  },
+  "workable:amplus": {
+   "company": "AMPLUS Technologies",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-04",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-04",
+   "last_ok": "2026-12-04"
+  },
+  "workable:quantumloopai": {
+   "company": "QuantumLoopAI",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-04",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-04",
    "last_ok": "2026-12-04"
   }
  }

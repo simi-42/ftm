@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-04T05:32:30+00:00",
- "duration_s": 195,
+ "updated": "2026-12-04T17:21:01+00:00",
+ "duration_s": 113,
  "full": false,
  "counts": {
-  "open": 5684,
-  "new_today": 53,
-  "hu_yes": 159,
+  "open": 5746,
+  "new_today": 118,
+  "hu_yes": 157,
   "alerts": 0,
-  "closed_recent": 904
+  "closed_recent": 906
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 588,
+   "count": 595,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 20,
+   "count": 24,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 13,
+   "count": 15,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 9,
+   "count": 8,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 22,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": false,
@@ -487,7 +487,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 18,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": true,
@@ -613,7 +613,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 26,
+   "count": 24,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 159,
+   "count": 164,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 35,
+   "count": 33,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2164 pages, 3 design, 3 opened"
+   "via": "sitemap: 2169 pages, 3 design, 3 opened"
   },
   {
    "id": "impactroles",
@@ -1224,15 +1224,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: URLError https://www.humanrightscareers.com/jobs/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "error",
-   "via": null
+   "why": "no_match",
+   "via": "feed"
   },
   {
    "id": "globaljobs",
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 23,
+   "count": 21,
    "error": null,
    "note": null,
    "impact": false,
@@ -1693,7 +1693,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 34,
+   "count": 32,
    "error": null,
    "note": null,
    "impact": false,
@@ -1783,14 +1783,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 11,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://anywhereroles.com/?q=product%20designer",
    "closed": false,
    "why": "ok",
-   "via": "feed + page links"
+   "via": "page links"
   },
   {
    "id": "anywhereroles-ux",
@@ -1801,14 +1801,14 @@
    "search": false,
    "adapter": "generic",
    "ok": true,
-   "count": 11,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://anywhereroles.com/?q=ux%20designer",
    "closed": false,
    "why": "ok",
-   "via": "feed + page links"
+   "via": "page links"
   },
   {
    "id": "digic-pictures-is1j",
@@ -1946,7 +1946,7 @@
  },
  "boards": {
   "tracked": 222,
-  "ok": 213,
+  "ok": 215,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1979,22 +1979,12 @@
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
    },
    {
-    "key": "greenhouse-eu:finom",
-    "company": "Finom",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/finom/jobs"
-   },
-   {
-    "key": "greenhouse-eu:larkinlanefilmsbudapest",
-    "company": "Larkin Lane Films Budapest Kft.",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/larkinlanefilmsbudapest/jobs"
-   },
-   {
     "key": "greenhouse-eu:skdse",
     "company": "Skdse",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/skdse/jobs"
    }
   ],
-  "discovered": 54
+  "discovered": 56
  },
  "companies": {
   "total": 480,
@@ -2002,10 +1992,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 15,
-  "results": 101,
-  "boards_found": 1,
-  "jobs": 20,
+  "queries": 0,
+  "results": 0,
+  "boards_found": 0,
+  "jobs": 0,
   "errors": 0
  },
  "llm": {
