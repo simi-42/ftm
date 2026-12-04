@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-03T18:17:04+00:00",
- "duration_s": 155,
+ "updated": "2026-12-04T05:32:30+00:00",
+ "duration_s": 195,
  "full": false,
  "counts": {
-  "open": 5728,
-  "new_today": 194,
-  "hu_yes": 165,
+  "open": 5684,
+  "new_today": 53,
+  "hu_yes": 159,
   "alerts": 0,
-  "closed_recent": 875
+  "closed_recent": 904
  },
  "sources": [
   {
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 43,
+   "count": 45,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 19,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 14,
+   "count": 13,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 8,
+   "count": 9,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 167,
+   "count": 159,
    "error": null,
    "note": null,
    "impact": true,
@@ -1224,15 +1224,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: URLError https://www.humanrightscareers.com/jobs/",
    "note": null,
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "no_match",
-   "via": "feed"
+   "why": "error",
+   "via": null
   },
   {
    "id": "globaljobs",
@@ -1303,7 +1303,7 @@
    "impact": true,
    "direct": "https://myimpact.work/en/home",
    "closed": false,
-   "why": "no_match",
+   "why": "unclear",
    "via": "page"
   },
   {
@@ -1340,7 +1340,7 @@
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8369 pages, 26 design, 26 opened"
+   "via": "sitemap: 8381 pages, 30 design, 30 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 19,
+   "count": 23,
    "error": null,
    "note": null,
    "impact": false,
@@ -1693,7 +1693,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 33,
+   "count": 34,
    "error": null,
    "note": null,
    "impact": false,
@@ -1940,13 +1940,13 @@
    "pinpoint": 37,
    "amazon": 32
   },
-  "covered_boards": 70655,
+  "covered_boards": 70610,
   "skipped_boards": 217,
   "on": true
  },
  "boards": {
-  "tracked": 220,
-  "ok": 212,
+  "tracked": 222,
+  "ok": 213,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1994,7 +1994,7 @@
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/skdse/jobs"
    }
   ],
-  "discovered": 52
+  "discovered": 54
  },
  "companies": {
   "total": 480,
@@ -2002,10 +2002,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
-  "boards_found": 0,
-  "jobs": 0,
+  "queries": 15,
+  "results": 101,
+  "boards_found": 1,
+  "jobs": 20,
   "errors": 0
  },
  "llm": {
