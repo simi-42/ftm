@@ -2839,7 +2839,7 @@
    "company": "Skdse",
    "origin": "via Hidden Jobs",
    "added": "2026-12-03",
-   "fails": 4,
+   "fails": 5,
    "tags": [],
    "site_checked": "2026-12-03"
   },
@@ -2922,6 +2922,15 @@
   "workable:little-journey": {
    "company": "Little Journey",
    "origin": "search",
+   "added": "2026-12-05",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-05",
+   "last_ok": "2026-12-05"
+  },
+  "ashby:verda": {
+   "company": "Verda",
+   "origin": "via Hidden Jobs",
    "added": "2026-12-05",
    "fails": 0,
    "tags": [],

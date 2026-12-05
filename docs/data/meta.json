@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T05:23:39+00:00",
- "duration_s": 242,
+ "updated": "2026-12-05T17:08:46+00:00",
+ "duration_s": 166,
  "full": false,
  "counts": {
-  "open": 5716,
-  "new_today": 149,
-  "hu_yes": 166,
+  "open": 5742,
+  "new_today": 192,
+  "hu_yes": 157,
   "alerts": 0,
-  "closed_recent": 1051
+  "closed_recent": 1067
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 595,
+   "count": 601,
    "error": null,
    "note": null,
    "impact": false,
@@ -253,13 +253,13 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://remoteok.com/api",
    "closed": false,
-   "why": "no_match",
+   "why": "ok",
    "via": null
   },
   {
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 30,
+   "count": 26,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 14,
+   "count": 19,
    "error": null,
    "note": null,
    "impact": false,
@@ -559,7 +559,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 28,
+   "count": 30,
    "error": null,
    "note": "Moved to careers.speedinvest.com",
    "impact": false,
@@ -595,13 +595,13 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 0,
+   "count": 30,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://jobs.pointnine.com/jobs?q=designer",
    "closed": false,
-   "why": "no_match",
+   "why": "ok",
    "via": null
   },
   {
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 161,
+   "count": 166,
    "error": null,
    "note": null,
    "impact": true,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2205 pages, 3 design, 3 opened"
+   "via": "sitemap: 2176 pages, 3 design, 3 opened"
   },
   {
    "id": "impactroles",
@@ -1404,15 +1404,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: URLError https://www.hacesfalta.org/",
    "note": null,
    "impact": true,
    "direct": "https://www.hacesfalta.org/",
    "closed": false,
-   "why": "needs_js",
-   "via": "page"
+   "why": "error",
+   "via": null
   },
   {
    "id": "nachhaltigejobs",
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 12,
+   "count": 19,
    "error": null,
    "note": null,
    "impact": false,
@@ -1693,7 +1693,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 33,
+   "count": 32,
    "error": null,
    "note": null,
    "impact": false,
@@ -1945,7 +1945,7 @@
   "on": true
  },
  "boards": {
-  "tracked": 223,
+  "tracked": 224,
   "ok": 217,
   "failed": [
    {
@@ -1984,7 +1984,7 @@
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/skdse/jobs"
    }
   ],
-  "discovered": 57
+  "discovered": 58
  },
  "companies": {
   "total": 480,
@@ -1992,10 +1992,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 15,
-  "results": 101,
-  "boards_found": 1,
-  "jobs": 23,
+  "queries": 0,
+  "results": 0,
+  "boards_found": 0,
+  "jobs": 0,
   "errors": 0
  },
  "llm": {
