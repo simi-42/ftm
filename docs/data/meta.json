@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-04T17:21:01+00:00",
- "duration_s": 113,
+ "updated": "2026-12-05T05:23:39+00:00",
+ "duration_s": 242,
  "full": false,
  "counts": {
-  "open": 5746,
-  "new_today": 118,
-  "hu_yes": 157,
+  "open": 5716,
+  "new_today": 149,
+  "hu_yes": 166,
   "alerts": 0,
-  "closed_recent": 906
+  "closed_recent": 1051
  },
  "sources": [
   {
@@ -253,13 +253,13 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://remoteok.com/api",
    "closed": false,
-   "why": "ok",
+   "why": "no_match",
    "via": null
   },
   {
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 24,
+   "count": 30,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 15,
+   "count": 14,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 8,
+   "count": 7,
    "error": null,
    "note": null,
    "impact": false,
@@ -595,13 +595,13 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 30,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://jobs.pointnine.com/jobs?q=designer",
    "closed": false,
-   "why": "ok",
+   "why": "no_match",
    "via": null
   },
   {
@@ -649,7 +649,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 3,
+   "count": 4,
    "error": null,
    "note": null,
    "impact": true,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 164,
+   "count": 161,
    "error": null,
    "note": null,
    "impact": true,
@@ -746,7 +746,7 @@
    "direct": "https://4dayweek.io/remote-jobs/design",
    "closed": false,
    "why": "ok",
-   "via": "feed + page links"
+   "via": "page links"
   },
   {
    "id": "remoteclimate",
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2169 pages, 3 design, 3 opened"
+   "via": "sitemap: 2205 pages, 3 design, 3 opened"
   },
   {
    "id": "impactroles",
@@ -1303,7 +1303,7 @@
    "impact": true,
    "direct": "https://myimpact.work/en/home",
    "closed": false,
-   "why": "unclear",
+   "why": "no_match",
    "via": "page"
   },
   {
@@ -1333,14 +1333,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 16,
+   "count": 13,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8381 pages, 30 design, 30 opened"
+   "via": "sitemap: 8384 pages, 27 design, 27 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 21,
+   "count": 12,
    "error": null,
    "note": null,
    "impact": false,
@@ -1693,7 +1693,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 32,
+   "count": 33,
    "error": null,
    "note": null,
    "impact": false,
@@ -1902,51 +1902,51 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-03T14:30:03.832087+00:00",
+  "generated_at": "2026-12-04T14:30:04.042163+00:00",
   "ok": true,
-  "read": "2026-12-03",
-  "jobs": 5987,
-  "rows": 74349,
-  "seconds": 49,
+  "read": "2026-12-05",
+  "jobs": 5950,
+  "rows": 74412,
+  "seconds": 39,
   "sources": [
    "wttj",
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "ashby": 756,
-   "builtin": 627,
-   "eures": 626,
-   "workday": 512,
-   "smartrecruiters": 460,
-   "greenhouse": 307,
-   "successfactors": 264,
-   "workable": 259,
-   "lever": 205,
+   "ashby": 759,
+   "eures": 628,
+   "builtin": 626,
+   "workday": 502,
+   "smartrecruiters": 455,
+   "greenhouse": 323,
+   "successfactors": 263,
+   "workable": 256,
+   "lever": 200,
    "teamtailor": 178,
-   "oracle": 175,
-   "welcometothejungle": 145,
-   "wellfound": 129,
-   "recruitee": 100,
-   "phenom": 99,
-   "bamboohr": 95,
-   "personio": 91,
+   "oracle": 168,
+   "welcometothejungle": 142,
+   "wellfound": 123,
+   "recruitee": 101,
+   "phenom": 98,
    "zoho_recruit": 91,
-   "manatal": 82,
-   "breezy": 77,
+   "bamboohr": 90,
+   "personio": 88,
+   "breezy": 81,
+   "manatal": 74,
    "jazzhr": 60,
-   "eightfold": 55,
+   "eightfold": 54,
    "join_com": 47,
    "pinpoint": 37,
-   "amazon": 32
+   "icims": 32
   },
   "covered_boards": 70610,
   "skipped_boards": 217,
   "on": true
  },
  "boards": {
-  "tracked": 222,
-  "ok": 215,
+  "tracked": 223,
+  "ok": 217,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1984,7 +1984,7 @@
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/skdse/jobs"
    }
   ],
-  "discovered": 56
+  "discovered": 57
  },
  "companies": {
   "total": 480,
@@ -1992,10 +1992,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
-  "boards_found": 0,
-  "jobs": 0,
+  "queries": 15,
+  "results": 101,
+  "boards_found": 1,
+  "jobs": 23,
   "errors": 0
  },
  "llm": {
