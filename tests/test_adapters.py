@@ -297,6 +297,39 @@ class BoardReaders(unittest.TestCase):
         self.assertEqual([(j["title"], j["url"]) for j in jobs],
                          [("UX Design Senior Specialist", "https://ejst.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/1809")])
 
+    def test_algolia_json_api_and_custom_recruitee(self):
+        html_80k = '<script>window.__cfg={algoliaApplicationId:"W6KM1UDIB3",algoliaApiKey:"d1d7f2c8696e7b36837d5ed337c4a319",algoliaJobsIndex:"jobs_prod"}</script>'
+        algolia_res = {"hits": [
+            {"title": "Senior Product Designer", "company_name": "GoodOrg", "url_external": "https://job-boards.greenhouse.io/goodorg/jobs/1",
+             "card_locations": ["Remote, Europe"], "tags_location_type": ["Remote"], "posted_at": 1763600000, "description": "Design climate tools."},
+            {"title": "Policy Analyst", "company_name": "GoodOrg", "url_external": "https://goodorg.test/2"},
+        ]}
+        dr_res = {"status": "Success", "jobs": [
+            {"position": "UX/UI Designer", "organization": "RightsLab", "location": "Remote (Worldwide)",
+             "url": "https://rightslab.org/jobs/ux", "created_at": "2026-12-01"},
+            {"position": "Legal Counsel", "organization": "RightsLab", "url": "https://rightslab.org/jobs/law"},
+        ]}
+        gp_html = '<html><body><script>var cfg={"atsHost":"recruitee.com"};</script></body></html>'
+        gp_offers = {"offers": [
+            {"title": "Lead Product Designer", "company_name": "Greenpeace", "careers_url": "https://workfor.international.greenpeace.org/o/lead-pd",
+             "location": "Amsterdam, Netherlands", "remote": True, "description": "<p>Design advocacy platforms.</p>"}
+        ]}
+        fixtures({
+            "W6KM1UDIB3-dsn.algolia.net/1/indexes/jobs_prod/query": algolia_res,
+            "jobs.80000hours.org": html_80k,
+            "jobboard.digitalrights.community/api/jobs": dr_res,
+            "workfor.international.greenpeace.org/api/offers/": gp_offers,
+            "workfor.international.greenpeace.org": gp_html,
+        })
+        j80 = boards.algolia({"id": "80000hours", "url": "https://jobs.80000hours.org/?query=designer"})
+        self.assertEqual([(j["title"], j["company"], j["workplace_hint"]) for j in j80],
+                         [("Senior Product Designer", "GoodOrg", "remote")])
+        jdr = boards.json_api({"id": "digitalrights", "url": "https://digitalrights.community/",
+                               "api_url": "https://jobboard.digitalrights.community/api/jobs"})
+        self.assertEqual([(j["title"], j["company"]) for j in jdr], [("UX/UI Designer", "RightsLab")])
+        jgp = boards.generic({"id": "greenpeace", "name": "Greenpeace", "url": "https://workfor.international.greenpeace.org"})
+        self.assertEqual([(j["title"], j["company"]) for j in jgp], [("Lead Product Designer", "Greenpeace")])
+
 
 class SearchFinds(unittest.TestCase):
     def test_single_ads_only(self):

@@ -16,9 +16,9 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import alert, classify, detect, geo, http, score, verify
+from . import alert, classify, dedup, detect, geo, http, score, verify
 from .adapters import ats, boards, search, stapply
-from .model import TODAY, company_domain, is_bad_company, job_key, norm_company
+from .model import TODAY, canonical_job_url, company_domain, is_bad_company, job_key, norm_company
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG, DATA, PUB = ROOT / "config", ROOT / "data", ROOT / "docs" / "data"
@@ -235,9 +235,12 @@ class Run:
             st["last_daily"] = TODAY
         st["provider"] = prov
         last_weekly = st.get("last_weekly")
-        if self.full or new_provider or days_between(last_weekly, TODAY) >= 7:
+        site_days = cfg.get("site_pass_days", 7) if prov != "duckduckgo" else 7
+        if self.full or new_provider or days_between(last_weekly, TODAY) >= site_days:
             hosts = []
-            for s in self.sources:
+            # Prioritize impact boards first when slicing site-search queries.
+            ordered_srcs = sorted(self.sources, key=lambda s: not s.get("impact"))
+            for s in ordered_srcs:
                 if s.get("search"):
                     h = urlparse(s["url"]).netloc.replace("www.", "")
                     if h and h not in hosts:
@@ -251,6 +254,7 @@ class Run:
         if not queries:
             return
         log(f"search: {len(queries)} queries via {prov}")
+        impact_hosts = {urlparse(s["url"]).netloc.replace("www.", ""): s["name"] for s in self.sources if s.get("impact")}
         for q in queries:
             if self.time_left() < 600:
                 break
@@ -272,6 +276,8 @@ class Run:
                     self.search_stats["boards_found"] += 1
                 if job:
                     job["source_name"] = "LinkedIn (search)" if job["source"] == "linkedin" else f"Search: {job['source']}"
+                    if job["source"] in impact_hosts:
+                        job["impact_src"] = impact_hosts[job["source"]]
                     self.raw.append((job, []))
                     self.search_stats["jobs"] += 1
 
@@ -367,7 +373,7 @@ class Run:
     # ---------- 5. classify, merge, score ----------
     def process(self):
         drop = set(self.profile["seniority"]["drop"])
-        groups = {}
+        valid = []
         for j, tags in self.raw:
             if norm_company(j["company"]) in self.excluded:
                 continue
@@ -383,26 +389,34 @@ class Run:
             if g["region"] in ("North America", "Other") and wp != "remote":
                 continue
             j.update(fam=fam, sen=sen, wp=wp, **g, tags=tags)
-            unknown = is_bad_company(j["company"])
-            key = ("url|" + j["url"]) if unknown else job_key(j["company"], j["title"])
-            groups.setdefault(key, []).append(j)
+            valid.append(j)
         recs = {}
-        for key, items in groups.items():
-            items.sort(key=lambda x: (KIND_RANK[x["kind"]], -len(x.get("description", ""))))
+        for items in dedup.cluster_raw(valid, self.known_domains):
+            # Prefer company ATS, non-junk company name, and (for multi-region ATS siblings) a Hungary-eligible copy.
+            urls = {canonical_job_url(x.get("url")) for x in items if canonical_job_url(x.get("url"))}
+            multi_region = len(urls) > 1 and any(x["kind"] == "ats" and x["hu"] == "yes" for x in items)
+            items.sort(key=lambda x: (
+                KIND_RANK[x["kind"]],
+                HU_RANK[x["hu"]] if multi_region else 0,
+                1 if is_bad_company(x["company"]) else 0,
+                -len(x.get("description", "")),
+            ))
             p = items[0]
-            best = self._merged_eligibility(items, p, max((x.get("description", "") for x in items), key=len))
-            desc = max((x.get("description", "") for x in items), key=len)
+            key = ("url|" + p["url"]) if is_bad_company(p["company"]) else job_key(p["company"], p["title"])
+            desc = p.get("description") if (multi_region and p.get("description")) else max((x.get("description", "") for x in items), key=len)
+            best = dict(countries=p["countries"], region=p["region"], hu=p["hu"], hu_why=p["hu_why"], wp=p["wp"]) if (multi_region and p["hu"] == "yes") else self._merged_eligibility(items, p, desc)
             locs, hints, cc, tags, srcs, emp = [], [], [], [], [], []
             for x in items:
-                for l in x["locations"]:
-                    if l and l not in locs:
-                        locs.append(l)
-                for h in x.get("geo_hint") or []:
-                    if h and h not in hints:
-                        hints.append(h)
-                for c in x["countries"]:
-                    if c not in cc:
-                        cc.append(c)
+                if not (multi_region and p["hu"] == "yes" and x is not p):
+                    for l in x["locations"]:
+                        if l and l not in locs:
+                            locs.append(l)
+                    for h in x.get("geo_hint") or []:
+                        if h and h not in hints:
+                            hints.append(h)
+                    for c in x["countries"]:
+                        if c not in cc:
+                            cc.append(c)
                 for t in x["tags"]:
                     if t not in tags:
                         tags.append(t)
@@ -572,6 +586,8 @@ class Run:
                 r[k] = res[k]
         if res.get("locs"):
             r["_locs"] = res["locs"]
+        if res.get("rurl"):
+            r["_resolved_url"] = res["rurl"]
         if res.get("score") is not None:
             r["rules"] = res["score"]
             r["score"] = res["score"]
@@ -634,6 +650,8 @@ class Run:
                 rec[k] = v
         if r.get("_locs"):
             rec["locs"] = r["_locs"][:8]
+        if r.get("_resolved_url") and r["_resolved_url"] != r.get("url"):
+            rec["rurl"] = r["_resolved_url"]
         if r.get("rules") is not None:
             rec["score"] = r["rules"]
         m["res"] = rec
@@ -643,6 +661,8 @@ class Run:
         from .model import make_job
         r["_researched"] = True
         fill = fill or {}
+        if fill.get("resolved_url"):
+            r["_resolved_url"] = fill["resolved_url"]
         if fill.get("company") and is_bad_company(r.get("company")) and not is_bad_company(fill["company"]):
             r["company"] = fill["company"]
         if fill.get("org_url") and not r.get("dom"):
@@ -735,6 +755,25 @@ class Run:
             r.update(rules=sc, parts=parts, skills=matched, domains=matched_domains, flags=flags, gaps=gaps)
             if not r.get("llm"):
                 r["score"] = sc
+
+    # ---------- 7b. post-research deduplication ----------
+    def dedup(self):
+        """Merge duplicates across carried-over listings and newly researched company names/ATS URLs."""
+        groups = dedup.cluster_records(list(self.cur.values()))
+        meta = self.state["jobs"]
+        out = {}
+        merged = 0
+        for g in groups:
+            primary, dropped = dedup.merge_records(g)
+            out[primary["id"]] = primary
+            merged += len(dropped)
+            pm = meta.setdefault(primary["id"], {"first": primary.get("first") or TODAY})
+            for did in dropped:
+                dm = meta.get(did) or {}
+                if dm.get("alerted") and not pm.get("alerted"):
+                    pm["alerted"] = dm["alerted"]
+        self.cur = out
+        log(f"dedup: merged {merged} duplicate listings ({len(self.cur)} unique)")
 
     # ---------- 8. optional LLM pass ----------
     def _apply_llm(self, r, l):
@@ -861,7 +900,7 @@ def main(argv=None):
     steps.append(("harvest", r.harvest))
     if not args.no_boards:
         steps += [("sites", r.find_sites), ("boards", r.run_boards)]
-    steps += [("process", r.process), ("lifecycle", r.lifecycle), ("verify", r.verify), ("llm", r.llm), ("alerts", r.alerts), ("publish", r.publish)]
+    steps += [("process", r.process), ("lifecycle", r.lifecycle), ("verify", r.verify), ("dedup", r.dedup), ("llm", r.llm), ("alerts", r.alerts), ("publish", r.publish)]
     for name, fn in steps:
         t = time.time()
         try:

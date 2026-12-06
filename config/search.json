@@ -16,10 +16,17 @@
     "site:recruitee.com \"product designer\"",
     "site:teamtailor.com \"product designer\"",
     "site:linkedin.com/jobs/view \"product designer\" Hungary",
-    "site:linkedin.com/jobs/view \"product designer\" remote \"European Union\""
+    "site:linkedin.com/jobs/view \"product designer\" remote \"European Union\"",
+    "site:climatebase.org (\"product designer\" OR \"ux designer\" OR \"design systems\")",
+    "(site:devex.com OR site:developmentaid.org) (\"product designer\" OR \"ux designer\")",
+    "(site:jobs.sustainableventures.co.uk OR site:impactopportunity.org OR site:humanitairejobs.org) (\"product designer\" OR \"ux designer\")",
+    "(site:euremotejobs.com OR site:relomote.com) (\"product designer\" OR \"ux designer\")",
+    "(site:hiring.cafe OR site:startup.jobs OR site:landing.jobs) (\"product designer\" OR \"ux designer\") (remote OR Europe)",
+    "site:profession.hu (\"product designer\" OR \"ux designer\" OR \"ui/ux\")"
   ],
   "weekly_site_terms": "(\"product designer\" OR \"ux designer\" OR \"design systems\")",
-  "sites_per_query": 5,
+  "sites_per_query": 2,
+  "site_pass_days": 3,
   "max_daily": 30,
   "max_weekly": 40
 }

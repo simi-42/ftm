@@ -2,13 +2,14 @@
 import datetime as dt
 import json
 import re
+import threading
 import urllib.robotparser
 from urllib.parse import urljoin, urlparse
 
 from .. import geo, http
 from ..classify import title_family
 from ..detect import parse_ats_url
-from ..model import html_to_text, make_job, registrable
+from ..model import html_to_text, is_bad_company, make_job, registrable
 from .feeds import parse_feed, split_title_company
 
 DESC = 4000
@@ -383,8 +384,8 @@ def _company_from_url(url):
 
 _AGO = re.compile(r"^(?:posted\s+)?(?:(\d+|an?|one)\s*(minute|min|hour|hr|day|week|wk|month|mo)s?\s+ago|(\d+)\s*([hdwm])(?:\s+ago)?|today|yesterday|just now|new)$", re.I)
 _PAY = re.compile(r"[$€£¥₹]|\b(?:usd|eur|gbp|chf|huf|pln)\b|\b\d{2,3}(?:[,.]\d{3})+\b|\b\d{2,3}k\b", re.I)
-_PLACE = re.compile(r"\b(?:anywhere|remote|worldwide|global|hybrid|on-?site|in[- ]office|europe|emea|eu\b|uk\b|usa?\b|americas|apac|latam|timezone|utc|cet|gmt|multiple locations|various locations)|[🌍🌎🌏📍]", re.I)
-_BAD_CO = re.compile(r"^(?:[🌍🌎🌏📍🏢💼🕒⏰💰💵💶]|(?:apply|view|see|save|new|featured|full[- ]time|part[- ]time|contract|freelance|internship|multiple locations|various locations|remote|hybrid|on-?site|design|product|ux|ui)\b)", re.I)
+_PLACE = re.compile(r"\b(?:anywhere|remote|worldwide|global|hybrid|on-?site|in[- ]office|europe|emea|eu\b|uk\b|usa?\b|americas|apac|latam|timezone|utc|cet|gmt|multiple locations|various locations|location not specified)\b|[🌍🌎🌏📍🌐\U0001F1E6-\U0001F1FF]", re.I)
+_BAD_CO = re.compile(r"^(?:[🌍🌎🌏📍🏢💼🌐\U0001F1E6-\U0001F1FF]|(?:apply|view|see|save|new|featured|posted:?|job not on linkedin|estimated|full[- ]time|part[- ]time|contract|freelance|internship|multiple|multiple locations|various locations|location not specified|remote|hybrid|on-?site|design|product|ux|ui|greenhouse|lever|ashby|teamtailor|workable|personio|recruitee|smartrecruiters|workday|bamboohr)\b)", re.I)
 _UNITS = {"min": 0, "minute": 0, "hour": 0, "hr": 0, "h": 0, "day": 1, "d": 1, "week": 7, "wk": 7, "w": 7, "month": 30, "mo": 30, "m": 30}
 
 
@@ -430,13 +431,14 @@ def parse_card(inner):
             posted = posted_from_ago(t)
         elif _AGO.match(t) or _PAY.search(t) or len(t) > 80:
             continue
-        elif not loc and (_PLACE.search(t) or geo.countries_in(t)):
-            loc = t
-        elif not company and len(t.split()) <= 6 and re.search(r"[^\W\d_]{2,}", t) and not _BAD_CO.search(t):
+        elif _PLACE.search(t) or geo.countries_in(t):
+            if not loc or not re.search(r"[^\W\d_]{2,}", loc):
+                loc = t
+        elif not company and len(t.split()) <= 6 and re.search(r"[^\W\d_]{2,}", t) and not _BAD_CO.search(t) and not is_bad_company(t) and not title_family(t):
             company = t
-    if not company:
+    if not company or is_bad_company(company):
         t2, c2 = split_title_company(title)
-        if c2 and title_family(t2) and not _BAD_CO.search(c2):
+        if c2 and title_family(t2) and not _BAD_CO.search(c2) and not is_bad_company(c2):
             title, company = t2, c2
     return title, company, loc, posted
 
@@ -538,7 +540,7 @@ def wp_jobs(src, page, final):
     try:
         data = http.get_json(f"{base}/wp-json/wp/v2/job-listings?search=design&per_page=100")
     except Exception:
-        return []
+        data = []
     out = []
     for d in data if isinstance(data, list) else []:
         title = html_to_text(((d.get("title") or {}).get("rendered")) or "")
@@ -549,17 +551,191 @@ def wp_jobs(src, page, final):
         wp = "remote" if meta.get("_remote_position") in (1, "1", True) else None
         out.append(_j(title, meta.get("_company_name") or "", d.get("link"), src["id"], locations=[loc] if loc else [],
                       workplace=wp, posted=d.get("date"), description=html_to_text((d.get("content") or {}).get("rendered", ""), DESC)))
+    if out:
+        return out
+    # Some WordPress job boards (e.g. Human Rights Careers) store job ads as regular WP posts.
+    if "/jobs" in (p.path or "").lower():
+        try:
+            posts = http.get_json(f"{base}/wp-json/wp/v2/posts?search=designer&per_page=40")
+        except Exception:
+            posts = []
+        for d in posts if isinstance(posts, list) else []:
+            title = html_to_text(((d.get("title") or {}).get("rendered")) or "")
+            if not title or re.match(r"^(?:\d+\s+|how\s+to|top\s+\d+|best\s+|what\s+is|why\s+|guide\s)", title, re.I):
+                continue
+            t2, co = split_title_company(title)
+            if not title_family(t2 or title):
+                continue
+            out.append(_j(t2 or title, co or "", d.get("link"), src["id"], posted=d.get("date"),
+                          description=html_to_text((d.get("content") or {}).get("rendered", ""), DESC)))
     return out
 
 
-def generic(src, url=None):
-    url = url or src["url"]
-    status, page, final = http.fetch(url)
-    stripped = page.lstrip()[:200].lower()
-    if stripped.startswith("<?xml") or "<rss" in stripped or "<feed" in stripped:
-        out = rss(src, url)
-        DIAG[src["id"]] = {"reason": "ok" if out else "no_match", "status": status, "via": "feed"}
-        return out
+# ---------- Algolia-backed boards (e.g. 80,000 Hours, Probably Good) ----------
+
+_ALGOLIA_APP = re.compile(r"(?:algoliaApplicationId|ALGOLIA_APP_ID|applicationId)[\"'\s:=]+[\"']([A-Z0-9]{8,14})[\"']", re.I)
+_ALGOLIA_KEY = re.compile(r"(?:algoliaApiKey|ALGOLIA_(?:SEARCH_)?(?:API_)?KEY|apiKey)[\"'\s:=]+[\"']([a-f0-9]{24,64})[\"']", re.I)
+_ALGOLIA_IDX = re.compile(r"(?:algoliaJobsIndex|ALGOLIA_INDEX|indexName)[\"'\s:=]+[\"']([A-Za-z0-9_.-]{3,60})[\"']", re.I)
+
+
+def _algolia_creds(src):
+    app, key, idx = src.get("algolia_app"), src.get("algolia_key"), src.get("algolia_index")
+    if app and key and idx:
+        return app, key, idx
+    _, page, final = http.fetch(src["url"])
+    texts = [page]
+    if not (_ALGOLIA_APP.search(page) and _ALGOLIA_KEY.search(page)):
+        for m in re.findall(r"(?:src|href)=[\"']([^\"']*(?:env|config|app|index)[^\"']*\.js)[\"']", page, re.I)[:4]:
+            if any(x in m for x in ("gtm", "google", "analytics", "sentry")):
+                continue
+            try:
+                texts.append(http.get_text(urljoin(final, m), timeout=15, retries=0))
+            except Exception:
+                pass
+    blob = "\n".join(texts)
+    app = app or (m.group(1) if (m := _ALGOLIA_APP.search(blob)) else None)
+    key = key or (m.group(1) if (m := _ALGOLIA_KEY.search(blob)) else None)
+    idx = idx or (m.group(1) if (m := _ALGOLIA_IDX.search(blob)) else "jobs_prod")
+    return app, key, idx
+
+
+def algolia(src):
+    """Read a job board backed by a public Algolia search index (e.g. 80,000 Hours, Probably Good)."""
+    app, key, idx = _algolia_creds(src)
+    if not (app and key and idx):
+        DIAG[src["id"]] = {"reason": "needs_js", "status": 200, "via": "algolia: no public index found"}
+        return []
+    out, seen = [], set()
+    base = src["url"]
+    queries = src.get("queries") or ["product designer", "ux designer", "design systems", "designer"]
+    for q in queries:
+        data = http.get_json(
+            f"https://{app}-dsn.algolia.net/1/indexes/{idx}/query",
+            method="POST",
+            data={"query": q, "hitsPerPage": 50},
+            headers={"x-algolia-application-id": app, "x-algolia-api-key": key},
+            timeout=20,
+            retries=1,
+        )
+        for h in data.get("hits") or []:
+            if not isinstance(h, dict):
+                continue
+            title = h.get("title") or h.get("name") or h.get("position") or ""
+            if not title_family(title):
+                continue
+            url = h.get("url_external") or h.get("apply_url") or h.get("url") or h.get("link") or ""
+            if not url and h.get("objectID"):
+                url = urljoin(base, f"/?job={h['objectID']}")
+            if not url or url in seen:
+                continue
+            seen.add(url)
+            co = h.get("company_name") or _name(h.get("company")) or _name(h.get("organization")) or ""
+            locs = []
+            for k in ("card_locations", "locations", "tags_location_80k", "tags_city", "tags_country", "location", "cities", "countries"):
+                v = h.get(k)
+                if v:
+                    for item in (_loc(v) if not isinstance(v, list) else [_loc1(x) for x in v[:8]]):
+                        if item and item not in locs:
+                            locs.append(item)
+            lt = " ".join(str(x) for x in (h.get("tags_location_type") or [])).lower() if isinstance(h.get("tags_location_type"), list) else str(h.get("workplace") or h.get("location_type") or "").lower()
+            wp = "remote" if "remote" in lt else ("hybrid" if "hybrid" in lt else ("onsite" if "on-site" in lt or "onsite" in lt or "in-person" in lt else None))
+            desc = html_to_text(h.get("description") or h.get("description_short") or h.get("company_description") or "", DESC)
+            emp = h.get("tags_workload") or h.get("employment_type") or []
+            if isinstance(emp, str):
+                emp = [emp]
+            sal = h.get("salary") if isinstance(h.get("salary"), str) else None
+            out.append(_j(title, co, url, src["id"], locations=locs[:6], workplace=wp,
+                          posted=h.get("posted_at") or h.get("created_at"), description=desc,
+                          emp=[str(x) for x in emp if x], salary=sal))
+    DIAG[src["id"]] = {"reason": "ok" if out else "no_match", "status": 200, "via": f"algolia:{idx}"}
+    return out
+
+
+# ---------- Public JSON job feeds (e.g. Digital Rights Community) ----------
+
+def json_api(src):
+    """Read a public JSON job list endpoint (src['api_url'] or src['url'])."""
+    url = src.get("api_url") or src["url"]
+    data = http.get_json(url, timeout=25, retries=1)
+    items = data if isinstance(data, list) else (data.get("jobs") or data.get("data") or data.get("items") or data.get("results") or [])
+    out, seen = [], set()
+    for d in items if isinstance(items, list) else []:
+        if not isinstance(d, dict):
+            continue
+        j = _job_from_dict(d, src["url"], src)
+        if j and j["url"] not in seen:
+            seen.add(j["url"])
+            out.append(j)
+    DIAG[src["id"]] = {"reason": "ok" if out else "no_match", "status": 200, "via": "json_api"}
+    return out
+
+
+def _recruitee_custom(src, page, final):
+    """Read custom-domain Recruitee career sites (e.g. workfor.international.greenpeace.org) via /api/offers/."""
+    if "recruiteecdn.com" not in page and '"atsHost":"recruitee.com"' not in page and "&quot;atsHost&quot;:&quot;recruitee.com&quot;" not in page:
+        return []
+    p = urlparse(final)
+    api = f"{p.scheme}://{p.netloc}/api/offers/"
+    try:
+        data = http.get_json(api, timeout=20, retries=1)
+    except Exception:
+        return []
+    out = []
+    for o in data.get("offers", []) if isinstance(data, dict) else []:
+        if not title_family(o.get("title")):
+            continue
+        wp = "remote" if o.get("remote") else ("hybrid" if o.get("hybrid") else ("onsite" if o.get("on_site") else None))
+        locs = [o.get("location", ""), ", ".join(x for x in (o.get("city"), o.get("country")) if x)]
+        out.append(_j(o["title"], o.get("company_name") or src.get("name"), o.get("careers_url") or final, src["id"],
+                      apply_url=o.get("careers_apply_url"), locations=[l for l in locs if l],
+                      remote=o.get("remote"), workplace=wp, posted=o.get("published_at") or o.get("created_at"),
+                      description=html_to_text((o.get("description") or "") + "\n" + (o.get("requirements") or ""), DESC),
+                      emp=[o.get("employment_type_code", "")]))
+    return out
+
+
+# ---------- Optional Playwright render for non-blocked JS-only SPAs ----------
+
+_JS_LOCK = threading.Lock()
+_JS_RENDERED = 0
+_JS_RENDER_MAX = 15
+
+
+def _render_js(url):
+    """Render a non-blocked HTTP-200 SPA with headless Chromium when Playwright is installed (e.g. GitHub Actions).
+    Respects robots.txt and never bypasses CAPTCHAs or 403 blocks."""
+    global _JS_RENDERED
+    if http.FIXTURES is not None or not _allowed(url):
+        return None
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return None
+    with _JS_LOCK:
+        if _JS_RENDERED >= _JS_RENDER_MAX:
+            return None
+        _JS_RENDERED += 1
+        try:
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch(headless=True)
+                try:
+                    ctx = browser.new_context(user_agent=http.UA, locale="en-GB")
+                    page = ctx.new_page()
+                    page.goto(url, wait_until="domcontentloaded", timeout=20000)
+                    try:
+                        page.wait_for_load_state("networkidle", timeout=8000)
+                    except Exception:
+                        page.wait_for_timeout(3000)
+                    html_out = page.content()
+                    final = page.url
+                    return html_out, final
+                finally:
+                    browser.close()
+        except Exception:
+            return None
+
+
+def _extract_from_html(page, final, src):
     via = "page"
     out = jsonld_jobs(page, final, src)
     out += _walk_page_json(page, src, final)
@@ -571,20 +747,53 @@ def generic(src, url=None):
             except Exception:
                 pass
     if not out:
+        out = _recruitee_custom(src, page, final)
+        if out:
+            via = "recruitee api"
+    if not out:
         out = wp_jobs(src, page, final)
         via = "wordpress feed" if out else via
     if len(out) < 5:
         more = links_jobs(page, final, src)
         if len(more) > len(out):
             out, via = out + more, "page links" if not out else via + " + page links"
-    # de-duplicate by URL
+    return out, via
+
+
+def generic(src, url=None):
+    url = url or src["url"]
+    status, page, final = http.fetch(url)
+    stripped = page.lstrip()[:200].lower()
+    if stripped.startswith("<?xml") or "<rss" in stripped or "<feed" in stripped:
+        out = rss(src, url)
+        DIAG[src["id"]] = {"reason": "ok" if out else "no_match", "status": status, "via": "feed"}
+        return out
+    out, via = _extract_from_html(page, final, src)
     seen, uniq = set(), []
     for j in out:
         if j["url"] in seen:
             continue
         seen.add(j["url"])
         uniq.append(j)
-    diagnose(src, status, page, len(uniq), via)
+    reason = diagnose(src, status, page, len(uniq), via)
+    # If a custom-domain Recruitee board loaded fine with 0 design jobs today, it's 'no_match' (not 'needs_js').
+    if reason == "needs_js" and ("recruiteecdn.com" in page or "atsHost&quot;:&quot;recruitee.com" in page or '"atsHost":"recruitee.com"' in page):
+        DIAG[src["id"]] = {"reason": "no_match", "status": status, "via": "recruitee api"}
+        return uniq
+    # For non-blocked HTTP 200 JS-only SPAs, optionally render with Playwright (installed in GitHub Actions).
+    if reason == "needs_js" and status == 200 and not _BLOCK.search((page or "")[:20000]):
+        rendered = _render_js(final)
+        if rendered:
+            rhtml, rfinal = rendered
+            if not _BLOCK.search((rhtml or "")[:20000]):
+                rout, rvia = _extract_from_html(rhtml, rfinal, src)
+                for j in rout:
+                    if j["url"] not in seen:
+                        seen.add(j["url"])
+                        uniq.append(j)
+                rreason = diagnose(src, status, rhtml, len(uniq), "js:" + rvia)
+                if rreason == "needs_js" and len(_visible_text(rhtml)) > 1500:
+                    DIAG[src["id"]]["reason"] = "no_match"
     return uniq
 
 
@@ -728,7 +937,7 @@ def roundup(src):
 NAMED = {
     "hiddenjobs": hiddenjobs, "rss": rss, "remotive": remotive, "remoteok": remoteok, "himalayas": himalayas,
     "arbeitnow": arbeitnow, "jobicy": jobicy, "workingnomads": workingnomads, "reliefweb": reliefweb,
-    "getro": getro, "generic": generic, "roundup": roundup, "sitemap": sitemap,
+    "getro": getro, "generic": generic, "roundup": roundup, "sitemap": sitemap, "algolia": algolia, "json_api": json_api,
 }
 DOMAIN_ADAPTER = {
     "remotive.com": "remotive", "remoteok.com": "remoteok", "himalayas.app": "himalayas", "arbeitnow.com": "arbeitnow",

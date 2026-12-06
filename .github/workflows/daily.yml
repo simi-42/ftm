@@ -60,6 +60,8 @@ jobs:
           python-version: "3.12"
       - name: Install DuckDB (reads Stapply's job dataset)
         run: pip install -q -r requirements.txt
+      - name: Install Playwright (renders non-blocked JS-only job boards)
+        run: pip install -q playwright && python -m playwright install chromium
       - name: Run the radar
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}

@@ -66,7 +66,7 @@
    "enabled": true,
    "search": true,
    "impact": true,
-   "note": "Shows jobs only in a browser and has no job sitemap",
+   "note": "Rendered via headless browser in daily runs; also covered through search",
    "direct": "https://jobs.probablygood.org/?jobs_prod%5Bquery%5D=product%20designer"
   },
   {
@@ -292,10 +292,11 @@
    "url": "https://opportunities.northzone.com/jobs?q=designer",
    "adapter": "getro",
    "origin": "VC talent boards",
-   "enabled": true,
+   "enabled": false,
    "search": false,
-   "note": "Moved to opportunities.northzone.com",
+   "note": "Board address (opportunities.northzone.com) no longer resolves",
    "impact": false,
+   "closed": true,
    "direct": "https://opportunities.northzone.com/jobs?q=product%20designer"
   },
   {
@@ -371,8 +372,8 @@
    "adapter": "none",
    "origin": "Follow the Money",
    "enabled": true,
-   "search": false,
-   "note": "On Climatebase, which blocks automated reading; covered through search",
+   "search": true,
+   "note": "On Climatebase, which blocks automated reading; covered daily through search",
    "impact": true,
    "direct": "https://climatebase.org/board/climatedesigners"
   },
@@ -393,10 +394,10 @@
    "adapter": "generic",
    "origin": "Follow the Money",
    "enabled": true,
-   "search": false,
+   "search": true,
    "impact": true,
    "direct": "https://jobs.sustainableventures.co.uk/",
-   "note": "Jobs in Climate Tech moved here; shows jobs only in a browser"
+   "note": "Jobs in Climate Tech moved here; covered daily through search"
   },
   {
    "id": "sff",
@@ -652,12 +653,12 @@
    "id": "80000hours",
    "name": "80,000 Hours job board",
    "url": "https://jobs.80000hours.org/?query=designer",
-   "adapter": "generic",
+   "adapter": "algolia",
    "origin": "Grassroots & Grace",
    "enabled": true,
    "search": true,
    "impact": true,
-   "note": "Shows jobs only in a browser; its sitemap lists organisations, not jobs",
+   "note": "Read directly from its public Algolia job index",
    "direct": "https://jobs.80000hours.org/?query=product%20designer"
   },
   {
@@ -704,11 +705,14 @@
    "id": "digitalrights",
    "name": "Digital Rights Community",
    "url": "https://digitalrights.community/",
-   "adapter": "generic",
+   "api_url": "https://jobboard.digitalrights.community/api/jobs",
+   "adapter": "json_api",
    "origin": "Grassroots & Grace",
    "enabled": true,
    "search": true,
-   "impact": true
+   "impact": true,
+   "direct": "https://digitalrights.community/",
+   "note": "Read directly from its public jobs JSON API"
   },
   {
    "id": "humanrightscareers",
@@ -791,12 +795,13 @@
   {
    "id": "socialenterpriseuk",
    "name": "Social Enterprise UK jobs",
-   "url": "https://www.socialenterprise.org.uk/jobs/",
-   "adapter": "generic",
+   "url": "https://www.socialenterprise.org.uk/jobs/feed/",
+   "adapter": "rss",
    "origin": "Grassroots & Grace",
    "enabled": true,
    "search": true,
-   "impact": true
+   "impact": true,
+   "direct": "https://www.socialenterprise.org.uk/jobs/"
   },
   {
    "id": "charityjob",
@@ -841,12 +846,13 @@
   {
    "id": "jobverde",
    "name": "JOBVERDE",
-   "url": "https://www.jobverde.de/",
+   "url": "https://www.jobverde.de/gruene-jobs?q=designer",
    "adapter": "generic",
    "origin": "Grassroots & Grace",
    "enabled": true,
    "search": true,
-   "impact": true
+   "impact": true,
+   "direct": "https://www.jobverde.de/gruene-jobs?q=designer"
   },
   {
    "id": "makesense",
@@ -913,12 +919,13 @@
   {
    "id": "goodfoodjobs",
    "name": "Good Food Jobs",
-   "url": "https://www.goodfoodjobs.com/",
+   "url": "https://www.goodfoodjobs.com/search?q=designer",
    "adapter": "generic",
    "origin": "Grassroots & Grace",
    "enabled": true,
-   "search": false,
-   "impact": true
+   "search": true,
+   "impact": true,
+   "direct": "https://www.goodfoodjobs.com/search?q=designer"
   },
   {
    "id": "charityvillage",
