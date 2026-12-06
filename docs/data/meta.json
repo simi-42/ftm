@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T08:21:58+00:00",
- "duration_s": 211,
+ "updated": "2026-12-06T17:06:29+00:00",
+ "duration_s": 147,
  "full": false,
  "counts": {
-  "open": 5247,
-  "new_today": 118,
-  "hu_yes": 138,
+  "open": 5232,
+  "new_today": 137,
+  "hu_yes": 140,
   "alerts": 0,
-  "closed_recent": 1012
+  "closed_recent": 1019
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 601,
+   "count": 596,
    "error": null,
    "note": null,
    "impact": false,
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 47,
+   "count": 46,
    "error": null,
    "note": null,
    "impact": false,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 31,
+   "count": 33,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2029 pages, 2 design, 2 opened"
+   "via": "sitemap: 2011 pages, 2 design, 2 opened"
   },
   {
    "id": "impactroles",
@@ -1231,7 +1231,7 @@
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "unclear",
+   "why": "no_match",
    "via": "feed"
   },
   {
@@ -1603,13 +1603,13 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 2,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://nofluffjobs.com/hu/ux",
    "closed": false,
-   "why": "ok",
+   "why": "no_match",
    "via": "page"
   },
   {
@@ -1782,15 +1782,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
-   "count": 10,
-   "error": null,
+   "ok": false,
+   "count": 0,
+   "error": "FetchError: 403 Forbidden https://anywhereroles.com/?q=product%20designer",
    "note": null,
    "impact": false,
    "direct": "https://anywhereroles.com/?q=product%20designer",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "anywhereroles-ux",
@@ -1800,15 +1800,15 @@
    "enabled": true,
    "search": false,
    "adapter": "generic",
-   "ok": true,
-   "count": 10,
-   "error": null,
+   "ok": false,
+   "count": 0,
+   "error": "FetchError: 403 Forbidden https://anywhereroles.com/?q=ux%20designer",
    "note": null,
    "impact": false,
    "direct": "https://anywhereroles.com/?q=ux%20designer",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "digic-pictures-is1j",
@@ -1997,10 +1997,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 36,
-  "results": 114,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 30,
+  "jobs": 0,
   "errors": 0
  },
  "llm": {
