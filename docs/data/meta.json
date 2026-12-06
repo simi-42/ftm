@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T05:24:41+00:00",
- "duration_s": 215,
+ "updated": "2026-12-06T07:40:00+00:00",
+ "duration_s": 129,
  "full": false,
  "counts": {
-  "open": 5631,
-  "new_today": 90,
-  "hu_yes": 158,
+  "open": 5635,
+  "new_today": 127,
+  "hu_yes": 137,
   "alerts": 0,
-  "closed_recent": 1181
+  "closed_recent": 1210
  },
  "sources": [
   {
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 46,
+   "count": 47,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 25,
+   "count": 26,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 17,
+   "count": 19,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2061 pages, 2 design, 2 opened"
+   "via": "sitemap: 2050 pages, 2 design, 2 opened"
   },
   {
    "id": "impactroles",
@@ -1945,8 +1945,8 @@
   "on": true
  },
  "boards": {
-  "tracked": 224,
-  "ok": 217,
+  "tracked": 223,
+  "ok": 216,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1982,11 +1982,6 @@
     "key": "generic:https://jobs.lifesum.com/",
     "company": "Lifesum",
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
-   },
-   {
-    "key": "greenhouse-eu:skdse",
-    "company": "Skdse",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/skdse/jobs"
    }
   ],
   "discovered": 58
@@ -1997,10 +1992,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 15,
-  "results": 90,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 23,
+  "jobs": 0,
   "errors": 0
  },
  "llm": {
