@@ -114,10 +114,12 @@ def workplace(job, text_low):
     title = (job.get("title") or "").lower()
     if "hybrid" in hint or "hybrid" in locs:
         return "hybrid"
-    if "remote" in hint or job.get("remote_flag") is True:
+    if "remote" in hint:
         return "remote"
     if hint in ("onsite", "on-site", "on site", "office", "in-office", "in office"):
         return "onsite"
+    if job.get("remote_flag") is True:
+        return "remote"
     if "hybrid" in locs or "hybrid" in title:
         return "hybrid"
     if "remote" in locs or "remote" in title or "anywhere" in locs or "home office" in locs or "homeoffice" in locs:
@@ -136,31 +138,91 @@ def workplace(job, text_low):
 # ---------- eligibility ----------
 
 _NEG_COUNTRY = re.compile(
-    r"(?:must|need to|needs to|required to|should|have to|you['’]?ll need to)\s+(?:be\s+)?(?:currently\s+)?(?:based|located|living|resid\w*|live)\s+(?:in|within)\s+(?:the\s+)?([a-z .]{2,30})")
+    r"(?:must|need to|needs to|required to|should|have to|you['’]?ll need to|expected to|obliged to|able to)\s+"
+    r"(?:be\s+)?(?:currently\s+|physically\s+)?(?:based|located|living|resid\w*|live|working|situated)\s+(?:in|within|from)\s+(?:the\s+)?([a-zäöüß .,'/&()-]{2,40})")
+_RESIDENT_OF = re.compile(
+    r"(?:must|need to|needs to|have to|required to|be)\s+(?:a\s+)?(?:legal\s+|tax\s+)?resident\s+(?:of|in)\s+(?:the\s+)?([a-zäöüß .'-]{2,35})")
+_OPEN_TO = re.compile(
+    r"(?:open|limited|restricted|available)\s+(?:only\s+)?to\s+(?:candidates|applicants|residents|people|individuals|those)\s+"
+    r"(?:in|within|based in|living in|residing in|located in|from)\s+(?:the\s+)?([a-zäöüß .,'/&()-]{2,40})")
+_ONLY_HIRING = re.compile(
+    r"only\s+(?:hiring|accepting|considering|open to)\s+(?:candidates|applicants|people|talent)?\s*(?:in|within|from|based in|living in|located in)\s+(?:the\s+)?([a-zäöüß .,'/&()-]{2,40})")
+_LIVING_OR_MOVING = re.compile(
+    r"(?:already|currently)\s+(?:living|residing|located|based)\s+in\s+(?:the\s+)?([a-zäöüß .'-]{2,35})\s+"
+    r"(?:or\s+(?:are\s+you\s+)?(?:in\s+the\s+process\s+of\s+|planning\s+to\s+|willing\s+to\s+)?(?:moving|relocating)\s+to|"
+    r"and\s+(?:legally\s+)?(?:authori[sz]ed|eligible)\s+to\s+work)")
+_COUNTRY_WIDE = re.compile(
+    r"\b(germany|deutschland|uk|u\.k\.|united kingdom|us|u\.s\.|usa|united states|france|spain|italy|poland|netherlands|sweden|switzerland|austria|"
+    r"belgium|ireland|portugal|canada|australia|india|denmark|norway|finland|czechia|czech republic|romania|greece|israel|brazil|mexico)[- ]wide\b")
+_DE_WIDE = re.compile(r"\b(deutschlandweit|bundesweit)\b")
+_AT_WIDE = re.compile(r"\b(österreichweit|oesterreichweit)\b")
+_CH_WIDE = re.compile(r"\b(schweizweit|schweiz-weit)\b")
+_REMOTE_IN_LOCK = re.compile(
+    r"\b(?:work(?:ing)?\s+)?remote(?:ly)?\s*(?:role|position|job)?\s*(?:\(|\[|,|-|–|—|:|\s+)\s*"
+    r"(?:from\s+anywhere\s+(?:in|within|across)|within|across|throughout|only\s+in|only\s+from)\s+(?:the\s+)?([a-zäöüß .'-]{2,35})")
+_REMOTE_PAREN_LOCK = re.compile(r"\b(?:work(?:ing)?\s+)?remotely\s*\(\s*([a-zäöüß .'-]{2,35})\s*\)")
+_COUNTRY_ONLY_BASED = re.compile(
+    r"\b(us|u\.s\.|usa|united states|uk|u\.k\.|united kingdom|canada|india|australia|germany|deutschland|france|spain|italy|poland|netherlands|"
+    r"sweden|switzerland|austria|belgium|ireland|portugal|denmark|norway|finland|czechia|romania|greece|dach|nordics|baltics|benelux)"
+    r"(?:[- ](?:only|residents?)\b|\s+only\b|[- ]based\b(?!\s+(?:company|startup|scale-?up|firm|agency|studio|platform|business|org\w*|brand|venture|fintech|saas|provider|leader|marketplace|consultancy|group|hq|headquarters|office|client|customer|partner|tech|software|product|climate|energy|health|media|ai)\b))")
+_LOC_LANG_LOCK = [
+    ("DE", re.compile(r"wohnsitz\s+in\s+deutschland|innerhalb\s+deutschlands|mit\s+(?:wohn)?sitz\s+in\s+deutschland|in\s+deutschland\s+(?:ansässig|wohnhaft|gemeldet)|arbeitserlaubnis\s+(?:für|in)\s+deutschland")),
+    ("AT", re.compile(r"wohnsitz\s+in\s+österreich|innerhalb\s+österreichs")),
+    ("CH", re.compile(r"wohnsitz\s+in\s+der\s+schweiz|innerhalb\s+der\s+schweiz")),
+    ("FR", re.compile(r"basé[e]?\s+en\s+france|résidant\s+en\s+france|en\s+france\s+uniquement")),
+    ("NL", re.compile(r"woonachtig\s+in\s+nederland|gevestigd\s+in\s+nederland")),
+]
 _AUTH = re.compile(
-    r"(?:authori[sz]ed|eligible|legally (?:able|allowed|authori[sz]ed)|right|permission|permit)\s+to\s+work\s+in\s+(?:the\s+)?([a-z .]{2,30})")
+    r"(?:authori[sz]ed|eligible|legally (?:able|allowed|authori[sz]ed)|right|permission|permit)\s+to\s+work\s+in\s+(?:the\s+)?([a-zäöüß .'-]{2,35})")
 _US_ONLY = re.compile(r"\b(?:us|u\.s\.|usa|united states)[- ](?:based|only|residents?)\b|\bremote\s*[(,\-–]\s*(?:us|usa|united states|u\.s\.)\b"
                       r"|\bremote\s*[(,\-–]\s*(?:uk|united kingdom|canada|india|australia)\b|\b(?:uk|canada)[- ](?:based|only)\b")
-_ANYWHERE = re.compile(r"work from anywhere|anywhere in the world|from anywhere|location[- ]independent|fully distributed|remote[- ]worldwide|globally remote|work remotely from any")
-_EUROPE_REMOTE = re.compile(r"(?:remote|anywhere|based)\s+(?:in|within|across|from)\s+(?:the\s+)?(?:eu\b|europe|european union|emea|eea|cee|central europe|eastern europe)"
-                            r"|(?:european|cet|cest|emea|eu)\s+time ?zones?|within europe|across europe|anywhere in europe|remote,?\s*(?:eu|europe|emea)\b")
+_APPLY_Q = [
+    re.compile(r"(?:are\s+you|do\s+you)\s+(?:currently\s+|already\s+|physically\s+)?(?:living|live|residing|reside|located|based|working)\s+(?:in|within)\s+(?:the\s+)?([a-zäöüß .,'/&()-]{2,45})"),
+    re.compile(r"(?:already|currently)\s+(?:living|residing|located|based)\s+(?:in|within)\s+(?:the\s+)?([a-zäöüß .,'/&()-]{2,45})"),
+    re.compile(r"(?:are\s+you|do\s+you)\s+(?:legally\s+)?(?:authori[sz]ed|authorised|eligible|permitted|entitled|allowed)\s+to\s+work\s+(?:in|within)\s+(?:the\s+)?([a-zäöüß .,'/&()-]{2,45})"),
+    re.compile(r"(?:do\s+you\s+(?:have|hold)\s+(?:a\s+)?(?:valid\s+)?(?:work\s+permit|right\s+to\s+work|visa|residency)\s+(?:in|for)\s+)(?:the\s+)?([a-zäöüß .,'/&()-]{2,45})"),
+    re.compile(r"(?:willing|planning|able|in\s+the\s+process)\s+(?:to\s+|of\s+)?(?:relocat\w*|mov\w*)\s+to\s+(?:the\s+)?([a-zäöüß .,'/&()-]{2,45})"),
+    re.compile(r"(?:wohnen|leben)\s+sie\s+(?:aktuell\s+|derzeit\s+|bereits\s+)?in\s+(?:der\s+)?([a-zäöüß .'-]{2,35})"),
+]
+_ANYWHERE = re.compile(
+    r"work(?:ing)?(?:\s+remotely)?\s+from\s+anywhere|"
+    r"remote(?:ly)?\s+from\s+anywhere|"
+    r"anywhere\s+in\s+the\s+world|"
+    r"(?:based|located|live|living|hire|hiring)\s+(?:from\s+)?anywhere|"
+    r"location[- ]independent|"
+    r"fully\s+distributed|"
+    r"remote[- ]worldwide|"
+    r"globally\s+remote|"
+    r"work\s+remotely\s+from\s+any\s+country")
+_EUROPE_REMOTE = re.compile(
+    r"(?:remote(?:ly)?|work(?:ing)?|hire|hiring|anywhere|based|located|living|residing|available|open|candidates?)\s+"
+    r"(?:from\s+)?(?:in|within|across|throughout|from)\s+(?:the\s+)?(?:eu\b|europe\b|european union|emea\b|eea\b|cee\b|central europe|eastern europe)"
+    r"|(?:european|cet|cest|emea|eu)\s+time ?zones?"
+    r"|\bremote\s*[,(\-–:]\s*(?:eu|europe|emea|eea)\b")
 _TZ = re.compile(r"(?:utc|gmt)\s*([+\-−–]\s*\d{1,2}(?::\d\d)?)\s*(?:to|-|–|—|and|through)\s*(?:utc|gmt)?\s*([+\-−–]\s*\d{1,2}(?::\d\d)?)")
 _CET_PM = re.compile(r"\b(?:cet|cest)\s*(?:\+/-|±|\+-|plus or minus)\s*(\d)")
 _US_TZ = re.compile(r"\b(?:est|edt|pst|pdt|cst|mst|eastern|pacific)\s+(?:time|hours|time ?zone|working hours|overlap)|overlap with (?:us|u\.s\.|est|pst|eastern|pacific)")
 
-EU_TERMS = ("eu", "the eu", "european union", "europe", "eea", "eu/eea", "an eu country", "eu countries")
+EU_TERMS = ("eu", "the eu", "european union", "europe", "emea", "eea", "eu/eea", "an eu country", "eu countries", "european")
 
-
-_ANY_REGION = re.compile(r"^\s*(?:in|within|across)\s+(?:the\s+)?(?:us\b|u\.s\.|usa|united states|north america|canada|americas|latam|latin america|uk\b|united kingdom|india|australia|apac)")
+_ANY_PREP = re.compile(r"^\s*(?:in|within|across|from|throughout|of)\s+(?:the\s+)?([a-zäöüß .'-]{2,40})")
 
 
 def _anywhere(desc):
     for m in _ANYWHERE.finditer(desc):
-        tail = desc[m.end():m.end() + 45]
-        if re.search(r"\b(for|up to)\b.{0,25}\b(days?|weeks?|months?)\b|\d+\s*(days?|weeks?)", tail):
+        tail = desc[m.end():m.end() + 55]
+        if re.search(r"\b(for|up to)\b.{0,25}\b(days?|weeks?|months?)\b|\d+\s*(days?|weeks?)|\bworkation\b|\bper year\b|\bannually\b", tail):
             continue  # 'work from anywhere for 4 weeks a year' is a perk, not a remote policy
-        if _ANY_REGION.search(tail):
-            continue  # 'anywhere in the US' is not worldwide
+        pm = _ANY_PREP.match(tail)
+        if pm:
+            phrase = _first_words(pm.group(1), 4)
+            if any(w in phrase for w in ("world", "globe", "earth", "planet")):
+                return True
+            if geo.has_any(phrase, geo.EUROPE_WORDS):
+                continue  # 'anywhere in Europe' is Europe-remote, not worldwide
+            tc = geo.countries_in(phrase)
+            if (tc and "HU" not in tc) or geo.non_hu_subregions(phrase) or geo.has_any(phrase, geo.AMERICAS_WORDS + geo.APAC_WORDS):
+                continue  # 'anywhere in Ireland' / 'anywhere in North America' is NOT worldwide
         return True
     return False
 
@@ -174,7 +236,79 @@ def _tz_num(s):
 
 
 def _first_words(s, n=3):
-    return " ".join(s.strip(" .").split()[:n])
+    return " ".join(s.strip(" .,;:()[]").split()[:n])
+
+
+def _target_lock(target):
+    """Interpret a phrase like 'Germany', 'the US', 'DACH', 'the EU'. Returns (label, codes) if it locks out Hungary, else (None, [])."""
+    t = _first_words(target, 4)
+    if not t:
+        return None, []
+    tc = geo.countries_in(t)
+    if "HU" in tc:
+        return None, []
+    if any(re.search(r"(?<![a-z])" + re.escape(eu) + r"(?![a-z])", t) for eu in EU_TERMS):
+        return None, []
+    sr = geo.non_hu_subregions(t)
+    if sr:
+        return sr[0], tc
+    if tc:
+        return ", ".join(geo.label(c) for c in tc[:2]), tc
+    return None, []
+
+
+def _country_lock(desc, loc_low, questions, known_countries):
+    """Find explicit country or non-HU subregion restrictions in apply questions, description, or location text.
+    Returns (label, codes, kind) or (None, [], None)."""
+    # 1. Application screening questions (strongest signal: direct residency / work-auth gate)
+    for q in questions or []:
+        ql = (q or "").lower()
+        for pat in _APPLY_Q:
+            for m in pat.finditer(ql):
+                lab, codes = _target_lock(m.group(1))
+                if lab:
+                    return lab, codes, "apply_form"
+
+    # 2. Explicit country-wide / domestic remote phrasing
+    for text in (loc_low, desc):
+        m = _COUNTRY_WIDE.search(text)
+        if m:
+            lab, codes = _target_lock(m.group(1))
+            if lab:
+                return lab, codes, "country_wide"
+        if _DE_WIDE.search(text):
+            return "Germany", ["DE"], "country_wide"
+        if _AT_WIDE.search(text):
+            return "Austria", ["AT"], "country_wide"
+        if _CH_WIDE.search(text):
+            return "Switzerland", ["CH"], "country_wide"
+        for pat in (_REMOTE_IN_LOCK, _REMOTE_PAREN_LOCK):
+            for m in pat.finditer(text):
+                lab, codes = _target_lock(m.group(1))
+                if lab:
+                    return lab, codes, "country_wide"
+
+    # 3. Explicit residency / living / based-in / relocation clauses
+    for pat in (_LIVING_OR_MOVING, _NEG_COUNTRY, _RESIDENT_OF, _OPEN_TO, _ONLY_HIRING):
+        for m in pat.finditer(desc):
+            lab, codes = _target_lock(m.group(1))
+            if lab:
+                return lab, codes, "residency"
+
+    for code, pat in _LOC_LANG_LOCK:
+        if pat.search(desc):
+            return geo.label(code), [code], "residency"
+
+    for text in (loc_low, desc[:5000]):
+        for m in _COUNTRY_ONLY_BASED.finditer(text):
+            lab, codes = _target_lock(m.group(1))
+            if lab:
+                return lab, codes, "only"
+
+    if re.search(r"\bnationwide\b", desc[:4000]) and len(known_countries) == 1 and known_countries[0] != "HU":
+        return geo.label(known_countries[0]), [known_countries[0]], "country_wide"
+
+    return None, [], None
 
 
 def geo_and_eligibility(job, text_low, wp):
@@ -187,13 +321,23 @@ def geo_and_eligibility(job, text_low, wp):
             if c not in countries:
                 countries.append(c)
     worldwide = geo.has_any(loc_low, geo.WORLDWIDE)
-    europe_word = geo.has_any(" " + loc_low + " ", geo.EUROPE_WORDS)
+    europe_word = geo.has_any(loc_low, geo.EUROPE_WORDS)
     americas_word = geo.has_any(loc_low, geo.AMERICAS_WORDS)
+    loc_subregions = geo.non_hu_subregions(loc_low)
+
+    home = PROFILE["home"]
+    desc = text_low[:12000]
+    questions = job.get("screening_questions") or []
+
+    # Check explicit restrictions early so we can also surface the country if locations only said "Remote".
+    lock_lab, lock_codes, lock_kind = _country_lock(desc, loc_low, questions, countries) if wp == "remote" else (None, [], None)
+    if not countries and lock_codes:
+        countries = list(lock_codes)
 
     eu_countries = [c for c in countries if geo.is_europe(c)]
     if "HU" in countries:
         region = "Hungary"
-    elif eu_countries or europe_word:
+    elif eu_countries or europe_word or loc_subregions:
         region = "Europe"
     elif worldwide:
         region = "Worldwide"
@@ -204,8 +348,6 @@ def geo_and_eligibility(job, text_low, wp):
     else:
         region = "Not stated"
 
-    home = PROFILE["home"]
-    desc = text_low[:12000]
     lab = ", ".join(geo.label(c) for c in countries[:3])
 
     if "HU" in countries:
@@ -213,36 +355,39 @@ def geo_and_eligibility(job, text_low, wp):
                     hu_why={"remote": "Remote, Hungary listed", "hybrid": "Hybrid in Hungary", "onsite": "Office in Hungary"}.get(wp, "Based in Hungary"))
 
     if wp != "remote":
-        if wp == "unknown" and not countries and not worldwide and not europe_word:
+        if wp == "unknown" and not countries and not worldwide and not europe_word and not loc_subregions:
             return dict(countries=countries, region=region, hu="maybe", hu_why="Location and remote policy not stated")
         if wp == "unknown" and (worldwide or europe_word) and not countries:
             return dict(countries=countries, region=region, hu="maybe", hu_why="Europe-wide listing, remote policy not stated")
-        if not lab and region == "Not stated":
+        if not lab and not loc_subregions and region == "Not stated":
             return dict(countries=countries, region=region, hu="no",
                         hu_why={"hybrid": "Hybrid, office location not stated", "onsite": "Office job, location not stated"}.get(wp, "Not listed as remote"))
-        where = lab or region
+        where = lab or (loc_subregions[0] if loc_subregions else region)
         return dict(countries=countries, region=region, hu="no",
                     hu_why={"hybrid": f"Hybrid in {where}", "onsite": f"Office in {where}"}.get(wp, f"In {where}, not listed as remote"))
 
     # --- remote ---
-    neg = None
-    for m in _NEG_COUNTRY.finditer(desc):
-        target = _first_words(m.group(1))
-        tc = geo.countries_in(target)
-        if any(t in target for t in EU_TERMS) or "HU" in tc or (tc and all(geo.is_europe(c) for c in tc) and "europe" in target):
-            continue
-        if tc:
-            neg = geo.label(tc[0])
-            break
     auth_eu = False
+    auth_neg = None
     for m in _AUTH.finditer(desc):
-        target = _first_words(m.group(1))
-        if any(target.startswith(t) for t in EU_TERMS):
+        target = _first_words(m.group(1), 4)
+        if any(re.search(r"(?<![a-z])" + re.escape(t) + r"(?![a-z])", target) for t in EU_TERMS):
             auth_eu = True
             continue
-        tc = geo.countries_in(target)
-        if tc and "HU" not in tc and not neg:
-            neg = geo.label(tc[0])
+        al, ac = _target_lock(target)
+        if al and not auth_neg:
+            auth_neg = al
+            if not countries and ac:
+                countries = list(ac)
+                eu_countries = [c for c in countries if geo.is_europe(c)]
+                lab = ", ".join(geo.label(c) for c in countries[:3])
+                if eu_countries:
+                    region = "Europe"
+                elif any(c in ("US", "CA") for c in countries):
+                    region = "North America"
+                elif countries:
+                    region = "Other"
+
     us_only = bool(_US_ONLY.search(loc_low + " " + desc[:3000]))
 
     tz_ok = None
@@ -255,18 +400,35 @@ def geo_and_eligibility(job, text_low, wp):
     if _CET_PM.search(desc) or _CET_PM.search(loc_low):
         tz_ok = True
 
+    # Strongest explicit locks (apply form question, country-wide remote, explicit residency lock) override vague aggregator tags.
+    if lock_lab:
+        if lock_kind == "apply_form":
+            return dict(countries=countries, region=region, hu="no", hu_why=f"Remote, apply form asks for {lock_lab} residency")
+        if lock_kind == "country_wide":
+            return dict(countries=countries, region=region, hu="no", hu_why=f"Remote, {lock_lab}-wide only")
+        if lock_kind == "only":
+            return dict(countries=countries, region=region, hu="no", hu_why=f"Remote, {lock_lab} only")
+        if worldwide or europe_word:
+            return dict(countries=countries, region=region, hu="maybe", hu_why=f"Listed as remote Europe, but asks to be in {lock_lab}")
+        return dict(countries=countries, region=region, hu="no", hu_why=f"Remote, must be in {lock_lab}")
+
+    if loc_subregions and not (worldwide or europe_word):
+        return dict(countries=countries, region=region, hu="no", hu_why=f"Remote, {loc_subregions[0]} only")
+
     non_eu_only = bool(countries) and not eu_countries
     if (americas_word or non_eu_only) and not europe_word:
         # Location restricted to the Americas or other non-European countries
         if us_only or not worldwide:
-            if tz_ok is True or _US_TZ.search(desc):
+            if tz_ok is True:
                 return dict(countries=countries, region=region, hu="maybe", hu_why=f"Remote in {lab or 'the Americas'}; your time zone listed, residency may be required")
             return dict(countries=countries, region=region, hu="no", hu_why=f"Remote, {lab or 'Americas'} only")
         return dict(countries=countries, region=region, hu="maybe", hu_why=f"Listed as worldwide and {lab}; check residency")
-    if neg and not (worldwide or europe_word):
-        return dict(countries=countries, region=region, hu="no", hu_why=f"Remote, must be in {neg}")
-    if neg:
-        return dict(countries=countries, region=region, hu="maybe", hu_why=f"Listed as remote Europe, but asks to be in {neg}")
+
+    if auth_neg and not (worldwide or europe_word):
+        return dict(countries=countries, region=region, hu="no", hu_why=f"Remote, must be in {auth_neg}")
+    if auth_neg:
+        return dict(countries=countries, region=region, hu="maybe", hu_why=f"Listed as remote Europe, but asks to be in {auth_neg}")
+
     if worldwide or _anywhere(desc):
         if us_only and not worldwide:
             return dict(countries=countries, region=region, hu="no", hu_why="Remote, US only")
@@ -276,14 +438,14 @@ def geo_and_eligibility(job, text_low, wp):
         return dict(countries=countries, region="Europe" if region in ("Not stated", "Other") else region,
                     hu="yes", hu_why="Remote, Europe" + (" (EU work rights)" if auth_eu and not europe_word else ""))
     if tz_ok is True:
+        if countries:
+            return dict(countries=countries, region=region, hu="maybe", hu_why=f"Remote in {lab}; your time zone fits, check if Hungary works")
         return dict(countries=countries, region=region, hu="yes", hu_why="Remote, your time zone allowed")
     if us_only or tz_ok is False:
         return dict(countries=countries, region=region, hu="no", hu_why=f"Remote, {lab or 'US/UK'} only" if us_only else "Remote, time zone outside yours")
     if countries:
         non_eu = [c for c in countries if not geo.is_europe(c)]
         if non_eu and not eu_countries:
-            if _US_TZ.search(desc):
-                return dict(countries=countries, region=region, hu="maybe", hu_why=f"Remote in {lab}; US-hours overlap asked")
             return dict(countries=countries, region=region, hu="no", hu_why=f"Remote in {lab}")
         return dict(countries=countries, region=region, hu="maybe", hu_why=f"Remote in {lab}; check if Hungary works")
     return dict(countries=countries, region=region, hu="maybe", hu_why="Remote, country not stated")

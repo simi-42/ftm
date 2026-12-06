@@ -2,6 +2,7 @@
 import hashlib
 import html
 import re
+import unicodedata
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 
@@ -68,8 +69,16 @@ def clean_title(t):
     return t
 
 
+_BAD_COMPANY = re.compile(r"^(?:[🌍🌎🌏📍🏢💼]|unknown$|multiple locations$|various locations$|remote$|worldwide$|anywhere$)", re.I)
+
+
+def is_bad_company(c):
+    s = (c or "").strip()
+    return not s or bool(_BAD_COMPANY.search(s))
+
+
 def norm_company(c):
-    c = (c or "").lower()
+    c = unicodedata.normalize("NFKC", c or "").lower()
     c = c.replace("&", "and")
     c = _CO_SUFFIX.sub(" ", c)
     c = re.sub(r"^the\s+", "", c)

@@ -56,24 +56,28 @@ def rules(job, profile, family, sen, lang_flags, tags):
 
 # ---------- optional LLM pass ----------
 
-SYSTEM = ("You score job ads against one candidate. Reply with JSON only: "
-          '{"score": 0-100, "hu": "yes"|"maybe"|"no", "why": "<one sentence, max 25 words>", "gaps": ["<max 3 short items>"]}. '
+SYSTEM = ("You score job ads against one candidate and verify location eligibility. Reply with JSON only: "
+          '{"score": 0-100, "hu": "yes"|"maybe"|"no", "hu_why": "<short reason, max 12 words>", "why": "<one sentence, max 25 words>", "gaps": ["<max 3 short items>"]}. '
           "score = how well the candidate fits the role's requirements (seniority, skills, domain), not the location. "
-          "hu = can the candidate do this job while living in Hungary (EU citizen, UTC+1): yes if Hungary-based, remote worldwide, "
-          "remote Europe/EU/EMEA or her time zone is allowed; no if office/hybrid elsewhere or remote restricted to another country; maybe if unclear.")
+          "hu = can the candidate do this job while living in Hungary (EU citizen, UTC+1): "
+          "yes ONLY if Hungary-based, remote worldwide, remote Europe/EU/EMEA, or her time zone is allowed with no country residency lock; "
+          "no if office/hybrid elsewhere, or remote restricted to another country/subregion (e.g. Germany-wide, DACH, UK-only, US-only, or apply questions requiring residency/relocation to another country); "
+          "maybe if genuinely unclear.")
 
 
 def llm_score(job, profile, api_key, cv_text=None):
+    qs = job.get("screening_questions") or []
+    q_block = ("\nApply form questions:\n- " + "\n- ".join(qs) + "\n") if qs else ""
     body = {
         "model": profile["llm"]["model"],
-        "max_tokens": 200,
+        "max_tokens": 240,
         "system": [
             {"type": "text", "text": SYSTEM},
             {"type": "text", "text": "Candidate:\n" + (cv_text or profile["summary"]), "cache_control": {"type": "ephemeral"}},
         ],
         "messages": [{"role": "user", "content":
                       f"Job: {job['title']} at {job['company']}\nLocation: {'; '.join(job.get('locations') or []) or 'not stated'}\n"
-                      f"Workplace: {job.get('workplace')}\n\n{job.get('description', '')[:3500]}"}],
+                      f"Workplace: {job.get('workplace')}{q_block}\n\n{job.get('description', '')[:5500]}"}],
     }
     data = http.get_json("https://api.anthropic.com/v1/messages", method="POST", data=body, timeout=60, retries=1,
                          headers={"x-api-key": api_key, "anthropic-version": "2023-06-01"})
@@ -86,6 +90,7 @@ def llm_score(job, profile, api_key, cv_text=None):
     return {
         "score": int(max(0, min(100, out.get("score", 0)))),
         "hu": out.get("hu") if out.get("hu") in ("yes", "maybe", "no") else None,
+        "hu_why": str(out.get("hu_why", ""))[:120],
         "why": str(out.get("why", ""))[:200],
         "gaps": [str(g)[:80] for g in (out.get("gaps") or [])][:3],
         "tokens": usage.get("input_tokens", 0) + usage.get("cache_read_input_tokens", 0) + usage.get("output_tokens", 0),

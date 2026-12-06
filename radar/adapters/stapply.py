@@ -25,7 +25,7 @@ BOARD_SOURCES = {"remoteok": "remoteok", "weworkremotely": "wwr", "welcometothej
 DESIGN_RE = r"(?i)(design|\bux\b|\bui\b|user experience|interaction|experience architect)"
 WANT = ["title", "company", "url", "apply_url", "location", "locations", "country_iso", "region", "is_remote", "workplace_type",
         "posted_at", "source_created_at", "employment_type", "experience", "salary_summary", "ats_type"]
-DESC = 3000
+DESC = 8000
 
 
 def norm_key(key):
@@ -95,8 +95,15 @@ def read(manifest=None, parquet=None, log=print):
         title = r.get("title") or ""
         if not title_family(title) or not r.get("url"):
             continue
-        wp = (r.get("workplace_type") or "").lower()
-        remote = r.get("is_remote") is True or "remote" in wp
+        wp = (r.get("workplace_type") or "").lower().strip()
+        if "hybrid" in wp:
+            wp_norm, remote = "hybrid", False
+        elif wp in ("onsite", "on-site", "on site", "office", "in-office", "in office"):
+            wp_norm, remote = "onsite", False
+        elif r.get("is_remote") is True or "remote" in wp:
+            wp_norm, remote = "remote", True
+        else:
+            wp_norm, remote = (wp or None), False
         place = r.get("location") or ""
         if not _keep_place(r.get("country_iso"), remote, place):
             continue
@@ -109,7 +116,7 @@ def read(manifest=None, parquet=None, log=print):
         emp = r.get("employment_type")
         posted = r.get("posted_at") or r.get("source_created_at")
         job = make_job(title=title, company=r.get("company") or "", url=r["url"], source="stapply", kind="ats",
-                       locations=locs, workplace="remote" if remote else (wp or None), posted=str(posted) if posted else None,
+                       locations=locs, remote=True if remote else None, workplace=wp_norm, posted=str(posted) if posted else None,
                        description=html_to_text(r.get("description") or "", DESC), emp=[emp] if isinstance(emp, str) else emp,
                        salary=r.get("salary_summary"), apply_url=r.get("apply_url"),
                        extra_geo=[geo.label(r["country_iso"].upper())] if r.get("country_iso") else [],

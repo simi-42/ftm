@@ -162,6 +162,56 @@ class SearchAndVerify(unittest.TestCase):
         self.assertEqual((live, fill.get("company")), ("page live", "Acme"))
         self.assertEqual(verify.check({"url": "https://expired.test/jobs/1/x"})[0], "closed")
 
+    def test_deep_research_personio_and_apply_questions(self):
+        job_html = ('<html><script type="application/ld+json">{"@type":"JobPosting","title":"(Senior) Product Designer (m/f/d)",'
+                    '"hiringOrganization":{"name":"1KOMMA5°"},"description":"You work remotely (Germany-wide), with offices in Hamburg, Berlin or Munich.",'
+                    '"jobLocation":[{"address":{"addressLocality":"Hamburg","addressCountry":"DE"}},{"address":{"addressLocality":"Berlin","addressCountry":"DE"}}]}</script>'
+                    '<script>var err="This job is no longer available";</script></html>')
+        apply_html = ('<html><form><label>First name*</label>'
+                      '<label class="form-label">Are you already living in Germany or are you in the process of moving to Germany within the next 3 months?*</label></form></html>')
+        fixtures({"1komma5grad.jobs.personio.com/job/2619626/apply": apply_html,
+                  "1komma5grad.jobs.personio.com/job/2619626": job_html})
+        live, fill = verify.check({"url": "https://1komma5grad.jobs.personio.com/job/2619626"})
+        self.assertEqual(live, "page live")
+        self.assertEqual(fill["company"], "1KOMMA5°")
+        self.assertIn("Germany-wide", fill["description"])
+        self.assertEqual(fill["screening_questions"],
+                         ["Are you already living in Germany or are you in the process of moving to Germany within the next 3 months?"])
+
+    def test_deep_research_greenhouse_ashby_and_plain_html(self):
+        gh = {"title": "Senior Product Designer", "location": {"name": "Remote, UK"}, "offices": [{"name": "London"}],
+              "content": "<p>Design great things for UK customers.</p>",
+              "questions": [{"label": "First Name"}, {"label": "Are you legally authorized to work in the United Kingdom?"}]}
+        ashby_html = ('<html><script>window.__appData = {"organization":{"name":"AshCo"},"posting":{"locationName":"Berlin, Germany",'
+                      '"workplaceType":"Hybrid","isRemote":false,"descriptionPlain":"Own design systems in Berlin.",'
+                      '"applicationForm":{"sections":[{"fields":[{"field":{"title":"Do you currently reside in Germany?"}}]}]}}};</script></html>')
+        plain_html = ('<html><nav>Home Jobs</nav><main><h1>Product Designer</h1><p>' + ("Design B2B tools remotely within France. " * 15) +
+                      '</p><label>Are you currently living in France?</label></main></html>')
+        agg_html = '<html><body><a href="https://boards-api.greenhouse.io/x">x</a><a href="https://job-boards.greenhouse.io/ghco/jobs/99">Apply now</a></body></html>'
+        fixtures({
+            "boards-api.greenhouse.io/v1/boards/ghco/jobs/99": gh,
+            "jobs.ashbyhq.com/ashco/11111111-2222-3333-4444-555555555555": ashby_html,
+            "plain.example/jobs/1/pd": plain_html,
+            "uxjobs.io/jobs/99": agg_html,
+        })
+        live, fill = verify.check({"url": "https://job-boards.greenhouse.io/ghco/jobs/99"})
+        self.assertEqual(live, "page live")
+        self.assertIn("Are you legally authorized to work in the United Kingdom?", fill["screening_questions"])
+
+        live, fill = verify.check({"url": "https://jobs.ashbyhq.com/ashco/11111111-2222-3333-4444-555555555555"})
+        self.assertEqual((live, fill["company"], fill["workplace_hint"]), ("page live", "AshCo", "hybrid"))
+        self.assertEqual(fill["screening_questions"], ["Do you currently reside in Germany?"])
+
+        live, fill = verify.check({"url": "https://plain.example/jobs/1/pd"})
+        self.assertEqual(live, "page live")
+        self.assertIn("remotely within France", fill["description"])
+        self.assertEqual(fill["screening_questions"], ["Are you currently living in France?"])
+
+        # Aggregator page hops to the real Greenhouse posting + screening questions
+        live, fill = verify.check({"url": "https://uxjobs.io/jobs/99"})
+        self.assertEqual(live, "page live")
+        self.assertIn("Are you legally authorized to work in the United Kingdom?", fill["screening_questions"])
+
 
 
 class BoardReaders(unittest.TestCase):
@@ -173,10 +223,13 @@ class BoardReaders(unittest.TestCase):
     def test_job_card_links(self):
         card = ('<a href="/jobs/senior-product-designer-kit-9283"><span>10 days ago</span><h3>Senior Product Designer - Product Growth</h3>'
                 '<p>Kit</p><span>10 days ago</span><span>Anywhere in the World</span><span>$172,000</span></a>'
-                '<a href="/jobs/x"><span>🇩🇰</span><span>København, DK</span> <b>Senior UX Designer</b> <i>Twoday</i></a>')
+                '<a href="/jobs/x"><span>🇩🇰</span><span>København, DK</span> <b>Senior UX Designer</b> <i>Twoday</i></a>'
+                '<a href="https://1komma5grad.jobs.personio.com/job/2619626"><h3>(Senior) Product Designer - 1KOMMA5°</h3>'
+                '<span>🌍 Multiple locations</span><span>Remote</span></a>')
         jobs = boards.links_jobs(card, "https://board.example/remote-design-jobs", {"id": "rw"})
         self.assertEqual([(j["title"], j["company"]) for j in jobs],
-                         [("Senior Product Designer - Product Growth", "Kit"), ("Senior UX Designer", "Twoday")])
+                         [("Senior Product Designer - Product Growth", "Kit"), ("Senior UX Designer", "Twoday"),
+                          ("(Senior) Product Designer", "1KOMMA5°")])
         self.assertEqual(jobs[0]["posted"], boards.posted_from_ago("10 days ago"))
         self.assertNotIn("$", jobs[0]["title"] + jobs[0]["company"])
 

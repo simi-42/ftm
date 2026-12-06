@@ -36,7 +36,13 @@ FIXTURES = {
          "compensation": {"compensationTierSummary": "€90K – €110K"}}]},
     "remotive.com/api": {"jobs": [{"id": 1, "url": "https://remotive.com/remote-jobs/design/senior-product-designer-1", "title": "Senior Product Designer",
         "company_name": "Delta", "job_type": "full_time", "publication_date": "2026-11-21T00:00:00", "candidate_required_location": "Worldwide",
-        "description": "<p>" + LONG + "</p>"}, {"id": 2, "url": "u", "title": "Copywriter", "company_name": "Z"}]},
+        "description": "<p>" + LONG + "</p>"},
+        {"id": 3, "url": "https://unverified.example/jobs/pd-1", "title": "Senior Product Designer",
+         "company_name": "UnverifiedCo", "job_type": "full_time", "publication_date": "2026-11-21T00:00:00", "candidate_required_location": "Worldwide",
+         "description": "<p>" + LONG + "</p>"},
+        {"id": 2, "url": "u", "title": "Copywriter", "company_name": "Z"}]},
+    "remotive.com/remote-jobs/design/senior-product-designer-1": "<html><main><h1>Senior Product Designer</h1><p>Work from anywhere in the world. " + LONG + "</p></main></html>",
+    "epsilon.test/jobs/1": '<html><script type="application/ld+json">{"@type":"JobPosting","title":"Lead UX Designer","hiringOrganization":{"name":"Epsilon"},"jobLocationType":"TELECOMMUTE","applicantLocationRequirements":{"@type":"Country","name":"European Union"},"description":"Lead our design system across Europe. ' + LONG + '"}</script></html>',
     "weworkremotely.com": open(FX / "wwr.xml").read() if (FX / "wwr.xml").exists() else "",
     "raw.githubusercontent.com/sarabrunettini": (FX / "hiddenjobs.json").read_text(),
     "example-board.test": """<html><head><script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting","title":"Lead UX Designer",
@@ -45,7 +51,12 @@ FIXTURES = {
     "next-board.test": """<html><script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"jobs":[{"title":"Product Designer","slug":"pd-zeta",
         "company":{"name":"Zeta"},"location":"Amsterdam, Netherlands","remote":false,"postedAt":"2026-11-10"},{"title":"Sales Lead","slug":"s"}]}}}</script></html>""",
     "links-board.test": """<html><body><a href="/job/1">Senior Product Designer at Eta</a><a href="/about">About us</a>
-        <a href="https://jobs.ashbyhq.com/theta/123">Product Designer</a></body></html>""",
+        <a href="https://jobs.ashbyhq.com/theta/123">Product Designer</a>
+        <a href="https://1komma5grad.jobs.personio.com/job/2619626"><h3>(Senior) Product Designer - 1KOMMA5°</h3><span>🌍 Multiple locations</span><span>Remote</span></a></body></html>""",
+    "1komma5grad.jobs.personio.com/job/2619626/apply": '<html><form><label>Are you already living in Germany or are you in the process of moving to Germany within the next 3 months?*</label></form></html>',
+    "1komma5grad.jobs.personio.com/job/2619626": ('<html><script type="application/ld+json">{"@type":"JobPosting","title":"(Senior) Product Designer (m/f/d)",'
+        '"hiringOrganization":{"name":"1KOMMA5°"},"description":"' + LONG + ' You work remotely (Germany-wide), with offices in Hamburg, Berlin or Munich.",'
+        '"jobLocation":[{"address":{"addressLocality":"Hamburg","addressCountry":"DE"}},{"address":{"addressLocality":"Berlin","addressCountry":"DE"}}]}</script></html>'),
     "api.ashbyhq.com/posting-api/job-board/theta": {"jobs": [{"id": "t1", "title": "Product Designer", "location": "Budapest, Hungary", "workplaceType": "OnSite",
         "employmentType": "PartTime", "publishedAt": "2026-11-15T08:00:00Z", "jobUrl": "https://jobs.ashbyhq.com/theta/123", "descriptionPlain": LONG}]},
 }
@@ -116,6 +127,15 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(by[("Delta", "Senior Product Designer")]["hu"], "yes")
         self.assertEqual(by[("Iota", "Senior Product Designer")]["hu"], "yes")
         self.assertEqual(by[("Epsilon", "Lead UX Designer")]["hu"], "yes")
+        # Board job whose page couldn't be verified is demoted to 'maybe' (kept visible, not in 'yes')
+        unver = by[("UnverifiedCo", "Senior Product Designer")]
+        self.assertEqual((unver["live"], unver["hu"]), ("unverified", "maybe"))
+        # 1KOMMA5° board card is researched on Personio + /apply form -> 'no', real company, concrete locations, screening question saved
+        k5 = by[("1KOMMA5°", "(Senior) Product Designer")]
+        self.assertEqual(k5["hu"], "no")
+        self.assertEqual(k5["cc"], ["DE"])
+        self.assertTrue(any("living in Germany" in q for q in k5.get("rq", [])))
+        self.assertIn("Hamburg", k5["loc"])
         self.assertIn(("Zeta", "Product Designer"), by)
         theta = by[("Theta", "Product Designer")]
         self.assertEqual((theta["kind"], theta["hu"]), ("ats", "yes"))
@@ -127,16 +147,19 @@ class Pipeline(unittest.TestCase):
         self.assertGreater(meta["boards"]["discovered"], 20)  # harvested from Hidden Jobs URLs
         self.assertTrue(meta["sources"][0]["ok"])
 
-        # second run: Acme job disappears from its board -> closed
+        # second run: Acme job disappears from its board -> closed; cached research for 1KOMMA5° persists without wiping out!
         FIX2 = dict(http.FIXTURES)
         p = self.tmp / "fx" / "acme_empty.txt"
         p.write_text(json.dumps({"jobs": []}))
-        FIX2 = {("boards-api.greenhouse.io/v1/boards/acme/jobs"): str(p), **{k: v for k, v in http.FIXTURES.items() if "acme" not in k}}
+        FIX2 = {("boards-api.greenhouse.io/v1/boards/acme/jobs"): str(p),
+                **{k: v for k, v in http.FIXTURES.items() if "acme" not in k and "1komma5grad" not in k}}
         http.FIXTURES = FIX2
         run.main(["--no-search"])
         jobs2 = {j["id"]: j for j in json.loads((run.PUB / "jobs.json").read_text())["jobs"]}
         self.assertEqual(jobs2[acme["id"]]["live"], "closed")
         self.assertEqual(jobs2[gamma["id"]]["first"], gamma["first"])
+        self.assertEqual(jobs2[k5["id"]]["hu"], "no")
+        self.assertTrue(any("living in Germany" in q for q in jobs2[k5["id"]].get("rq", [])))
 
 
 def classify_ok(t):

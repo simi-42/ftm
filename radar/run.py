@@ -18,12 +18,14 @@ from urllib.parse import urlparse
 
 from . import alert, classify, detect, geo, http, score, verify
 from .adapters import ats, boards, search, stapply
-from .model import TODAY, company_domain, job_key, norm_company
+from .model import TODAY, company_domain, is_bad_company, job_key, norm_company
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG, DATA, PUB = ROOT / "config", ROOT / "data", ROOT / "docs" / "data"
 KIND_RANK = {"ats": 0, "board": 1, "search": 2}
 HU_RANK = {"yes": 0, "maybe": 1, "no": 2}
+RESEARCH_VERSION = 2
+_VAGUE_LOC = re.compile(r"^(?:[🌍🌎🌏📍]\s*)?(?:remote(?:\s+job)?|multiple locations|various locations|anywhere|worldwide|global|flexible|not stated|n/a)$", re.I)
 
 
 def load(path, default=None):
@@ -381,7 +383,7 @@ class Run:
             if g["region"] in ("North America", "Other") and wp != "remote":
                 continue
             j.update(fam=fam, sen=sen, wp=wp, **g, tags=tags)
-            unknown = j["company"] in ("", "Unknown")
+            unknown = is_bad_company(j["company"])
             key = ("url|" + j["url"]) if unknown else job_key(j["company"], j["title"])
             groups.setdefault(key, []).append(j)
         recs = {}
@@ -390,11 +392,14 @@ class Run:
             p = items[0]
             best = self._merged_eligibility(items, p, max((x.get("description", "") for x in items), key=len))
             desc = max((x.get("description", "") for x in items), key=len)
-            locs, cc, tags, srcs, emp = [], [], [], [], []
+            locs, hints, cc, tags, srcs, emp = [], [], [], [], [], []
             for x in items:
                 for l in x["locations"]:
                     if l and l not in locs:
                         locs.append(l)
+                for h in x.get("geo_hint") or []:
+                    if h and h not in hints:
+                        hints.append(h)
                 for c in x["countries"]:
                     if c not in cc:
                         cc.append(c)
@@ -435,7 +440,7 @@ class Run:
                     sen, senw = classify.level_from_years(yr[0]), f"Ad asks for {yr[1]} of experience"
                     if sen in drop:
                         continue
-            sc, parts, matched, dom, flags, gaps = score.rules(merged, self.profile, p["fam"], sen, lf, tags)
+            sc, parts, matched, matched_domains, flags, gaps = score.rules(merged, self.profile, p["fam"], sen, lf, tags)
             jid = hashlib.sha1(key.encode()).hexdigest()[:12]
             dom = next((x["company_domain"] for x in items if x.get("company_domain")), None) or self.known_domains.get(norm_company(p["company"]))
             if not dom:
@@ -448,13 +453,13 @@ class Run:
             if posted and posted > TODAY:
                 posted = TODAY
             recs[jid] = {
-                "id": jid, "title": clean_title(p["title"]), "company": p["company"] if p["company"] != "Unknown" else "",
+                "id": jid, "title": clean_title(p["title"]), "company": "" if is_bad_company(p["company"]) else p["company"],
                 "url": p["url"], "apply": p.get("apply_url"), "sources": srcs, "kind": p["kind"],
-                "loc": loc_label(locs, cc), "cc": cc, "region": best["region"], "wp": best["wp"], "hu": best["hu"], "huw": best["hu_why"],
-                "emp": emp, "sen": sen, "senw": senw, "fam": p["fam"], "score": sc, "rules": sc, "parts": parts, "skills": matched, "domains": dom,
+                "loc": loc_label(locs, best["countries"]), "cc": best["countries"], "region": best["region"], "wp": best["wp"], "hu": best["hu"], "huw": best["hu_why"],
+                "emp": emp, "sen": sen, "senw": senw, "fam": p["fam"], "score": sc, "rules": sc, "parts": parts, "skills": matched, "domains": matched_domains,
                 "flags": flags, "gaps": gaps, "posted": posted, "tags": tags, "salary": next((x["salary"] for x in items if x.get("salary")), None),
                 "snip": desc[:320], "live": "verified" if p["kind"] == "ats" else "listed", "checked": TODAY, "imp": imp, "dom": dom,
-                "_desc": desc, "_locs": locs, "_board": p.get("board"),
+                "_desc": desc, "_locs": locs, "_hints": hints, "_board": p.get("board"),
             }
         self.cur = recs
         log(f"{len(self.raw)} raw listings → {len(recs)} unique design jobs")
@@ -503,7 +508,10 @@ class Run:
                 start = min((src_first.get(s.get("n"), TODAY) for s in r.get("sources", [])), default=TODAY)
                 if r["first"] <= start:
                     r["undated"] = True
-            if r["kind"] != "ats" and m.get("live") and days_between(m.get("checked"), TODAY) < 3:
+            res = m.get("res")
+            if isinstance(res, dict) and res.get("v") == RESEARCH_VERSION and days_between(res.get("at"), TODAY) < 7:
+                self._apply_cached_research(r, res)
+            elif r["kind"] != "ats" and m.get("live") and days_between(m.get("checked"), TODAY) < 3 and r.get("hu") == "no":
                 r["live"], r["checked"] = m["live"], m["checked"]
             if m.get("llm"):
                 self._apply_llm(r, m["llm"])
@@ -528,6 +536,9 @@ class Run:
                     closed += 1
                 else:
                     carried += 1
+                res = m.get("res")
+                if isinstance(res, dict) and res.get("v") == RESEARCH_VERSION and days_between(res.get("at"), TODAY) < 7:
+                    self._apply_cached_research(old, res)
                 self.cur[jid] = old
             else:
                 if old.get("posted") and old["posted"] < (date.fromisoformat(TODAY) - timedelta(days=400)).isoformat():
@@ -537,19 +548,55 @@ class Run:
                     dropped += 1
                     meta.pop(jid, None)
                     continue
+                res = m.get("res")
+                if isinstance(res, dict) and res.get("v") == RESEARCH_VERSION and days_between(res.get("at"), TODAY) < 7:
+                    self._apply_cached_research(old, res)
                 self.cur[jid] = old
                 carried += 1
         log(f"lifecycle: {closed} closed, {carried} carried over, {dropped} dropped")
 
-    # ---------- 7. verify board/search finds ----------
-    def verify(self, limit=300):
-        todo = [r for r in self.cur.values() if r.get("kind") != "ats" and r.get("live") != "closed"
-                and (r.get("live") == "listed" or days_between(r.get("checked"), TODAY) >= 3)]
-        todo.sort(key=lambda r: -r.get("score", 0))
+    def _apply_cached_research(self, r, res):
+        """Re-apply persisted preliminary research so subsequent runs don't lose verified location/score data."""
+        r["_researched"] = True
+        if r.get("kind") != "ats" and res.get("live"):
+            r["live"] = res["live"]
+        if res.get("at"):
+            r["checked"] = res["at"]
+        if res.get("live") == "closed":
+            r["live"] = "closed"
+            r["closed"] = res.get("closed") or res.get("at") or TODAY
+            return
+        for k in ("company", "dom", "loc", "cc", "region", "wp", "hu", "huw", "emp", "sen", "senw",
+                  "parts", "skills", "domains", "flags", "gaps", "posted", "imp", "snip", "rq"):
+            if k in res and res[k] is not None:
+                r[k] = res[k]
+        if res.get("locs"):
+            r["_locs"] = res["locs"]
+        if res.get("score") is not None:
+            r["rules"] = res["score"]
+            r["score"] = res["score"]
+        if res.get("ok"):
+            r["res"] = True
+
+    # ---------- 7. preliminary research & verification on real job pages ----------
+    def verify(self, limit=500):
+        """Research candidate jobs on their real page, ATS API and apply form before publishing."""
+        def needs_research(r):
+            if r.get("live") == "closed":
+                return False
+            if r.get("hu") in ("yes", "maybe"):
+                if not r.get("_researched"):
+                    return True
+                return r.get("kind") != "ats" and days_between(r.get("checked"), TODAY) >= 3
+            return r.get("kind") != "ats" and (r.get("live") == "listed" or days_between(r.get("checked"), TODAY) >= 3)
+
+        todo = [r for r in self.cur.values() if needs_research(r)]
+        # Always research Hungary "yes" first (catch false positives), then "maybe", then remaining board liveness checks.
+        todo.sort(key=lambda r: (HU_RANK.get(r.get("hu"), 2), r.get("kind") == "ats", -r.get("score", 0)))
         todo = todo[:limit]
         if not todo or self.time_left() < 300:
             return
-        log(f"verifying {len(todo)} board/search listings on their own pages")
+        log(f"researching {len(todo)} jobs on their own pages and apply forms")
 
         def one(r):
             try:
@@ -557,42 +604,149 @@ class Run:
             except Exception:
                 return r, ("unverified", {})
 
-        with cf.ThreadPoolExecutor(12) as ex:
+        reclassified = closed = 0
+        with cf.ThreadPoolExecutor(16) as ex:
             for r, (live, fill) in ex.map(one, todo):
-                r["live"], r["checked"] = live, TODAY
+                old_hu = r.get("hu")
                 m = self.state["jobs"].setdefault(r["id"], {"first": TODAY})
-                m["live"], m["checked"] = live, TODAY
                 if live == "closed":
-                    r["closed"] = TODAY
-                if fill.get("company") and not r.get("company"):
-                    r["company"] = fill["company"]
-                if fill.get("org_url") and not r.get("dom"):
-                    r["dom"] = company_domain(fill["org_url"])
-                if fill.get("locations") or fill.get("workplace_hint"):
-                    if fill.get("locations") and not r.get("loc"):
-                        r["loc"] = " · ".join(fill["locations"][:3])
-                    self._reclassify(r, fill)
+                    r["live"], r["checked"], r["closed"] = "closed", TODAY, TODAY
+                    m["live"], m["checked"], m["closed"] = "closed", TODAY, TODAY
+                    m["res"] = {"v": RESEARCH_VERSION, "at": TODAY, "live": "closed", "closed": TODAY, "ok": True}
+                    closed += 1
+                    continue
+                if r.get("kind") != "ats":
+                    r["live"] = live
+                r["checked"] = TODAY
+                m["live"], m["checked"] = r["live"], TODAY
+                self._apply_research(r, live, fill)
+                if r.get("hu") != old_hu:
+                    reclassified += 1
+                self._save_research(m, r, ok=(live == "page live"))
+        log(f"  research: {reclassified} eligibility changes, {closed} closed")
 
-    def _reclassify(self, r, fill):
-        """Re-run workplace and Hungary checks with what the job's own page says, if that is clearer."""
+    def _save_research(self, m, r, ok=False):
+        rec = {"v": RESEARCH_VERSION, "at": TODAY, "live": r.get("live"), "ok": ok}
+        for k in ("company", "dom", "loc", "cc", "region", "wp", "hu", "huw", "emp", "sen", "senw",
+                  "parts", "skills", "domains", "flags", "gaps", "posted", "imp", "snip", "rq"):
+            v = r.get(k)
+            if v not in (None, "", [], {}):
+                rec[k] = v
+        if r.get("_locs"):
+            rec["locs"] = r["_locs"][:8]
+        if r.get("rules") is not None:
+            rec["score"] = r["rules"]
+        m["res"] = rec
+
+    def _apply_research(self, r, live, fill):
+        """Merge researched page/ATS/apply-form data and re-run location, eligibility, and CV scoring."""
         from .model import make_job
-        desc = fill.get("description") or r.get("_desc") or r.get("snip", "")
-        locs = list(dict.fromkeys((r.get("_locs") or ([r["loc"]] if r.get("loc") else [])) + (fill.get("locations") or [])))
-        j = make_job(title=r["title"], company=r.get("company", ""), url=r["url"], source="verify", kind="board", locations=locs,
-                     workplace=fill.get("workplace_hint"), description=desc)
+        r["_researched"] = True
+        fill = fill or {}
+        if fill.get("company") and is_bad_company(r.get("company")) and not is_bad_company(fill["company"]):
+            r["company"] = fill["company"]
+        if fill.get("org_url") and not r.get("dom"):
+            r["dom"] = company_domain(fill["org_url"])
+        if fill.get("posted") and not r.get("posted"):
+            floor = (date.fromisoformat(TODAY) - timedelta(days=400)).isoformat()
+            if fill["posted"] >= floor:
+                r["posted"] = min(fill["posted"], TODAY)
+
+        orig_desc = r.get("_desc") or r.get("snip") or ""
+        new_desc = fill.get("description") or ""
+        desc = new_desc if len(new_desc) > len(orig_desc) else orig_desc
+        if new_desc and len(new_desc) >= 300 and r.get("kind") != "ats":
+            desc = new_desc  # real job page text beats aggregator summary
+        if desc:
+            r["_desc"] = desc
+            r["snip"] = desc[:320]
+
+        qs = fill.get("screening_questions") or r.get("rq") or []
+        if qs:
+            r["rq"] = qs[:4]
+
+        # If we couldn't verify a board/search listing on its real page, don't leave it in "From Hungary: Yes".
+        if live == "unverified":
+            if r.get("hu") == "yes" and (r.get("kind") != "ats" or len(desc) < 120):
+                r["hu"] = "maybe"
+                huw = r.get("huw") or "Listed as remote"
+                if "unverified" not in huw.lower():
+                    r["huw"] = f"{huw} (page couldn't be verified)"
+            return
+
+        r["res"] = True
+        orig_locs = list(r.get("_locs") or ([r["loc"]] if r.get("loc") else []))
+        fill_locs = [l for l in (fill.get("locations") or []) if l]
+        has_concrete_fill = any(geo.countries_in(l) for l in fill_locs)
+        if has_concrete_fill:
+            # Drop vague aggregator placeholders ("Remote", "Multiple locations", "Anywhere") once the real page gives concrete places.
+            kept = [l for l in orig_locs if not _VAGUE_LOC.match(l.strip())] if r.get("kind") != "ats" else orig_locs
+            locs = list(dict.fromkeys(fill_locs + kept))
+        else:
+            locs = list(dict.fromkeys(orig_locs + fill_locs))
+
+        hints = list(dict.fromkeys((r.get("_hints") or []) + (fill.get("geo_hint") or [])))
+        if "hungary" in (r.get("tags") or []) and not any(geo.countries_in(l) for l in locs + hints):
+            hints.append("Hungary")
+
+        wp_hint = fill.get("workplace_hint") or (None if r.get("wp") in (None, "unknown") else r.get("wp"))
+        j = make_job(title=r["title"], company=r.get("company", ""), url=r["url"], source="verify", kind=r.get("kind", "board"),
+                     locations=locs, remote=fill.get("remote_flag"), workplace=wp_hint, description=desc,
+                     emp=fill.get("emp_hint") or r.get("emp") or [], extra_geo=hints)
+        if qs:
+            j["screening_questions"] = qs
+
         low = (r["title"] + "\n" + desc).lower()
         wp = classify.workplace(j, low)
         g = classify.geo_and_eligibility(j, low, wp)
-        if r.get("hu") == "maybe" or r.get("wp") == "unknown":
-            r.update(wp=wp, hu=g["hu"], huw=g["hu_why"], region=g["region"], cc=g["countries"])
+
+        hu, huw = g["hu"], g["hu_why"]
+        if hu == "yes" and r.get("kind") != "ats" and len(desc) < 120:
+            hu = "maybe"
+            huw = f"{huw} (page had no readable description)"
+
+        r.update(wp=wp, hu=hu, huw=huw, region=g["region"], cc=g["countries"], _locs=locs, _hints=hints)
+        if locs:
+            r["loc"] = loc_label(locs, g["countries"])
+
+        # Re-run employment, language flags, seniority from experience, impact, and CV match score on full researched text.
+        if len(desc) > len(orig_desc) or fill.get("emp_hint"):
+            emp = list(r.get("emp") or [])
+            for e in classify.employment(j, low):
+                if e not in emp:
+                    emp.append(e)
+            r["emp"] = emp
+            lf = classify.language_flags(low)
+            tags = list(r.get("tags") or [])
+            if not r.get("imp"):
+                it = classify.impact_text(low)
+                if it:
+                    r["imp"] = "Ad " + it
+                    if "impact" not in tags:
+                        tags.append("impact")
+                        r["tags"] = tags
+            sen, senw = r.get("sen", "unspecified"), r.get("senw")
+            if sen == "unspecified":
+                yr = classify.years_required(desc)
+                if yr:
+                    sen, senw = classify.level_from_years(yr[0]), f"Ad asks for {yr[1]} of experience"
+                    r["sen"], r["senw"] = sen, senw
+            sc, parts, matched, matched_domains, flags, gaps = score.rules(j, self.profile, r.get("fam"), sen, lf, tags)
+            r.update(rules=sc, parts=parts, skills=matched, domains=matched_domains, flags=flags, gaps=gaps)
+            if not r.get("llm"):
+                r["score"] = sc
 
     # ---------- 8. optional LLM pass ----------
     def _apply_llm(self, r, l):
         r["llm"] = {"s": l["score"], "why": l.get("why", ""), "gaps": l.get("gaps", [])}
         r["score"] = l["score"]
-        if r.get("hu") == "maybe" and l.get("hu") in ("yes", "no"):
-            r["hu"] = l["hu"]
-            r["huw"] = (r.get("huw") or "") + " (read by AI)"
+        lhu = l.get("hu")
+        if lhu in ("yes", "maybe", "no") and (
+            (r.get("hu") == "maybe" and lhu in ("yes", "no"))
+            or (r.get("hu") == "yes" and lhu in ("maybe", "no"))
+        ):
+            r["hu"] = lhu
+            r["huw"] = (l.get("hu_why") or r.get("huw") or "") + " (read by AI)"
 
     def llm(self):
         key = http.secret("ANTHROPIC_API_KEY")
@@ -607,8 +761,8 @@ class Run:
         cv = http.secret("CV_TEXT")
         for r in todo[: cfg["max_per_run"]]:
             try:
-                res = score.llm_score({"title": r["title"], "company": r["company"], "locations": r["_locs"], "workplace": r["wp"],
-                                       "description": r["_desc"]}, self.profile, key, cv)
+                res = score.llm_score({"title": r["title"], "company": r["company"], "locations": r.get("_locs") or ([r["loc"]] if r.get("loc") else []),
+                                       "workplace": r["wp"], "description": r["_desc"], "screening_questions": r.get("rq") or []}, self.profile, key, cv)
             except Exception as e:
                 log(f"  llm failed: {type(e).__name__} {str(e)[:100]}")
                 break

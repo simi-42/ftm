@@ -383,7 +383,8 @@ def _company_from_url(url):
 
 _AGO = re.compile(r"^(?:posted\s+)?(?:(\d+|an?|one)\s*(minute|min|hour|hr|day|week|wk|month|mo)s?\s+ago|(\d+)\s*([hdwm])(?:\s+ago)?|today|yesterday|just now|new)$", re.I)
 _PAY = re.compile(r"[$€£¥₹]|\b(?:usd|eur|gbp|chf|huf|pln)\b|\b\d{2,3}(?:[,.]\d{3})+\b|\b\d{2,3}k\b", re.I)
-_PLACE = re.compile(r"\b(?:anywhere|remote|worldwide|global|hybrid|on-?site|in[- ]office|europe|emea|eu\b|uk\b|usa?\b|americas|apac|latam|timezone|utc|cet|gmt)", re.I)
+_PLACE = re.compile(r"\b(?:anywhere|remote|worldwide|global|hybrid|on-?site|in[- ]office|europe|emea|eu\b|uk\b|usa?\b|americas|apac|latam|timezone|utc|cet|gmt|multiple locations|various locations)|[🌍🌎🌏📍]", re.I)
+_BAD_CO = re.compile(r"^(?:[🌍🌎🌏📍🏢💼🕒⏰💰💵💶]|(?:apply|view|see|save|new|featured|full[- ]time|part[- ]time|contract|freelance|internship|multiple locations|various locations|remote|hybrid|on-?site|design|product|ux|ui)\b)", re.I)
 _UNITS = {"min": 0, "minute": 0, "hour": 0, "hr": 0, "h": 0, "day": 1, "d": 1, "week": 7, "wk": 7, "w": 7, "month": 30, "mo": 30, "m": 30}
 
 
@@ -431,8 +432,12 @@ def parse_card(inner):
             continue
         elif not loc and (_PLACE.search(t) or geo.countries_in(t)):
             loc = t
-        elif not company and len(t.split()) <= 6 and re.search(r"[^\W\d_]{2,}", t) and not re.search(r"^(?:apply|view|see|save|new|featured|full[- ]time|part[- ]time|contract)\b", t, re.I):
+        elif not company and len(t.split()) <= 6 and re.search(r"[^\W\d_]{2,}", t) and not _BAD_CO.search(t):
             company = t
+    if not company:
+        t2, c2 = split_title_company(title)
+        if c2 and title_family(t2) and not _BAD_CO.search(c2):
+            title, company = t2, c2
     return title, company, loc, posted
 
 

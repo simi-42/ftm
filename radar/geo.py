@@ -40,37 +40,77 @@ COUNTRY_NAMES = {
     "US": "United States", "CA": "Canada", "IN": "India", "IL": "Israel", "SG": "Singapore", "AU": "Australia", "NZ": "New Zealand", "JP": "Japan",
     "AE": "UAE", "BR": "Brazil", "MX": "Mexico", "AR": "Argentina", "CO": "Colombia", "CL": "Chile", "ZA": "South Africa", "NG": "Nigeria", "KE": "Kenya",
     "EG": "Egypt", "PH": "Philippines", "KR": "South Korea", "CN": "China", "HK": "Hong Kong", "TW": "Taiwan", "GE": "Georgia", "AM": "Armenia",
+    "PK": "Pakistan", "GH": "Ghana", "VN": "Vietnam", "ID": "Indonesia", "TH": "Thailand", "MY": "Malaysia", "PE": "Peru", "UY": "Uruguay",
+    "CR": "Costa Rica", "MA": "Morocco", "SA": "Saudi Arabia", "QA": "Qatar", "LK": "Sri Lanka", "BD": "Bangladesh", "TN": "Tunisia", "EC": "Ecuador",
+    "PA": "Panama", "JO": "Jordan", "LB": "Lebanon", "SN": "Senegal",
 }
 OTHER = {
     "US": ["united states", "usa", "u.s.", "u.s.a", "new york", "nyc", "san francisco", "sf bay", "bay area", "los angeles", "seattle", "austin", "boston",
            "chicago", "denver", "atlanta", "miami", "washington, dc", "washington dc", "portland, or", "san diego", "san jose", "palo alto", "mountain view",
-           "menlo park", "brooklyn", "philadelphia", "dallas", "houston", "salt lake", "minneapolis", "pittsburgh", "raleigh", "nashville", "phoenix"],
-    "CA": ["canada", "toronto", "vancouver", "montreal", "montréal", "ottawa", "calgary", "waterloo"],
-    "IN": ["india", "bangalore", "bengaluru", "mumbai", "delhi", "gurgaon", "gurugram", "noida", "hyderabad", "pune", "chennai"],
-    "IL": ["israel", "tel aviv", "tel-aviv"], "SG": ["singapore"], "AU": ["australia", "sydney", "melbourne", "brisbane", "perth"],
-    "NZ": ["new zealand", "auckland", "wellington"], "JP": ["japan", "tokyo"], "AE": ["uae", "united arab emirates", "dubai", "abu dhabi"],
-    "BR": ["brazil", "brasil", "são paulo", "sao paulo"], "MX": ["mexico", "méxico", "mexico city"], "AR": ["argentina", "buenos aires"],
-    "CO": ["colombia", "bogota", "bogotá", "medellin"], "CL": ["chile", "santiago"], "ZA": ["south africa", "cape town", "johannesburg"],
-    "NG": ["nigeria", "lagos"], "KE": ["kenya", "nairobi"], "EG": ["egypt", "cairo"], "PH": ["philippines", "manila"], "KR": ["korea", "seoul"],
-    "CN": ["china", "shanghai", "beijing", "shenzhen"], "HK": ["hong kong"], "TW": ["taiwan", "taipei"], "GE": ["tbilisi"], "AM": ["armenia", "yerevan"],
+           "menlo park", "brooklyn", "philadelphia", "dallas", "houston", "salt lake", "minneapolis", "pittsburgh", "raleigh", "nashville", "phoenix",
+           "playa vista", "santa monica", "redwood city", "sunnyvale", "cupertino", "san mateo", "oakland", "boulder", "charlotte", "detroit", "columbus"],
+    "CA": ["canada", "toronto", "vancouver", "montreal", "montréal", "ottawa", "calgary", "waterloo", "edmonton", "quebec"],
+    "IN": ["india", "bangalore", "bengaluru", "mumbai", "delhi", "gurgaon", "gurugram", "noida", "hyderabad", "pune", "chennai", "kolkata", "ahmedabad"],
+    "IL": ["israel", "tel aviv", "tel-aviv", "jerusalem", "haifa"], "SG": ["singapore"], "AU": ["australia", "sydney", "melbourne", "brisbane", "perth", "adelaide"],
+    "NZ": ["new zealand", "auckland", "wellington", "christchurch"], "JP": ["japan", "tokyo", "osaka"], "AE": ["uae", "united arab emirates", "dubai", "abu dhabi"],
+    "BR": ["brazil", "brasil", "são paulo", "sao paulo", "rio de janeiro", "florianópolis", "belo horizonte", "curitiba"],
+    "MX": ["mexico", "méxico", "mexico city", "guadalajara", "monterrey"], "AR": ["argentina", "buenos aires", "córdoba"],
+    "CO": ["colombia", "bogota", "bogotá", "medellin", "medellín"], "CL": ["chile", "santiago"], "ZA": ["south africa", "cape town", "johannesburg", "pretoria"],
+    "NG": ["nigeria", "lagos", "abuja"], "KE": ["kenya", "nairobi"], "EG": ["egypt", "cairo", "alexandria"], "PH": ["philippines", "manila", "cebu"],
+    "KR": ["south korea", "korea", "seoul", "busan"], "CN": ["china", "shanghai", "beijing", "shenzhen", "hangzhou", "guangzhou"],
+    "HK": ["hong kong"], "TW": ["taiwan", "taipei"], "GE": ["tbilisi"], "AM": ["armenia", "yerevan"],
+    "PK": ["pakistan", "lahore", "karachi", "islamabad"], "GH": ["ghana", "accra"], "VN": ["vietnam", "viet nam", "ho chi minh", "hanoi"],
+    "ID": ["indonesia", "jakarta", "bali", "bandung"], "TH": ["thailand", "bangkok", "chiang mai"], "MY": ["malaysia", "kuala lumpur", "penang"],
+    "PE": ["peru", "perú", "lima"], "UY": ["uruguay", "montevideo"], "CR": ["costa rica"], "MA": ["morocco", "casablanca", "rabat"],
+    "SA": ["saudi arabia", "riyadh", "jeddah"], "QA": ["qatar", "doha"], "LK": ["sri lanka", "colombo"], "BD": ["bangladesh", "dhaka"],
+    "TN": ["tunisia", "tunis"], "EC": ["ecuador", "quito"], "PA": ["panama", "panama city"], "JO": ["jordan", "amman"], "LB": ["lebanon", "beirut"],
+    "SN": ["senegal", "dakar"],
 }
 US_STATES = {"AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS",
              "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "DC"}
 US_STATE_NAMES = ["california", "texas", "florida", "massachusetts", "illinois", "colorado", "washington state", "oregon", "north carolina", "virginia",
-                  "pennsylvania", "new jersey", "michigan", "minnesota", "utah", "arizona", "ohio", "tennessee", "maryland", "connecticut"]
+                  "pennsylvania", "new jersey", "michigan", "minnesota", "utah", "arizona", "ohio", "tennessee", "maryland", "connecticut", "delaware"]
 
 WORLDWIDE = ["worldwide", "anywhere", "global", "remote - global", "location independent", "work from anywhere", "earth", "all countries", "international"]
-EUROPE_WORDS = ["europe", "european", "emea", "eu ", " eu", "(eu)", "eu-", "eu,", "eea", "cet", "cest", "eet", "cee", "dach", "nordics", "baltics", "benelux",
+# Only European regions that actually include Hungary (not DACH, Nordics, Baltics, Benelux).
+EUROPE_WORDS = ["europe", "european", "emea", "eu", "eea", "cet", "cest", "eet", "cee",
                 "european union", "central europe", "eastern europe", "western europe", "european timezone", "european time zone"]
 AMERICAS_WORDS = ["americas", "north america", "latam", "latin america", "us only", "usa only", "us-only", "united states only", "canada only", "us timezone",
                   "us time zone", "est timezone", "pst timezone"]
 APAC_WORDS = ["apac", "asia pacific", "asia-pacific", "oceania", "anz"]
 
+# European subregions that do NOT include Hungary.
+NON_HU_SUBREGIONS = [
+    ("DACH", re.compile(r"(?<![a-z])(?:dach|d-a-ch)(?![a-z])", re.I)),
+    ("Nordics", re.compile(r"(?<![a-z])(?:nordics?|scandinavi\w*)(?![a-z])", re.I)),
+    ("Baltics", re.compile(r"(?<![a-z])(?:baltics?|baltic states)(?![a-z])", re.I)),
+    ("Benelux", re.compile(r"(?<![a-z])benelux(?![a-z])", re.I)),
+    ("UK & Ireland", re.compile(r"(?<![a-z])(?:uk\s*(?:&|and|/)\s*ireland|uki)(?![a-z])", re.I)),
+    ("Iberia", re.compile(r"(?<![a-z])(?:iberia|iberian)(?![a-z])", re.I)),
+]
+
 _PAT = []
 for code, words in list(EUROPE.items()) + list(OTHER.items()):
     for w in words:
         _PAT.append((re.compile(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])"), code))
-_STATE_PAT = re.compile(r",\s*(" + "|".join(sorted(US_STATES)) + r")\b(?!\s*[a-z])")
+
+_ALL_ISO = set(EUROPE) | set(OTHER)
+_ISO_ONLY = _ALL_ISO - US_STATES
+# Match ", XX" uppercase state/country suffix even when followed by " or Remote", ";", "|", "(", etc.
+_COMMA_CODE = re.compile(r",\s*([A-Z]{2})(?=$|[\s,;|/)\-–—0-9])")
+_TRAILING_LOW_ISO = re.compile(r",\s*(" + "|".join(sorted(c.lower() for c in ("US", "GB", "UK", "DE", "FR", "NL", "PL", "ES", "IT", "CH", "AT", "SE", "IE", "HU", "CA", "AU", "PT", "BE", "DK", "NO", "FI", "CZ", "RO"))) + r")\s*$")
+_ISO_LIST_SEP = re.compile(r"\s*[|/,;]\s*")
+
+_WORD_CACHE = {}
+
+
+def _word_re(w):
+    pat = _WORD_CACHE.get(w)
+    if pat is None:
+        s = w.strip()
+        pat = re.compile(r"(?<![a-z])" + re.escape(s) + r"(?![a-z])")
+        _WORD_CACHE[w] = pat
+    return pat
 
 
 def countries_in(text):
@@ -85,20 +125,66 @@ def countries_in(text):
         if pat.search(low):
             # 'georgia' and 'ca' style ambiguity is avoided by not listing them as words
             found.append(code)
-    if _STATE_PAT.search(text) and "US" not in found:
-        # "Austin, TX" style; skip ', CA' when Canada words present
-        m = _STATE_PAT.search(text).group(1)
-        if not (m == "CA" and "CA" in found):
-            found.append("US")
-    if any(s in low for s in US_STATE_NAMES) and "US" not in found:
+
+    # Pure ISO2 code list such as "MK | RO | HR | SK | BG" or "DE / AT / CH"
+    parts = [p.strip() for p in _ISO_LIST_SEP.split(text.strip()) if p.strip()]
+    if parts and all(len(p) == 2 and p.isupper() and (p in _ALL_ISO or p == "UK") for p in parts):
+        for p in parts:
+            code = "GB" if p == "UK" else p
+            if code not in found:
+                found.append(code)
+
+    # Trailing or comma-separated 2-letter codes: "Playa Vista, CA or Remote", "Warsaw, PL", "München, Bayern, DE"
+    for m in _COMMA_CODE.finditer(text):
+        code = m.group(1)
+        if code == "UK":
+            if "GB" not in found:
+                found.append("GB")
+            continue
+        if code in _ISO_ONLY:
+            if code not in found:
+                found.append(code)
+            continue
+        if code in US_STATES:
+            # Skip ambiguous codes when the country with the same ISO2 (e.g. DE, CA, IN) or a European city is already present.
+            if code in found:
+                continue
+            if code == "DE" and any(is_europe(c) for c in found):
+                if "DE" not in found:
+                    found.append("DE")
+                continue
+            if any(is_europe(c) for c in found) and "US" not in found and code in _ALL_ISO:
+                if code not in found:
+                    found.append(code)
+                continue
+            if "US" not in found:
+                found.append("US")
+
+    m_low = _TRAILING_LOW_ISO.search(text)
+    if m_low:
+        c = m_low.group(1).upper()
+        c = "GB" if c == "UK" else c
+        if c not in found:
+            found.append(c)
+
+    if any(_word_re(s).search(low) for s in US_STATE_NAMES) and "US" not in found:
         found.append("US")
     if "GB" in found and "IE" in found and "northern ireland" in low and "dublin" not in low and "republic" not in low:
         found.remove("IE")
     return found
 
 
+def non_hu_subregions(text):
+    """Return ordered list of non-Hungary European subregion labels (e.g. DACH, Nordics) found in text."""
+    if not text:
+        return []
+    return [name for name, pat in NON_HU_SUBREGIONS if pat.search(text)]
+
+
 def has_any(low, words):
-    return any(w in low for w in words)
+    if not low:
+        return False
+    return any(_word_re(w).search(low) for w in words if w.strip())
 
 
 def is_europe(code):

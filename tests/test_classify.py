@@ -8,8 +8,10 @@ from radar.model import make_job
 classify.set_profile(json.loads((pathlib.Path(__file__).parent.parent / "config" / "profile.json").read_text()))
 
 
-def elig(locations=None, desc="", remote=None, workplace=None, title="Senior Product Designer"):
+def elig(locations=None, desc="", remote=None, workplace=None, title="Senior Product Designer", questions=None):
     j = make_job(title=title, company="X", url="u", source="s", kind="ats", locations=locations or [], remote=remote, workplace=workplace, description=desc)
+    if questions:
+        j["screening_questions"] = questions
     low = (title + "\n" + desc).lower()
     wp = classify.workplace(j, low)
     return wp, classify.geo_and_eligibility(j, low, wp)
@@ -103,6 +105,65 @@ class Eligibility(unittest.TestCase):
     def test_unknown(self):
         wp, g = elig([])
         self.assertEqual(g["hu"], "maybe")
+
+    def test_country_wide_and_apply_questions(self):
+        # 1KOMMA5° real-world case: Germany-wide + apply form question
+        wp, g = elig(["Remote"], remote=True,
+                     desc="You work remotely (Germany-wide), with offices in Hamburg, Berlin or Munich.")
+        self.assertEqual((wp, g["hu"], g["countries"]), ("remote", "no", ["DE"]))
+        self.assertIn("Germany", g["hu_why"])
+
+        wp, g = elig(["Remote"], remote=True,
+                     desc="Great product design role.",
+                     questions=["Are you already living in Germany or are you in the process of moving to Germany within the next 3 months?"])
+        self.assertEqual((g["hu"], g["countries"]), ("no", ["DE"]))
+        self.assertIn("apply form", g["hu_why"].lower())
+
+        # Plain single-country remote without explicit lock stays 'maybe' (Balanced mode)
+        wp, g = elig(["Berlin"], remote=True, desc="Design our B2B SaaS platform.")
+        self.assertEqual(g["hu"], "maybe")
+
+    def test_false_positive_regressions(self):
+        # Wk Ireland case: "remote from anywhere in Ireland" is NOT worldwide
+        wp, g = elig(["IRL - Dublin"], remote=True,
+                     desc="Whether that be in the office, remote from anywhere in Ireland, or a mix.")
+        self.assertEqual(g["hu"], "no")
+
+        # OLX Spain case: CET timezone must NOT override explicit Spain country restriction to 'yes'
+        wp, g = elig(["Spain"], remote=True, desc="Time zones: CET +/- 2 hours allowed.")
+        self.assertEqual(g["hu"], "maybe")
+
+        # Cavallo US case: US timezone overlap must NOT upgrade US-only to 'maybe'
+        wp, g = elig(["United States"], remote=True, desc="Requires EST working hours overlap.")
+        self.assertEqual(g["hu"], "no")
+
+        # Lingraphica US case: fully remote within the U.S.
+        wp, g = elig(["Princeton, NJ, us"], remote=True,
+                     desc="This is a fully remote role within the U.S.; Must be able to travel within the U.S.")
+        self.assertEqual((g["hu"], g["countries"]), ("no", ["US"]))
+
+        # Subregions that exclude Hungary: DACH, Nordics, Baltics, Benelux
+        for sub in ("Remote - DACH", "Remote (Nordics)", "Remote, Benelux", "Baltics"):
+            wp, g = elig([sub], remote=True)
+            self.assertEqual(g["hu"], "no", sub)
+
+        # Product marketing copy "from anywhere" must NOT trigger worldwide remote
+        wp, g = elig(["Remote"], remote=True, desc="Our customers manage their fleets from anywhere in real time.")
+        self.assertEqual(g["hu"], "maybe")
+
+        # Company HQ ("Germany-based startup") must NOT block Europe-wide remote
+        wp, g = elig(["Remote - Europe"], remote=True, desc="We are a Germany-based startup hiring remotely across Europe.")
+        self.assertEqual(g["hu"], "yes")
+
+    def test_geo_edge_cases(self):
+        from radar import geo
+        self.assertEqual(geo.countries_in("Playa Vista, CA or Remote"), ["US"])
+        self.assertEqual(geo.countries_in("München, Bayern, DE"), ["DE"])
+        self.assertEqual(geo.countries_in("Berlin, DE"), ["DE"])
+        self.assertEqual(geo.countries_in("MK | RO | HR | SK | BG"), ["MK", "RO", "HR", "SK", "BG"])
+        self.assertEqual(geo.countries_in("Lahore, Islamabad"), ["PK"])
+        self.assertEqual(geo.countries_in("Accra, Greater Accra Region"), ["GH"])
+        self.assertFalse(geo.has_any("fleet street eugene", geo.EUROPE_WORDS))
 
 
 class Impact(unittest.TestCase):

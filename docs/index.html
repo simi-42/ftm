@@ -326,7 +326,8 @@ function card(j){
   if (j.loc) chips.push(`<span class="chip">${esc(j.loc)}</span>`);
   (j.emp || []).forEach(e => chips.push(`<span class="chip">${esc(LABELS.emp[e] || e)}</span>`));
   if (j.salary) chips.push(`<span class="chip num">${esc(j.salary)}</span>`);
-  chips.push(`<span class="chip ${j.live === "verified" || j.live === "page live" ? "live" : ""}">${esc(LABELS.live[j.live] || j.live)}${j.live === "closed" && j.closed ? " " + esc(j.closed) : ""}</span>`);
+  const liveLbl = j.rq && j.rq.length && j.live !== "closed" ? "Page & apply form checked" : (LABELS.live[j.live] || j.live);
+  chips.push(`<span class="chip ${j.live === "verified" || j.live === "page live" ? "live" : ""}"${j.res ? ' title="Job page researched before publishing"' : ""}>${esc(liveLbl)}${j.live === "closed" && j.closed ? " " + esc(j.closed) : ""}</span>`);
   (j.flags || []).forEach(f => chips.push(`<span class="chip flag">${esc(f)}</span>`));
   const open = OPEN.has(j.id);
   const p = j.parts || {};
@@ -338,7 +339,8 @@ function card(j){
       ${j.senw ? `<p class="small"><b>Level:</b> ${esc(LABELS.sen[j.sen] || j.sen)} (${esc(j.senw.charAt(0).toLowerCase() + j.senw.slice(1))})</p>` : ""}
       ${j.skills && j.skills.length ? `<p class="small"><b>Your skills it mentions:</b> ${esc([...new Set(j.skills.map(nice))].join(", "))}</p>` : ""}
       ${j.imp ? `<p class="small"><b>Impact:</b> ${esc(j.imp)}</p>` : ""}
-      ${j.domains && j.domains.length ? `<p class="small"><b>Domain:</b> ${esc([...new Set(j.domains.map(nice))].join(", "))}</p>` : ""}
+      ${Array.isArray(j.domains) && j.domains.length ? `<p class="small"><b>Domain:</b> ${esc([...new Set(j.domains.map(nice))].join(", "))}</p>` : ""}
+      ${j.rq && j.rq.length ? `<p class="small"><b>Apply form asks:</b> ${esc(j.rq.join(" · "))}</p>` : ""}
       ${j.gaps && j.gaps.length ? `<p class="small mute">${esc(j.gaps.join("; "))}</p>` : ""}
       ${j.snip ? `<div class="snip small">${esc(j.snip)}</div>` : ""}
       <div class="srcs small"><span class="mute">Found on:</span>${(j.sources || []).map(s => `<a href="${esc(s.u || j.url)}" rel="noopener" target="_blank">${esc(s.n)}</a>`).join("")}</div>
