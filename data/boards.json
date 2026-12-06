@@ -2936,6 +2936,16 @@
    "tags": [],
    "site_checked": "2026-12-05",
    "last_ok": "2026-12-06"
+  },
+  "ashby:mastodon": {
+   "company": "Mastodon",
+   "origin": "via Digital Rights Community",
+   "added": "2026-12-06",
+   "fails": 1,
+   "tags": [
+    "impact"
+   ],
+   "site_checked": "2026-12-06"
   }
  }
 }

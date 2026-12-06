@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T07:40:00+00:00",
- "duration_s": 129,
+ "updated": "2026-12-06T08:21:58+00:00",
+ "duration_s": 211,
  "full": false,
  "counts": {
-  "open": 5635,
-  "new_today": 127,
-  "hu_yes": 137,
+  "open": 5247,
+  "new_today": 118,
+  "hu_yes": 138,
   "alerts": 0,
-  "closed_recent": 1210
+  "closed_recent": 1012
  },
  "sources": [
   {
@@ -111,12 +111,12 @@
    "ok": true,
    "count": 0,
    "error": null,
-   "note": "Shows jobs only in a browser and has no job sitemap",
+   "note": "Rendered via headless browser in daily runs; also covered through search",
    "impact": true,
    "direct": "https://jobs.probablygood.org/?jobs_prod%5Bquery%5D=product%20designer",
    "closed": false,
-   "why": "needs_js",
-   "via": "page"
+   "why": "unclear",
+   "via": "js:page"
   },
   {
    "id": "relomote",
@@ -170,7 +170,7 @@
    "direct": "https://stillhiring.today/",
    "closed": false,
    "why": "needs_js",
-   "via": "page"
+   "via": "js:page"
   },
   {
    "id": "wttj",
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 26,
+   "count": 25,
    "error": null,
    "note": null,
    "impact": false,
@@ -501,17 +501,17 @@
    "name": "Northzone portfolio jobs",
    "url": "https://opportunities.northzone.com/jobs?q=designer",
    "origin": "VC talent boards",
-   "enabled": true,
+   "enabled": false,
    "search": false,
    "adapter": "getro",
-   "ok": false,
+   "ok": null,
    "count": 0,
-   "error": "FetchError: URLError https://opportunities.northzone.com/jobs?q=designer",
-   "note": "Moved to opportunities.northzone.com",
+   "error": null,
+   "note": "Board address (opportunities.northzone.com) no longer resolves",
    "impact": false,
    "direct": "https://opportunities.northzone.com/jobs?q=product%20designer",
-   "closed": false,
-   "why": "error",
+   "closed": true,
+   "why": "paused",
    "via": null
   },
   {
@@ -628,12 +628,12 @@
    "url": "https://climatebase.org/board/climatedesigners",
    "origin": "Follow the Money",
    "enabled": true,
-   "search": false,
+   "search": true,
    "adapter": "none",
    "ok": true,
    "count": 0,
    "error": null,
-   "note": "On Climatebase, which blocks automated reading; covered through search",
+   "note": "On Climatebase, which blocks automated reading; covered daily through search",
    "impact": true,
    "direct": "https://climatebase.org/board/climatedesigners",
    "closed": false,
@@ -664,12 +664,12 @@
    "url": "https://jobs.sustainableventures.co.uk/",
    "origin": "Follow the Money",
    "enabled": true,
-   "search": false,
+   "search": true,
    "adapter": "generic",
    "ok": true,
    "count": 0,
    "error": null,
-   "note": "Jobs in Climate Tech moved here; shows jobs only in a browser",
+   "note": "Jobs in Climate Tech moved here; covered daily through search",
    "impact": true,
    "direct": "https://jobs.sustainableventures.co.uk/",
    "closed": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2050 pages, 2 design, 2 opened"
+   "via": "sitemap: 2029 pages, 2 design, 2 opened"
   },
   {
    "id": "impactroles",
@@ -1087,8 +1087,8 @@
    "impact": true,
    "direct": "https://impactinvesting.careers/",
    "closed": false,
-   "why": "needs_js",
-   "via": "page"
+   "why": "no_match",
+   "via": "js:page"
   },
   {
    "id": "giin",
@@ -1105,8 +1105,8 @@
    "impact": true,
    "direct": "https://jobs.thegiin.org/",
    "closed": false,
-   "why": "needs_js",
-   "via": "page"
+   "why": "no_match",
+   "via": "js:page"
   },
   {
    "id": "80000hours",
@@ -1115,16 +1115,16 @@
    "origin": "Grassroots & Grace",
    "enabled": true,
    "search": true,
-   "adapter": "generic",
+   "adapter": "algolia",
    "ok": true,
-   "count": 0,
+   "count": 3,
    "error": null,
-   "note": "Shows jobs only in a browser; its sitemap lists organisations, not jobs",
+   "note": "Read directly from its public Algolia job index",
    "impact": true,
    "direct": "https://jobs.80000hours.org/?query=product%20designer",
    "closed": false,
-   "why": "needs_js",
-   "via": "page"
+   "why": "ok",
+   "via": "algolia:jobs_prod"
   },
   {
    "id": "eaopps",
@@ -1178,7 +1178,7 @@
    "direct": "https://altprotein.jobs/",
    "closed": false,
    "why": "needs_js",
-   "via": "page"
+   "via": "js:page"
   },
   {
    "id": "genderjobs",
@@ -1205,16 +1205,16 @@
    "origin": "Grassroots & Grace",
    "enabled": true,
    "search": true,
-   "adapter": "generic",
+   "adapter": "json_api",
    "ok": true,
-   "count": 0,
+   "count": 33,
    "error": null,
-   "note": null,
+   "note": "Read directly from its public jobs JSON API",
    "impact": true,
    "direct": "https://digitalrights.community/",
    "closed": false,
-   "why": "unclear",
-   "via": "page"
+   "why": "ok",
+   "via": "json_api"
   },
   {
    "id": "humanrightscareers",
@@ -1345,11 +1345,11 @@
   {
    "id": "socialenterpriseuk",
    "name": "Social Enterprise UK jobs",
-   "url": "https://www.socialenterprise.org.uk/jobs/",
+   "url": "https://www.socialenterprise.org.uk/jobs/feed/",
    "origin": "Grassroots & Grace",
    "enabled": true,
    "search": true,
-   "adapter": "generic",
+   "adapter": "rss",
    "ok": true,
    "count": 0,
    "error": null,
@@ -1357,8 +1357,8 @@
    "impact": true,
    "direct": "https://www.socialenterprise.org.uk/jobs/",
    "closed": false,
-   "why": "needs_js",
-   "via": "feed"
+   "why": "no_match",
+   "via": null
   },
   {
    "id": "charityjob",
@@ -1411,8 +1411,8 @@
    "impact": true,
    "direct": "https://www.hacesfalta.org/",
    "closed": false,
-   "why": "needs_js",
-   "via": "page"
+   "why": "no_match",
+   "via": "js:page"
   },
   {
    "id": "nachhaltigejobs",
@@ -1435,7 +1435,7 @@
   {
    "id": "jobverde",
    "name": "JOBVERDE",
-   "url": "https://www.jobverde.de/",
+   "url": "https://www.jobverde.de/gruene-jobs?q=designer",
    "origin": "Grassroots & Grace",
    "enabled": true,
    "search": true,
@@ -1445,9 +1445,9 @@
    "error": null,
    "note": null,
    "impact": true,
-   "direct": "https://www.jobverde.de/",
+   "direct": "https://www.jobverde.de/gruene-jobs?q=designer",
    "closed": false,
-   "why": "unclear",
+   "why": "no_match",
    "via": "page"
   },
   {
@@ -1561,20 +1561,20 @@
   {
    "id": "goodfoodjobs",
    "name": "Good Food Jobs",
-   "url": "https://www.goodfoodjobs.com/",
+   "url": "https://www.goodfoodjobs.com/search?q=designer",
    "origin": "Grassroots & Grace",
    "enabled": true,
-   "search": false,
+   "search": true,
    "adapter": "generic",
    "ok": true,
    "count": 0,
    "error": null,
    "note": null,
    "impact": true,
-   "direct": "https://www.goodfoodjobs.com/",
+   "direct": "https://www.goodfoodjobs.com/search?q=designer",
    "closed": false,
-   "why": "needs_js",
-   "via": "page"
+   "why": "no_match",
+   "via": "js:page"
   },
   {
    "id": "charityvillage",
@@ -1603,7 +1603,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 2,
    "error": null,
    "note": null,
    "impact": false,
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 22,
+   "count": 21,
    "error": null,
    "note": null,
    "impact": false,
@@ -1825,8 +1825,8 @@
    "impact": false,
    "direct": "https://career.digicpictures.com/jobs",
    "closed": false,
-   "why": "needs_js",
-   "via": "page"
+   "why": "no_match",
+   "via": "js:page"
   },
   {
    "id": "korm-ny-k2bq",
@@ -1844,7 +1844,7 @@
    "direct": "https://allas.dmu.gov.hu/DataCenter/Registration/JobAdvertisements/allasok",
    "closed": false,
    "why": "needs_js",
-   "via": "page"
+   "via": "js:page"
   },
   {
    "id": "idomsoft",
@@ -1879,8 +1879,8 @@
    "impact": false,
    "direct": "https://workfor.international.greenpeace.org",
    "closed": false,
-   "why": "needs_js",
-   "via": "page"
+   "why": "no_match",
+   "via": "recruitee api"
   },
   {
    "id": "ixdf-ek67",
@@ -1945,7 +1945,7 @@
   "on": true
  },
  "boards": {
-  "tracked": 223,
+  "tracked": 224,
   "ok": 216,
   "failed": [
    {
@@ -1982,9 +1982,14 @@
     "key": "generic:https://jobs.lifesum.com/",
     "company": "Lifesum",
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
+   },
+   {
+    "key": "ashby:mastodon",
+    "company": "Mastodon",
+    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/mastodon?includeCompensation=true"
    }
   ],
-  "discovered": 58
+  "discovered": 59
  },
  "companies": {
   "total": 480,
@@ -1992,10 +1997,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 36,
+  "results": 114,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 30,
   "errors": 0
  },
  "llm": {
