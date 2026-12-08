@@ -2941,7 +2941,7 @@
    "company": "Mastodon",
    "origin": "via Digital Rights Community",
    "added": "2026-12-06",
-   "fails": 5,
+   "fails": 6,
    "tags": [
     "impact"
    ],
@@ -2960,7 +2960,7 @@
    "company": "Alpaca",
    "origin": "search",
    "added": "2026-12-07",
-   "fails": 3,
+   "fails": 4,
    "tags": [],
    "site_checked": "2026-12-07"
   },

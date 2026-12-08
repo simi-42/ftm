@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T05:25:35+00:00",
- "duration_s": 213,
+ "updated": "2026-12-08T17:26:38+00:00",
+ "duration_s": 126,
  "full": false,
  "counts": {
-  "open": 5102,
-  "new_today": 30,
-  "hu_yes": 156,
+  "open": 5118,
+  "new_today": 51,
+  "hu_yes": 162,
   "alerts": 0,
-  "closed_recent": 1290
+  "closed_recent": 1296
  },
  "sources": [
   {
@@ -253,7 +253,7 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 2,
+   "count": 3,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 25,
+   "count": 26,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 18,
+   "count": 24,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 150,
+   "count": 151,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 38,
+   "count": 39,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2049 pages, 2 design, 2 opened"
+   "via": "sitemap: 2064 pages, 2 design, 2 opened"
   },
   {
    "id": "impactroles",
@@ -883,7 +883,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 2,
+   "count": 3,
    "error": null,
    "note": null,
    "impact": true,
@@ -955,14 +955,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://www.devnetjobs.org/",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "humanitairejobs",
@@ -1693,7 +1693,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 33,
+   "count": 32,
    "error": null,
    "note": null,
    "impact": false,
@@ -1747,7 +1747,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 7,
+   "count": 9,
    "error": null,
    "note": null,
    "impact": false,
@@ -1855,14 +1855,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://career.idomsoft.hu/jobs/budapest/",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "ok",
+   "via": "page links"
   },
   {
    "id": "greenpeace-ly64",
@@ -1946,13 +1946,8 @@
  },
  "boards": {
   "tracked": 231,
-  "ok": 221,
+  "ok": 222,
   "failed": [
-   {
-    "key": "generic:https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs",
-    "company": "Good On You",
-    "error": "FetchError: 429 Too Many Requests https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs"
-   },
    {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
@@ -2007,10 +2002,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 21,
-  "results": 124,
-  "boards_found": 1,
-  "jobs": 21,
+  "queries": 0,
+  "results": 0,
+  "boards_found": 0,
+  "jobs": 0,
   "errors": 0
  },
  "llm": {
