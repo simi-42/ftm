@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T17:25:18+00:00",
- "duration_s": 338,
- "full": true,
+ "updated": "2026-12-08T05:25:35+00:00",
+ "duration_s": 213,
+ "full": false,
  "counts": {
-  "open": 5109,
-  "new_today": 242,
-  "hu_yes": 152,
+  "open": 5102,
+  "new_today": 30,
+  "hu_yes": 156,
   "alerts": 0,
-  "closed_recent": 1281
+  "closed_recent": 1290
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 596,
+   "count": 589,
    "error": null,
    "note": null,
    "impact": false,
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 48,
+   "count": 46,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 27,
+   "count": 25,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 7,
+   "count": 6,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 18,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": false,
@@ -595,7 +595,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 30,
+   "count": 32,
    "error": null,
    "note": null,
    "impact": false,
@@ -613,7 +613,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 24,
+   "count": 22,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 156,
+   "count": 150,
    "error": null,
    "note": null,
    "impact": true,
@@ -721,14 +721,14 @@
    "search": false,
    "adapter": "generic",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://veganjobs.com/remote-vegan-jobs/",
    "closed": false,
-   "why": "no_match",
-   "via": "feed"
+   "why": "ok",
+   "via": "page links"
   },
   {
    "id": "4dayweek",
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 36,
+   "count": 38,
    "error": null,
    "note": null,
    "impact": false,
@@ -829,14 +829,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
-   "why": "no_match",
-   "via": "sitemap: 1996 pages, 1 design, 1 opened"
+   "why": "ok",
+   "via": "sitemap: 2049 pages, 2 design, 2 opened"
   },
   {
    "id": "impactroles",
@@ -1033,7 +1033,7 @@
    "impact": true,
    "direct": "https://www.joshswaterjobs.com/",
    "closed": false,
-   "why": "no_match",
+   "why": "unclear",
    "via": "page"
   },
   {
@@ -1231,7 +1231,7 @@
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "unclear",
+   "why": "no_match",
    "via": "feed"
   },
   {
@@ -1340,7 +1340,7 @@
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8395 pages, 26 design, 26 opened"
+   "via": "sitemap: 8356 pages, 26 design, 26 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 21,
+   "count": 18,
    "error": null,
    "note": null,
    "impact": false,
@@ -1693,7 +1693,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 31,
+   "count": 33,
    "error": null,
    "note": null,
    "impact": false,
@@ -1945,9 +1945,14 @@
   "on": true
  },
  "boards": {
-  "tracked": 234,
+  "tracked": 231,
   "ok": 221,
   "failed": [
+   {
+    "key": "generic:https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs",
+    "company": "Good On You",
+    "error": "FetchError: 429 Too Many Requests https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs"
+   },
    {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
@@ -1984,31 +1989,6 @@
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
    },
    {
-    "key": "ashby:alpaca",
-    "company": "alpaca research",
-    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/alpaca?includeCompensation=true"
-   },
-   {
-    "key": "teamtailor:na",
-    "company": "Hybrid",
-    "error": "FetchError: 404 Not Found https://na.teamtailor.com/jobs.rss"
-   },
-   {
-    "key": "greenhouse-eu:finom",
-    "company": "Finom",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/finom/jobs"
-   },
-   {
-    "key": "greenhouse-eu:larkinlanefilmsbudapest",
-    "company": "Larkin Lane Films Budapest Kft.",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/larkinlanefilmsbudapest/jobs"
-   },
-   {
-    "key": "greenhouse-eu:skdse",
-    "company": "Skdse",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/skdse/jobs"
-   },
-   {
     "key": "ashby:mastodon",
     "company": "Mastodon",
     "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/mastodon?includeCompensation=true"
@@ -2019,7 +1999,7 @@
     "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/Alpaca?includeCompensation=true"
    }
   ],
-  "discovered": 64
+  "discovered": 66
  },
  "companies": {
   "total": 480,
@@ -2027,10 +2007,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 57,
-  "results": 225,
-  "boards_found": 0,
-  "jobs": 46,
+  "queries": 21,
+  "results": 124,
+  "boards_found": 1,
+  "jobs": 21,
   "errors": 0
  },
  "llm": {
