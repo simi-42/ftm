@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T17:52:08+00:00",
- "duration_s": 279,
+ "updated": "2026-12-10T06:03:54+00:00",
+ "duration_s": 257,
  "full": false,
  "counts": {
-  "open": 5101,
-  "new_today": 241,
-  "hu_yes": 166,
+  "open": 5094,
+  "new_today": 40,
+  "hu_yes": 162,
   "alerts": 0,
-  "closed_recent": 1507
+  "closed_recent": 1499
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 589,
+   "count": 594,
    "error": null,
    "note": null,
    "impact": false,
@@ -253,7 +253,7 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 3,
+   "count": 4,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 8,
+   "count": 9,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 16,
+   "count": 18,
    "error": null,
    "note": null,
    "impact": false,
@@ -649,7 +649,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 3,
+   "count": 2,
    "error": null,
    "note": null,
    "impact": true,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 155,
+   "count": 153,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 38,
+   "count": 35,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2134 pages, 2 design, 2 opened"
+   "via": "sitemap: 2149 pages, 2 design, 2 opened"
   },
   {
    "id": "impactroles",
@@ -900,15 +900,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 403 Forbidden https://www.devex.com/jobs/search?query=designer",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://www.devex.com/jobs/search?query=product%20designer",
    "closed": false,
    "why": "blocked",
-   "via": null
+   "via": "page"
   },
   {
    "id": "developmentaid",
@@ -955,14 +955,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://www.devnetjobs.org/",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "humanitairejobs",
@@ -1033,7 +1033,7 @@
    "impact": true,
    "direct": "https://www.joshswaterjobs.com/",
    "closed": false,
-   "why": "unclear",
+   "why": "no_match",
    "via": "page"
   },
   {
@@ -1231,7 +1231,7 @@
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "no_match",
+   "why": "unclear",
    "via": "feed"
   },
   {
@@ -1297,14 +1297,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://myimpact.work/en/home",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "ok",
+   "via": "page links"
   },
   {
    "id": "eurobrussels",
@@ -1333,14 +1333,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 17,
+   "count": 16,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8617 pages, 32 design, 32 opened"
+   "via": "sitemap: 8661 pages, 30 design, 30 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1603,13 +1603,13 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://nofluffjobs.com/hu/ux",
    "closed": false,
-   "why": "no_match",
+   "why": "ok",
    "via": "page"
   },
   {
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 22,
+   "count": 23,
    "error": null,
    "note": null,
    "impact": false,
@@ -1693,7 +1693,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 34,
+   "count": 32,
    "error": null,
    "note": null,
    "impact": false,
@@ -1945,8 +1945,8 @@
   "on": true
  },
  "boards": {
-  "tracked": 231,
-  "ok": 224,
+  "tracked": 233,
+  "ok": 226,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1982,14 +1982,9 @@
     "key": "generic:https://jobs.lifesum.com/",
     "company": "Lifesum",
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
-   },
-   {
-    "key": "ashby:Alpaca",
-    "company": "Alpaca",
-    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/Alpaca?includeCompensation=true"
    }
   ],
-  "discovered": 67
+  "discovered": 70
  },
  "companies": {
   "total": 480,
@@ -1997,10 +1992,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 57,
+  "results": 229,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 55,
   "errors": 0
  },
  "llm": {
