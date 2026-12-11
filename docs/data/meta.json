@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-10T17:56:44+00:00",
- "duration_s": 221,
+ "updated": "2026-12-11T05:59:29+00:00",
+ "duration_s": 177,
  "full": false,
  "counts": {
-  "open": 5126,
-  "new_today": 173,
-  "hu_yes": 156,
+  "open": 5131,
+  "new_today": 36,
+  "hu_yes": 155,
   "alerts": 0,
-  "closed_recent": 1600
+  "closed_recent": 1593
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 594,
+   "count": 599,
    "error": null,
    "note": null,
    "impact": false,
@@ -253,7 +253,7 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 4,
+   "count": 3,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 25,
+   "count": 26,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 22,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 9,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 28,
+   "count": 30,
    "error": null,
    "note": null,
    "impact": false,
@@ -451,7 +451,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 8,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": true,
@@ -595,7 +595,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 30,
+   "count": 28,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 161,
+   "count": 157,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,14 +739,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 35,
+   "count": 34,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://4dayweek.io/remote-jobs/design",
    "closed": false,
    "why": "ok",
-   "via": "page links"
+   "via": "feed + page links"
   },
   {
    "id": "remoteclimate",
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2141 pages, 2 design, 2 opened"
+   "via": "sitemap: 2148 pages, 2 design, 2 opened"
   },
   {
    "id": "impactroles",
@@ -1297,14 +1297,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://myimpact.work/en/home",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "eurobrussels",
@@ -1340,7 +1340,7 @@
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8661 pages, 30 design, 30 opened"
+   "via": "sitemap: 8667 pages, 29 design, 29 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1657,7 +1657,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 13,
+   "count": 12,
    "error": null,
    "note": null,
    "impact": false,
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 21,
+   "count": 17,
    "error": null,
    "note": null,
    "impact": false,
@@ -1693,7 +1693,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 31,
+   "count": 30,
    "error": null,
    "note": null,
    "impact": false,
@@ -1945,8 +1945,8 @@
   "on": true
  },
  "boards": {
-  "tracked": 233,
-  "ok": 227,
+  "tracked": 237,
+  "ok": 230,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1984,7 +1984,7 @@
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
    }
   ],
-  "discovered": 70
+  "discovered": 74
  },
  "companies": {
   "total": 480,
@@ -1992,10 +1992,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 21,
+  "results": 113,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 38,
   "errors": 0
  },
  "llm": {
