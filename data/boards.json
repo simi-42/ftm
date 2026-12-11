@@ -3087,6 +3087,16 @@
    "site_checked": "2026-12-11",
    "site": "javvycoffee.com",
    "last_ok": "2026-12-11"
+  },
+  "recruitee:counseluniverse": {
+   "company": "Manila - LawAdvisor Ventures",
+   "origin": "via UX Jobs",
+   "added": "2026-12-11",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-11",
+   "site": "lawadvisor.ventures",
+   "last_ok": "2026-12-11"
   }
  }
 }

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-11T05:59:29+00:00",
- "duration_s": 177,
+ "updated": "2026-12-11T17:52:47+00:00",
+ "duration_s": 226,
  "full": false,
  "counts": {
-  "open": 5131,
-  "new_today": 36,
+  "open": 5099,
+  "new_today": 193,
   "hu_yes": 155,
   "alerts": 0,
-  "closed_recent": 1593
+  "closed_recent": 1788
  },
  "sources": [
   {
@@ -199,13 +199,13 @@
    "search": false,
    "adapter": "workingnomads",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://www.workingnomads.com/api/exposed_jobs/",
    "closed": false,
-   "why": "ok",
+   "why": "no_match",
    "via": null
   },
   {
@@ -253,7 +253,7 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 3,
+   "count": 4,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 26,
+   "count": 24,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 20,
+   "count": 22,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 30,
+   "count": 28,
    "error": null,
    "note": null,
    "impact": false,
@@ -487,7 +487,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 22,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": true,
@@ -559,7 +559,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 34,
+   "count": 36,
    "error": null,
    "note": "Moved to careers.speedinvest.com",
    "impact": false,
@@ -595,7 +595,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 28,
+   "count": 30,
    "error": null,
    "note": null,
    "impact": false,
@@ -613,7 +613,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 26,
+   "count": 18,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 157,
+   "count": 165,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,14 +739,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 34,
+   "count": 33,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://4dayweek.io/remote-jobs/design",
    "closed": false,
    "why": "ok",
-   "via": "feed + page links"
+   "via": "page links"
   },
   {
    "id": "remoteclimate",
@@ -829,14 +829,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 1,
+   "count": 2,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2148 pages, 2 design, 2 opened"
+   "via": "sitemap: 2162 pages, 4 design, 4 opened"
   },
   {
    "id": "impactroles",
@@ -1231,7 +1231,7 @@
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "no_match",
+   "why": "unclear",
    "via": "feed"
   },
   {
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 17,
+   "count": 14,
    "error": null,
    "note": null,
    "impact": false,
@@ -1902,41 +1902,41 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-10T14:30:03.778133+00:00",
+  "generated_at": "2026-12-11T14:30:03.895605+00:00",
   "ok": true,
-  "read": "2026-12-10",
-  "jobs": 5884,
-  "rows": 77699,
-  "seconds": 61,
+  "read": "2026-12-11",
+  "jobs": 5829,
+  "rows": 77646,
+  "seconds": 73,
   "sources": [
    "wttj",
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "eures": 634,
-   "builtin": 574,
-   "ashby": 550,
-   "workday": 521,
-   "smartrecruiters": 462,
-   "successfactors": 339,
-   "greenhouse": 335,
-   "teamtailor": 272,
-   "workable": 260,
-   "oracle": 168,
-   "wellfound": 133,
-   "lever": 131,
-   "welcometothejungle": 131,
+   "eures": 582,
+   "builtin": 573,
+   "ashby": 543,
+   "workday": 523,
+   "smartrecruiters": 463,
+   "successfactors": 338,
+   "greenhouse": 322,
+   "teamtailor": 277,
+   "workable": 258,
+   "oracle": 169,
+   "lever": 147,
+   "welcometothejungle": 133,
+   "wellfound": 130,
    "zoho_recruit": 113,
-   "recruitee": 103,
-   "phenom": 99,
-   "personio": 90,
-   "bamboohr": 90,
-   "breezy": 79,
+   "recruitee": 101,
+   "phenom": 98,
+   "bamboohr": 88,
+   "personio": 87,
+   "breezy": 80,
    "manatal": 62,
+   "eightfold": 60,
    "jazzhr": 57,
-   "eightfold": 55,
-   "join_com": 49,
+   "join_com": 48,
    "gem": 42,
    "pinpoint": 41
   },
@@ -1945,8 +1945,8 @@
   "on": true
  },
  "boards": {
-  "tracked": 237,
-  "ok": 230,
+  "tracked": 238,
+  "ok": 232,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1984,7 +1984,7 @@
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
    }
   ],
-  "discovered": 74
+  "discovered": 75
  },
  "companies": {
   "total": 480,
@@ -1992,10 +1992,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 21,
-  "results": 113,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 38,
+  "jobs": 0,
   "errors": 0
  },
  "llm": {
