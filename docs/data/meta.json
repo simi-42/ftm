@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-11T17:52:47+00:00",
- "duration_s": 226,
+ "updated": "2026-12-12T05:53:25+00:00",
+ "duration_s": 230,
  "full": false,
  "counts": {
-  "open": 5099,
-  "new_today": 193,
-  "hu_yes": 155,
+  "open": 5078,
+  "new_today": 28,
+  "hu_yes": 153,
   "alerts": 0,
-  "closed_recent": 1788
+  "closed_recent": 1680
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 599,
+   "count": 687,
    "error": null,
    "note": null,
    "impact": false,
@@ -253,7 +253,7 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 4,
+   "count": 3,
    "error": null,
    "note": null,
    "impact": false,
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 45,
+   "count": 46,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 24,
+   "count": 23,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 22,
+   "count": 18,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 10,
+   "count": 7,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 28,
+   "count": 32,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 165,
+   "count": 163,
    "error": null,
    "note": null,
    "impact": true,
@@ -829,14 +829,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 2,
+   "count": 3,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2162 pages, 4 design, 4 opened"
+   "via": "sitemap: 2198 pages, 6 design, 6 opened"
   },
   {
    "id": "impactroles",
@@ -1297,14 +1297,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://myimpact.work/en/home",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "ok",
+   "via": "page links"
   },
   {
    "id": "eurobrussels",
@@ -1333,14 +1333,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 16,
+   "count": 15,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8667 pages, 29 design, 29 opened"
+   "via": "sitemap: 8662 pages, 29 design, 29 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 14,
+   "count": 19,
    "error": null,
    "note": null,
    "impact": false,
@@ -1693,7 +1693,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 30,
+   "count": 29,
    "error": null,
    "note": null,
    "impact": false,
@@ -1945,8 +1945,8 @@
   "on": true
  },
  "boards": {
-  "tracked": 238,
-  "ok": 232,
+  "tracked": 245,
+  "ok": 238,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1984,7 +1984,7 @@
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
    }
   ],
-  "discovered": 75
+  "discovered": 82
  },
  "companies": {
   "total": 480,
@@ -1992,10 +1992,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 21,
+  "results": 123,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 35,
   "errors": 0
  },
  "llm": {
