@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-12T05:53:25+00:00",
- "duration_s": 230,
+ "updated": "2026-12-12T17:27:40+00:00",
+ "duration_s": 215,
  "full": false,
  "counts": {
-  "open": 5078,
-  "new_today": 28,
-  "hu_yes": 153,
+  "open": 5055,
+  "new_today": 113,
+  "hu_yes": 150,
   "alerts": 0,
-  "closed_recent": 1680
+  "closed_recent": 1788
  },
  "sources": [
   {
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 23,
+   "count": 19,
    "error": null,
    "note": null,
    "impact": false,
@@ -613,7 +613,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 18,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 163,
+   "count": 167,
    "error": null,
    "note": null,
    "impact": true,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2198 pages, 6 design, 6 opened"
+   "via": "sitemap: 2170 pages, 6 design, 6 opened"
   },
   {
    "id": "impactroles",
@@ -1231,7 +1231,7 @@
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "unclear",
+   "why": "no_match",
    "via": "feed"
   },
   {
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 19,
+   "count": 21,
    "error": null,
    "note": null,
    "impact": false,
@@ -1747,7 +1747,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 8,
+   "count": 7,
    "error": null,
    "note": null,
    "impact": false,
@@ -1902,43 +1902,43 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-11T14:30:03.895605+00:00",
+  "generated_at": "2026-12-12T14:30:03.647253+00:00",
   "ok": true,
-  "read": "2026-12-11",
-  "jobs": 5829,
-  "rows": 77646,
-  "seconds": 73,
+  "read": "2026-12-12",
+  "jobs": 5821,
+  "rows": 77607,
+  "seconds": 72,
   "sources": [
    "wttj",
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "eures": 582,
-   "builtin": 573,
-   "ashby": 543,
-   "workday": 523,
-   "smartrecruiters": 463,
-   "successfactors": 338,
-   "greenhouse": 322,
-   "teamtailor": 277,
-   "workable": 258,
-   "oracle": 169,
-   "lever": 147,
-   "welcometothejungle": 133,
-   "wellfound": 130,
-   "zoho_recruit": 113,
+   "eures": 605,
+   "builtin": 570,
+   "ashby": 540,
+   "workday": 528,
+   "smartrecruiters": 456,
+   "successfactors": 334,
+   "greenhouse": 331,
+   "teamtailor": 272,
+   "workable": 255,
+   "oracle": 168,
+   "lever": 143,
+   "wellfound": 138,
+   "welcometothejungle": 130,
+   "zoho_recruit": 114,
    "recruitee": 101,
-   "phenom": 98,
-   "bamboohr": 88,
-   "personio": 87,
+   "phenom": 97,
+   "bamboohr": 87,
+   "personio": 84,
    "breezy": 80,
    "manatal": 62,
-   "eightfold": 60,
-   "jazzhr": 57,
-   "join_com": 48,
+   "eightfold": 56,
+   "jazzhr": 55,
+   "join_com": 47,
    "gem": 42,
-   "pinpoint": 41
+   "pinpoint": 40
   },
   "covered_boards": 70610,
   "skipped_boards": 217,
@@ -1946,7 +1946,7 @@
  },
  "boards": {
   "tracked": 245,
-  "ok": 238,
+  "ok": 239,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1992,10 +1992,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 21,
-  "results": 123,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 35,
+  "jobs": 0,
   "errors": 0
  },
  "llm": {
