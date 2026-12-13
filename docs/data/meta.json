@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-13T06:24:22+00:00",
- "duration_s": 255,
+ "updated": "2026-12-13T17:30:13+00:00",
+ "duration_s": 279,
  "full": false,
  "counts": {
   "open": 5029,
-  "new_today": 18,
-  "hu_yes": 150,
+  "new_today": 42,
+  "hu_yes": 155,
   "alerts": 0,
-  "closed_recent": 1784
+  "closed_recent": 1807
  },
  "sources": [
   {
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 46,
+   "count": 45,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 16,
+   "count": 15,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 16,
+   "count": 17,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 6,
+   "count": 8,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 162,
+   "count": 165,
    "error": null,
    "note": null,
    "impact": true,
@@ -721,14 +721,14 @@
    "search": false,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://veganjobs.com/remote-vegan-jobs/",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "blocked",
+   "via": "page"
   },
   {
    "id": "4dayweek",
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2095 pages, 6 design, 6 opened"
+   "via": "sitemap: 2057 pages, 6 design, 6 opened"
   },
   {
    "id": "impactroles",
@@ -1404,15 +1404,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: URLError https://www.hacesfalta.org/",
    "note": null,
    "impact": true,
    "direct": "https://www.hacesfalta.org/",
    "closed": false,
-   "why": "no_match",
-   "via": "js:page"
+   "why": "error",
+   "via": null
   },
   {
    "id": "nachhaltigejobs",
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 18,
+   "count": 19,
    "error": null,
    "note": null,
    "impact": false,
@@ -1747,7 +1747,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 7,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": false,
@@ -1902,33 +1902,33 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-12T14:30:03.647253+00:00",
+  "generated_at": "2026-12-13T14:30:02.201526+00:00",
   "ok": true,
-  "read": "2026-12-12",
-  "jobs": 5821,
-  "rows": 77607,
-  "seconds": 72,
+  "read": "2026-12-13",
+  "jobs": 5818,
+  "rows": 77466,
+  "seconds": 78,
   "sources": [
    "wttj",
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "eures": 605,
-   "builtin": 570,
-   "ashby": 540,
-   "workday": 528,
-   "smartrecruiters": 456,
-   "successfactors": 334,
-   "greenhouse": 331,
-   "teamtailor": 272,
-   "workable": 255,
+   "eures": 606,
+   "builtin": 554,
+   "ashby": 541,
+   "workday": 533,
+   "smartrecruiters": 451,
+   "successfactors": 339,
+   "greenhouse": 330,
+   "teamtailor": 271,
+   "workable": 257,
    "oracle": 168,
-   "lever": 143,
-   "wellfound": 138,
-   "welcometothejungle": 130,
-   "zoho_recruit": 114,
-   "recruitee": 101,
+   "lever": 144,
+   "wellfound": 140,
+   "welcometothejungle": 134,
+   "zoho_recruit": 112,
+   "recruitee": 100,
    "phenom": 97,
    "bamboohr": 87,
    "personio": 84,
@@ -1946,13 +1946,8 @@
  },
  "boards": {
   "tracked": 246,
-  "ok": 235,
+  "ok": 239,
   "failed": [
-   {
-    "key": "generic:https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs",
-    "company": "Good On You",
-    "error": "FetchError: 429 Too Many Requests https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs"
-   },
    {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
@@ -1989,16 +1984,6 @@
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
    },
    {
-    "key": "oracle:fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
-    "company": "Atruvia",
-    "error": "FetchError: 302 Moved Temporarily https://fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequ"
-   },
-   {
-    "key": "oracle:fa-exhj-saasfaprod1.fa.ocs.oraclecloud.com|CX",
-    "company": "Virtuos",
-    "error": "FetchError: 302 Moved Temporarily https://fa-exhj-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequ"
-   },
-   {
     "key": "greenhouse-eu:sahajsoftware",
     "company": "Sahaj Software",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/sahajsoftware/jobs"
@@ -2012,10 +1997,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 57,
-  "results": 237,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 52,
+  "jobs": 0,
   "errors": 0
  },
  "llm": {
