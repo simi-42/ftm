@@ -2621,19 +2621,19 @@
    "company": "Atruvia",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-12"
+   "last_ok": "2026-12-13"
   },
   "oracle:fa-exhj-saasfaprod1.fa.ocs.oraclecloud.com|CX": {
    "company": "Virtuos",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-12"
+   "last_ok": "2026-12-13"
   },
   "oracle:ebet.fa.em3.oraclecloud.com|CX": {
    "company": "Compare the Market",
@@ -3170,7 +3170,7 @@
    "company": "Sahaj Software",
    "origin": "via Hidden Jobs",
    "added": "2026-12-13",
-   "fails": 1,
+   "fails": 2,
    "tags": [],
    "site_checked": "2026-12-13",
    "site": "sahaj.ai"
