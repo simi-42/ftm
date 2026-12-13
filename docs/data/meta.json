@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-12T17:27:40+00:00",
- "duration_s": 215,
+ "updated": "2026-12-13T06:24:22+00:00",
+ "duration_s": 255,
  "full": false,
  "counts": {
-  "open": 5055,
-  "new_today": 113,
+  "open": 5029,
+  "new_today": 18,
   "hu_yes": 150,
   "alerts": 0,
-  "closed_recent": 1788
+  "closed_recent": 1784
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 687,
+   "count": 685,
    "error": null,
    "note": null,
    "impact": false,
@@ -253,7 +253,7 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 3,
+   "count": 2,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 19,
+   "count": 16,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 18,
+   "count": 16,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 7,
+   "count": 6,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 32,
+   "count": 30,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 167,
+   "count": 162,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 33,
+   "count": 32,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2170 pages, 6 design, 6 opened"
+   "via": "sitemap: 2095 pages, 6 design, 6 opened"
   },
   {
    "id": "impactroles",
@@ -1333,14 +1333,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 15,
+   "count": 14,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8662 pages, 29 design, 29 opened"
+   "via": "sitemap: 8669 pages, 28 design, 28 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1675,7 +1675,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 21,
+   "count": 18,
    "error": null,
    "note": null,
    "impact": false,
@@ -1945,9 +1945,14 @@
   "on": true
  },
  "boards": {
-  "tracked": 245,
-  "ok": 239,
+  "tracked": 246,
+  "ok": 235,
   "failed": [
+   {
+    "key": "generic:https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs",
+    "company": "Good On You",
+    "error": "FetchError: 429 Too Many Requests https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs"
+   },
    {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
@@ -1982,9 +1987,24 @@
     "key": "generic:https://jobs.lifesum.com/",
     "company": "Lifesum",
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
+   },
+   {
+    "key": "oracle:fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
+    "company": "Atruvia",
+    "error": "FetchError: 302 Moved Temporarily https://fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequ"
+   },
+   {
+    "key": "oracle:fa-exhj-saasfaprod1.fa.ocs.oraclecloud.com|CX",
+    "company": "Virtuos",
+    "error": "FetchError: 302 Moved Temporarily https://fa-exhj-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequ"
+   },
+   {
+    "key": "greenhouse-eu:sahajsoftware",
+    "company": "Sahaj Software",
+    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/sahajsoftware/jobs"
    }
   ],
-  "discovered": 82
+  "discovered": 83
  },
  "companies": {
   "total": 480,
@@ -1992,10 +2012,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 57,
+  "results": 237,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 52,
   "errors": 0
  },
  "llm": {
