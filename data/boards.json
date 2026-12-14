@@ -2462,10 +2462,10 @@
    "company": "Trybe",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-13"
+   "last_ok": "2026-12-14"
   },
   "recruitee:easypost": {
    "company": "EasyPost",
@@ -2489,10 +2489,10 @@
    "company": "Epignosis",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-13"
+   "last_ok": "2026-12-14"
   },
   "workday:heinz|wd1|KraftHeinz_Careers_UR": {
    "company": "Kraft Heinz UR",
@@ -2507,10 +2507,10 @@
    "company": "Valis",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-13"
+   "last_ok": "2026-12-14"
   },
   "teamtailor:hyphen": {
    "company": "Hyphen",
@@ -2555,11 +2555,11 @@
    "company": "Critical Manufacturing",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "criticalmanufacturing.com",
-   "last_ok": "2026-12-13"
+   "last_ok": "2026-12-14"
   },
   "workday:zrg|wd3|jobs": {
    "company": "ZRG Partners",
@@ -2574,10 +2574,10 @@
    "company": "Raydar",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-13"
+   "last_ok": "2026-12-14"
   },
   "recruitee:picqer": {
    "company": "Picqer",
@@ -2658,7 +2658,7 @@
    "company": "alpaca research",
    "origin": "via Hidden Jobs",
    "added": "2026-11-26",
-   "fails": 12,
+   "fails": 13,
    "tags": [],
    "site_checked": "2026-11-26"
   },
@@ -2704,10 +2704,10 @@
    "company": "Multiplicaa",
    "origin": "via UX Jobs",
    "added": "2026-11-27",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-27",
-   "last_ok": "2026-12-13"
+   "last_ok": "2026-12-14"
   },
   "ashby:quo": {
    "company": "Quo",
@@ -2732,16 +2732,16 @@
    "company": "Friends From The City",
    "origin": "search",
    "added": "2026-11-29",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-29",
-   "last_ok": "2026-12-13"
+   "last_ok": "2026-12-14"
   },
   "teamtailor:na": {
    "company": "Hybrid",
    "origin": "via UX Jobs",
    "added": "2026-11-29",
-   "fails": 9,
+   "fails": 10,
    "tags": [],
    "site_checked": "2026-11-29"
   },
@@ -2804,7 +2804,7 @@
    "company": "Finom",
    "origin": "via Hidden Jobs",
    "added": "2026-12-02",
-   "fails": 9,
+   "fails": 10,
    "tags": [],
    "site_checked": "2026-12-02",
    "site": "finom.co"
@@ -2813,16 +2813,16 @@
    "company": "Stride Health",
    "origin": "via Hidden Jobs",
    "added": "2026-12-02",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-12-02",
-   "last_ok": "2026-12-13"
+   "last_ok": "2026-12-14"
   },
   "greenhouse-eu:larkinlanefilmsbudapest": {
    "company": "Larkin Lane Films Budapest Kft.",
    "origin": "via Hidden Jobs",
    "added": "2026-12-02",
-   "fails": 9,
+   "fails": 10,
    "tags": [],
    "site_checked": "2026-12-02"
   },
@@ -2830,16 +2830,16 @@
    "company": "MindWave",
    "origin": "via Hidden Jobs",
    "added": "2026-12-03",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-12-03",
-   "last_ok": "2026-12-13"
+   "last_ok": "2026-12-14"
   },
   "greenhouse-eu:skdse": {
    "company": "Skdse",
    "origin": "via Hidden Jobs",
    "added": "2026-12-03",
-   "fails": 9,
+   "fails": 10,
    "tags": [],
    "site_checked": "2026-12-03"
   },
@@ -2905,28 +2905,28 @@
    "company": "AMPLUS Technologies",
    "origin": "via Hidden Jobs",
    "added": "2026-12-04",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-12-04",
-   "last_ok": "2026-12-13"
+   "last_ok": "2026-12-14"
   },
   "workable:quantumloopai": {
    "company": "QuantumLoopAI",
    "origin": "via Hidden Jobs",
    "added": "2026-12-04",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-12-04",
-   "last_ok": "2026-12-13"
+   "last_ok": "2026-12-14"
   },
   "workable:little-journey": {
    "company": "Little Journey",
    "origin": "search",
    "added": "2026-12-05",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-12-05",
-   "last_ok": "2026-12-13"
+   "last_ok": "2026-12-14"
   },
   "ashby:verda": {
    "company": "Verda",
@@ -2941,7 +2941,7 @@
    "company": "Mastodon",
    "origin": "via Digital Rights Community",
    "added": "2026-12-06",
-   "fails": 7,
+   "fails": 8,
    "tags": [
     "impact"
    ],
@@ -2960,7 +2960,7 @@
    "company": "Alpaca",
    "origin": "search",
    "added": "2026-12-07",
-   "fails": 7,
+   "fails": 8,
    "tags": [],
    "site_checked": "2026-12-07"
   },
@@ -2986,10 +2986,10 @@
    "company": "Propeller",
    "origin": "via UX Jobs",
    "added": "2026-12-07",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-12-07",
-   "last_ok": "2026-12-13"
+   "last_ok": "2026-12-14"
   },
   "lever:surglogs": {
    "company": "Surglogs",
@@ -3053,10 +3053,10 @@
    "company": "Biglight",
    "origin": "via Hidden Jobs",
    "added": "2026-12-11",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-12-11",
-   "last_ok": "2026-12-13"
+   "last_ok": "2026-12-14"
   },
   "teamtailor:txgroupag-demo": {
    "company": "Tamedia",
@@ -3170,7 +3170,7 @@
    "company": "Sahaj Software",
    "origin": "via Hidden Jobs",
    "added": "2026-12-13",
-   "fails": 3,
+   "fails": 4,
    "tags": [],
    "site_checked": "2026-12-13",
    "site": "sahaj.ai"
@@ -3197,6 +3197,15 @@
   },
   "oracle:fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com|CX": {
    "company": "Oracle Cloud",
+   "origin": "via UX Jobs",
+   "added": "2026-12-14",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-14",
+   "last_ok": "2026-12-14"
+  },
+  "oracle:fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com|CX_2001": {
+   "company": "Entry-level",
    "origin": "via UX Jobs",
    "added": "2026-12-14",
    "fails": 0,
