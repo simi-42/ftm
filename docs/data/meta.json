@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-14T06:16:58+00:00",
- "duration_s": 428,
+ "updated": "2026-12-14T17:57:04+00:00",
+ "duration_s": 372,
  "full": true,
  "counts": {
-  "open": 5011,
-  "new_today": 13,
-  "hu_yes": 155,
+  "open": 5053,
+  "new_today": 104,
+  "hu_yes": 157,
   "alerts": 0,
-  "closed_recent": 1743
+  "closed_recent": 1793
  },
  "sources": [
   {
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 45,
+   "count": 46,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 14,
+   "count": 15,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 7,
+   "count": 6,
    "error": null,
    "note": null,
    "impact": false,
@@ -487,7 +487,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 20,
+   "count": 18,
    "error": null,
    "note": null,
    "impact": true,
@@ -559,7 +559,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 36,
+   "count": 30,
    "error": null,
    "note": "Moved to careers.speedinvest.com",
    "impact": false,
@@ -613,7 +613,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 20,
+   "count": 22,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 163,
+   "count": 166,
    "error": null,
    "note": null,
    "impact": true,
@@ -727,8 +727,8 @@
    "impact": true,
    "direct": "https://veganjobs.com/remote-vegan-jobs/",
    "closed": false,
-   "why": "no_match",
-   "via": "feed"
+   "why": "blocked",
+   "via": "page"
   },
   {
    "id": "4dayweek",
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2001 pages, 6 design, 6 opened"
+   "via": "sitemap: 2041 pages, 6 design, 6 opened"
   },
   {
    "id": "impactroles",
@@ -1231,7 +1231,7 @@
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "no_match",
+   "why": "unclear",
    "via": "feed"
   },
   {
@@ -1674,15 +1674,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
-   "count": 16,
-   "error": null,
+   "ok": false,
+   "count": 0,
+   "error": "FetchError: 403 Forbidden https://weloveproduct.co/",
    "note": null,
    "impact": false,
    "direct": "https://weloveproduct.co/",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "remoterocketship",
@@ -1692,15 +1692,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
-   "count": 29,
-   "error": null,
+   "ok": false,
+   "count": 0,
+   "error": "FetchError: 403 Forbidden https://www.remoterocketship.com/jobs/product-designer",
    "note": null,
    "impact": false,
    "direct": "https://www.remoterocketship.com/jobs/product-designer",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "startupjobs",
@@ -1747,7 +1747,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 10,
+   "count": 11,
    "error": null,
    "note": null,
    "impact": false,
@@ -1902,117 +1902,52 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-13T14:30:02.201526+00:00",
+  "generated_at": "2026-12-14T14:30:02.457351+00:00",
   "ok": true,
   "read": "2026-12-14",
-  "jobs": 5818,
-  "rows": 77466,
-  "seconds": 55,
+  "jobs": 5853,
+  "rows": 77746,
+  "seconds": 85,
   "sources": [
    "wttj",
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "eures": 606,
-   "builtin": 554,
-   "ashby": 541,
-   "workday": 533,
-   "smartrecruiters": 451,
+   "eures": 605,
+   "builtin": 578,
+   "ashby": 542,
+   "workday": 532,
+   "smartrecruiters": 454,
    "successfactors": 339,
-   "greenhouse": 330,
-   "teamtailor": 271,
-   "workable": 257,
-   "oracle": 168,
-   "lever": 144,
-   "wellfound": 140,
-   "welcometothejungle": 134,
-   "zoho_recruit": 112,
+   "greenhouse": 331,
+   "teamtailor": 273,
+   "workable": 256,
+   "oracle": 170,
+   "wellfound": 142,
+   "lever": 138,
+   "welcometothejungle": 122,
+   "zoho_recruit": 110,
    "recruitee": 100,
-   "phenom": 97,
+   "phenom": 96,
    "bamboohr": 87,
    "personio": 84,
-   "breezy": 80,
-   "manatal": 62,
+   "breezy": 75,
+   "manatal": 63,
    "eightfold": 56,
    "jazzhr": 55,
-   "join_com": 47,
+   "join_com": 45,
    "gem": 42,
    "pinpoint": 40
   },
-  "covered_boards": 70610,
+  "covered_boards": 70613,
   "skipped_boards": 217,
   "on": true
  },
  "boards": {
-  "tracked": 259,
-  "ok": 210,
+  "tracked": 260,
+  "ok": 246,
   "failed": [
-   {
-    "key": "workable:trustrace",
-    "company": "TrusTrace",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/trustrace?details=true"
-   },
-   {
-    "key": "workable:teemill",
-    "company": "Teemill",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/teemill?details=true"
-   },
-   {
-    "key": "workable:andwider",
-    "company": "&Wider",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/andwider?details=true"
-   },
-   {
-    "key": "workable:circularise",
-    "company": "Circularise",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/circularise?details=true"
-   },
-   {
-    "key": "workable:provenance",
-    "company": "Provenance",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/provenance?details=true"
-   },
-   {
-    "key": "workable:meridia",
-    "company": "Meridia",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/meridia?details=true"
-   },
-   {
-    "key": "workable:material-exchange",
-    "company": "Material Exchange",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/material-exchange?details=true"
-   },
-   {
-    "key": "workable:munch",
-    "company": "Munch",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/munch?details=true"
-   },
-   {
-    "key": "workable:saveyourwardrobe",
-    "company": "Save Your Wardrobe",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/saveyourwardrobe?details=true"
-   },
-   {
-    "key": "workable:sojo",
-    "company": "Sojo",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/sojo?details=true"
-   },
-   {
-    "key": "workable:seam",
-    "company": "The Seam",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/seam?details=true"
-   },
-   {
-    "key": "workable:flyp",
-    "company": "Flyp",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/flyp?details=true"
-   },
-   {
-    "key": "workable:loop",
-    "company": "Loop",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/loop?details=true"
-   },
    {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
@@ -2029,26 +1964,6 @@
     "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/grammarly/jobs"
    },
    {
-    "key": "workable:element",
-    "company": "Element",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/element?details=true"
-   },
-   {
-    "key": "workable:cal",
-    "company": "Cal.com",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/cal?details=true"
-   },
-   {
-    "key": "workable:canva",
-    "company": "Canva",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/canva?details=true"
-   },
-   {
-    "key": "workable:personio",
-    "company": "Personio",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/personio?details=true"
-   },
-   {
     "key": "ashby:sana-roles",
     "company": "Sana Labs",
     "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/sana-roles?includeCompensation=true"
@@ -2059,29 +1974,9 @@
     "error": "FetchError: 403 Forbidden https://careers-analytics.recruitee.com/api/offers/"
    },
    {
-    "key": "workable:picnic",
-    "company": "Picnic",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/picnic?details=true"
-   },
-   {
     "key": "teamtailor:tt",
     "company": "Oda",
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
-   },
-   {
-    "key": "workable:manomano",
-    "company": "ManoMano",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/manomano?details=true"
-   },
-   {
-    "key": "workable:bloomandwild",
-    "company": "Bloom & Wild",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/bloomandwild?details=true"
-   },
-   {
-    "key": "workable:memrise",
-    "company": "Memrise",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/memrise?details=true"
    },
    {
     "key": "generic:https://jobs.lifesum.com/",
@@ -2089,44 +1984,9 @@
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
    },
    {
-    "key": "workable:trybe-2",
-    "company": "Trybe",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/trybe-2?details=true"
-   },
-   {
-    "key": "workable:epignosis",
-    "company": "Epignosis",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/epignosis?details=true"
-   },
-   {
-    "key": "workable:valis",
-    "company": "Valis",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/valis?details=true"
-   },
-   {
-    "key": "workable:critical-manufacturing",
-    "company": "Critical Manufacturing",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/critical-manufacturing?details=true"
-   },
-   {
-    "key": "workable:raydar",
-    "company": "Raydar",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/raydar?details=true"
-   },
-   {
     "key": "ashby:alpaca",
     "company": "alpaca research",
     "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/alpaca?includeCompensation=true"
-   },
-   {
-    "key": "workable:multiplicaa",
-    "company": "Multiplicaa",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/multiplicaa?details=true"
-   },
-   {
-    "key": "workable:friends-from-the-city",
-    "company": "Friends From The City",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/friends-from-the-city?details=true"
    },
    {
     "key": "teamtailor:na",
@@ -2139,39 +1999,14 @@
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/finom/jobs"
    },
    {
-    "key": "workable:stride-health-1",
-    "company": "Stride Health",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/stride-health-1?details=true"
-   },
-   {
     "key": "greenhouse-eu:larkinlanefilmsbudapest",
     "company": "Larkin Lane Films Budapest Kft.",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/larkinlanefilmsbudapest/jobs"
    },
    {
-    "key": "workable:mindwave-1",
-    "company": "MindWave",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/mindwave-1?details=true"
-   },
-   {
     "key": "greenhouse-eu:skdse",
     "company": "Skdse",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/skdse/jobs"
-   },
-   {
-    "key": "workable:amplus",
-    "company": "AMPLUS Technologies",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/amplus?details=true"
-   },
-   {
-    "key": "workable:quantumloopai",
-    "company": "QuantumLoopAI",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/quantumloopai?details=true"
-   },
-   {
-    "key": "workable:little-journey",
-    "company": "Little Journey",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/little-journey?details=true"
    },
    {
     "key": "ashby:mastodon",
@@ -2184,22 +2019,12 @@
     "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/Alpaca?includeCompensation=true"
    },
    {
-    "key": "workable:propeller",
-    "company": "Propeller",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/propeller?details=true"
-   },
-   {
-    "key": "workable:biglight",
-    "company": "Biglight",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/biglight?details=true"
-   },
-   {
     "key": "greenhouse-eu:sahajsoftware",
     "company": "Sahaj Software",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/sahajsoftware/jobs"
    }
   ],
-  "discovered": 86
+  "discovered": 87
  },
  "companies": {
   "total": 480,
@@ -2208,9 +2033,9 @@
  "search": {
   "provider": "serper",
   "queries": 57,
-  "results": 232,
-  "boards_found": 1,
-  "jobs": 50,
+  "results": 235,
+  "boards_found": 0,
+  "jobs": 48,
   "errors": 0
  },
  "llm": {
