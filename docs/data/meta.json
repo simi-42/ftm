@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-14T17:57:04+00:00",
- "duration_s": 372,
- "full": true,
+ "updated": "2026-12-15T06:02:47+00:00",
+ "duration_s": 223,
+ "full": false,
  "counts": {
-  "open": 5053,
-  "new_today": 104,
-  "hu_yes": 157,
+  "open": 5037,
+  "new_today": 15,
+  "hu_yes": 142,
   "alerts": 0,
-  "closed_recent": 1793
+  "closed_recent": 1732
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 692,
+   "count": 682,
    "error": null,
    "note": null,
    "impact": false,
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 46,
+   "count": 44,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 16,
+   "count": 23,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 15,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 30,
+   "count": 28,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 166,
+   "count": 163,
    "error": null,
    "note": null,
    "impact": true,
@@ -727,8 +727,8 @@
    "impact": true,
    "direct": "https://veganjobs.com/remote-vegan-jobs/",
    "closed": false,
-   "why": "blocked",
-   "via": "page"
+   "why": "no_match",
+   "via": "feed"
   },
   {
    "id": "4dayweek",
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 33,
+   "count": 31,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2041 pages, 6 design, 6 opened"
+   "via": "sitemap: 2079 pages, 6 design, 6 opened"
   },
   {
    "id": "impactroles",
@@ -1224,15 +1224,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: URLError https://www.humanrightscareers.com/jobs/",
    "note": null,
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "unclear",
-   "via": "feed"
+   "why": "error",
+   "via": null
   },
   {
    "id": "globaljobs",
@@ -1340,7 +1340,7 @@
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8657 pages, 25 design, 25 opened"
+   "via": "sitemap: 8632 pages, 26 design, 26 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1940,12 +1940,12 @@
    "gem": 42,
    "pinpoint": 40
   },
-  "covered_boards": 70613,
+  "covered_boards": 70043,
   "skipped_boards": 217,
   "on": true
  },
  "boards": {
-  "tracked": 260,
+  "tracked": 254,
   "ok": 246,
   "failed": [
    {
@@ -1984,47 +1984,12 @@
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
    },
    {
-    "key": "ashby:alpaca",
-    "company": "alpaca research",
-    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/alpaca?includeCompensation=true"
-   },
-   {
-    "key": "teamtailor:na",
-    "company": "Hybrid",
-    "error": "FetchError: 404 Not Found https://na.teamtailor.com/jobs.rss"
-   },
-   {
-    "key": "greenhouse-eu:finom",
-    "company": "Finom",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/finom/jobs"
-   },
-   {
-    "key": "greenhouse-eu:larkinlanefilmsbudapest",
-    "company": "Larkin Lane Films Budapest Kft.",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/larkinlanefilmsbudapest/jobs"
-   },
-   {
-    "key": "greenhouse-eu:skdse",
-    "company": "Skdse",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/skdse/jobs"
-   },
-   {
-    "key": "ashby:mastodon",
-    "company": "Mastodon",
-    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/mastodon?includeCompensation=true"
-   },
-   {
-    "key": "ashby:Alpaca",
-    "company": "Alpaca",
-    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/Alpaca?includeCompensation=true"
-   },
-   {
     "key": "greenhouse-eu:sahajsoftware",
     "company": "Sahaj Software",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/sahajsoftware/jobs"
    }
   ],
-  "discovered": 87
+  "discovered": 88
  },
  "companies": {
   "total": 480,
@@ -2032,10 +1997,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 57,
-  "results": 235,
+  "queries": 21,
+  "results": 128,
   "boards_found": 0,
-  "jobs": 48,
+  "jobs": 28,
   "errors": 0
  },
  "llm": {
