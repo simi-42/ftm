@@ -3242,6 +3242,25 @@
    "site_checked": "2026-12-16",
    "site": "genius.ai",
    "last_ok": "2026-12-16"
+  },
+  "ashby:seloger": {
+   "company": "SeLoger",
+   "origin": "via UX Jobs",
+   "added": "2026-12-16",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-16",
+   "site": "seloger.com",
+   "last_ok": "2026-12-16"
+  },
+  "workable:vaesconsultancy": {
+   "company": "Vaes Consultancy",
+   "origin": "via UX Jobs",
+   "added": "2026-12-16",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-16",
+   "last_ok": "2026-12-16"
   }
  }
 }

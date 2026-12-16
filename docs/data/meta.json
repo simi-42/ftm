@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-16T05:01:42+00:00",
- "duration_s": 244,
+ "updated": "2026-12-16T17:00:02+00:00",
+ "duration_s": 230,
  "full": false,
  "counts": {
-  "open": 5017,
-  "new_today": 22,
-  "hu_yes": 135,
+  "open": 4928,
+  "new_today": 157,
+  "hu_yes": 136,
   "alerts": 0,
-  "closed_recent": 1746
+  "closed_recent": 1965
  },
  "sources": [
   {
@@ -179,7 +179,7 @@
    "origin": "your boards",
    "enabled": true,
    "search": true,
-   "adapter": "stapply",
+   "adapter": "generic",
    "ok": true,
    "count": 0,
    "error": null,
@@ -187,8 +187,8 @@
    "impact": false,
    "direct": "https://www.welcometothejungle.com/en/jobs?query=product%20designer",
    "closed": false,
-   "why": "covered",
-   "via": "Stapply"
+   "why": "needs_js",
+   "via": "js:page"
   },
   {
    "id": "workingnomads",
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 13,
+   "count": 11,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 30,
+   "count": 26,
    "error": null,
    "note": null,
    "impact": false,
@@ -559,7 +559,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 30,
+   "count": 32,
    "error": null,
    "note": "Moved to careers.speedinvest.com",
    "impact": false,
@@ -595,7 +595,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 30,
+   "count": 28,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 164,
+   "count": 170,
    "error": null,
    "note": null,
    "impact": true,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2177 pages, 6 design, 6 opened"
+   "via": "sitemap: 2171 pages, 6 design, 6 opened"
   },
   {
    "id": "impactroles",
@@ -1902,51 +1902,50 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-15T14:30:02.582301+00:00",
+  "generated_at": "2026-12-16T14:30:02.046798+00:00",
   "ok": true,
-  "read": "2026-12-15",
-  "jobs": 5826,
-  "rows": 77901,
-  "seconds": 60,
+  "read": "2026-12-16",
+  "jobs": 5728,
+  "rows": 73653,
+  "seconds": 42,
   "sources": [
-   "wttj",
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "eures": 622,
-   "builtin": 552,
-   "ashby": 535,
-   "workday": 521,
-   "smartrecruiters": 455,
-   "successfactors": 346,
+   "eures": 619,
+   "builtin": 569,
+   "workday": 543,
+   "ashby": 524,
+   "smartrecruiters": 458,
+   "successfactors": 348,
    "greenhouse": 315,
-   "teamtailor": 268,
-   "workable": 247,
-   "oracle": 168,
-   "lever": 142,
-   "wellfound": 138,
-   "welcometothejungle": 128,
-   "zoho_recruit": 110,
-   "phenom": 102,
+   "teamtailor": 272,
+   "workable": 242,
+   "oracle": 167,
+   "lever": 138,
+   "wellfound": 133,
+   "zoho_recruit": 108,
+   "phenom": 100,
    "recruitee": 97,
    "bamboohr": 89,
-   "personio": 84,
+   "personio": 83,
    "breezy": 75,
    "manatal": 64,
    "eightfold": 55,
-   "jazzhr": 53,
-   "join_com": 45,
-   "gem": 42,
-   "pinpoint": 41
+   "jazzhr": 52,
+   "join_com": 46,
+   "gem": 43,
+   "pinpoint": 41,
+   "avature": 40
   },
-  "covered_boards": 70056,
+  "covered_boards": 70067,
   "skipped_boards": 217,
   "on": true
  },
  "boards": {
-  "tracked": 255,
-  "ok": 247,
+  "tracked": 257,
+  "ok": 250,
   "failed": [
    {
     "key": "greenhouse-eu:orbisk",
@@ -1989,7 +1988,7 @@
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
    }
   ],
-  "discovered": 90
+  "discovered": 92
  },
  "companies": {
   "total": 480,
@@ -1997,10 +1996,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 21,
-  "results": 128,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 25,
+  "jobs": 0,
   "errors": 0
  },
  "llm": {
