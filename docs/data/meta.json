@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T17:47:27+00:00",
- "duration_s": 273,
+ "updated": "2026-12-16T05:01:42+00:00",
+ "duration_s": 244,
  "full": false,
  "counts": {
-  "open": 5043,
-  "new_today": 163,
-  "hu_yes": 142,
+  "open": 5017,
+  "new_today": 22,
+  "hu_yes": 135,
   "alerts": 0,
-  "closed_recent": 1875
+  "closed_recent": 1746
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 682,
+   "count": 678,
    "error": null,
    "note": null,
    "impact": false,
@@ -253,7 +253,7 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 1,
+   "count": 2,
    "error": null,
    "note": null,
    "impact": false,
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 43,
+   "count": 44,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 28,
+   "count": 27,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 14,
+   "count": 13,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 6,
+   "count": 7,
    "error": null,
    "note": null,
    "impact": false,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 31,
+   "count": 33,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2108 pages, 6 design, 6 opened"
+   "via": "sitemap: 2177 pages, 6 design, 6 opened"
   },
   {
    "id": "impactroles",
@@ -1297,14 +1297,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://myimpact.work/en/home",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "eurobrussels",
@@ -1333,14 +1333,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 14,
+   "count": 12,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8632 pages, 26 design, 26 opened"
+   "via": "sitemap: 8631 pages, 25 design, 25 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1440,15 +1440,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: TimeoutError https://www.jobverde.de/gruene-jobs?q=designer",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://www.jobverde.de/gruene-jobs?q=designer",
    "closed": false,
-   "why": "error",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "makesense",
@@ -1603,13 +1603,13 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://nofluffjobs.com/hu/ux",
    "closed": false,
-   "why": "ok",
+   "why": "no_match",
    "via": "page"
   },
   {
@@ -1940,12 +1940,12 @@
    "gem": 42,
    "pinpoint": 41
   },
-  "covered_boards": 70044,
+  "covered_boards": 70056,
   "skipped_boards": 217,
   "on": true
  },
  "boards": {
-  "tracked": 254,
+  "tracked": 255,
   "ok": 247,
   "failed": [
    {
@@ -1979,17 +1979,17 @@
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
    },
    {
+    "key": "generic:https://www.gousto.co.uk/jobs",
+    "company": "Gousto",
+    "error": "FetchError: 403 Forbidden https://www.gousto.co.uk/jobs"
+   },
+   {
     "key": "generic:https://jobs.lifesum.com/",
     "company": "Lifesum",
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
-   },
-   {
-    "key": "greenhouse-eu:sahajsoftware",
-    "company": "Sahaj Software",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/sahajsoftware/jobs"
    }
   ],
-  "discovered": 88
+  "discovered": 90
  },
  "companies": {
   "total": 480,
@@ -1997,10 +1997,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 21,
+  "results": 128,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 25,
   "errors": 0
  },
  "llm": {
