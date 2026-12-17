@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-17T05:04:13+00:00",
- "duration_s": 291,
+ "updated": "2026-12-17T17:00:46+00:00",
+ "duration_s": 237,
  "full": false,
  "counts": {
-  "open": 4936,
-  "new_today": 40,
-  "hu_yes": 136,
+  "open": 4954,
+  "new_today": 158,
+  "hu_yes": 139,
   "alerts": 0,
-  "closed_recent": 1847
+  "closed_recent": 1946
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 676,
+   "count": 677,
    "error": null,
    "note": null,
    "impact": false,
@@ -253,7 +253,7 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 2,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": false,
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 44,
+   "count": 43,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 31,
+   "count": 30,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 10,
+   "count": 11,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 7,
+   "count": 4,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 22,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": false,
@@ -487,7 +487,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 18,
+   "count": 16,
    "error": null,
    "note": null,
    "impact": true,
@@ -559,7 +559,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 32,
+   "count": 30,
    "error": null,
    "note": "Moved to careers.speedinvest.com",
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 169,
+   "count": 164,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,14 +739,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 34,
+   "count": 36,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://4dayweek.io/remote-jobs/design",
    "closed": false,
    "why": "ok",
-   "via": "feed + page links"
+   "via": "page links"
   },
   {
    "id": "remoteclimate",
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2187 pages, 6 design, 6 opened"
+   "via": "sitemap: 2167 pages, 6 design, 6 opened"
   },
   {
    "id": "impactroles",
@@ -1231,7 +1231,7 @@
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "unclear",
+   "why": "no_match",
    "via": "feed"
   },
   {
@@ -1836,15 +1836,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: URLError https://allas.dmu.gov.hu/DataCenter/Registration/JobAdvertisements/allasok",
+   "error": null,
    "note": null,
    "impact": false,
    "direct": "https://allas.dmu.gov.hu/DataCenter/Registration/JobAdvertisements/allasok",
    "closed": false,
-   "why": "error",
-   "via": null
+   "why": "needs_js",
+   "via": "js:page"
   },
   {
    "id": "idomsoft",
@@ -1891,7 +1891,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 8,
+   "count": 9,
    "error": null,
    "note": null,
    "impact": false,
@@ -1902,39 +1902,39 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-16T14:30:02.046798+00:00",
+  "generated_at": "2026-12-17T14:30:02.426629+00:00",
   "ok": true,
-  "read": "2026-12-16",
-  "jobs": 5728,
-  "rows": 73653,
-  "seconds": 42,
+  "read": "2026-12-17",
+  "jobs": 5721,
+  "rows": 73700,
+  "seconds": 87,
   "sources": [
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "eures": 619,
-   "builtin": 569,
-   "workday": 543,
-   "ashby": 524,
-   "smartrecruiters": 458,
-   "successfactors": 348,
-   "greenhouse": 315,
-   "teamtailor": 272,
-   "workable": 242,
+   "eures": 636,
+   "builtin": 546,
+   "workday": 539,
+   "ashby": 523,
+   "smartrecruiters": 461,
+   "successfactors": 346,
+   "greenhouse": 314,
+   "teamtailor": 264,
+   "workable": 244,
    "oracle": 167,
-   "lever": 138,
-   "wellfound": 133,
-   "zoho_recruit": 108,
-   "phenom": 100,
-   "recruitee": 97,
+   "lever": 142,
+   "wellfound": 141,
+   "zoho_recruit": 110,
+   "phenom": 102,
+   "recruitee": 99,
    "bamboohr": 89,
-   "personio": 83,
-   "breezy": 75,
-   "manatal": 64,
-   "eightfold": 55,
-   "jazzhr": 52,
-   "join_com": 46,
+   "personio": 81,
+   "breezy": 78,
+   "manatal": 63,
+   "eightfold": 53,
+   "jazzhr": 53,
+   "join_com": 47,
    "gem": 43,
    "pinpoint": 41,
    "avature": 40
@@ -1944,14 +1944,9 @@
   "on": true
  },
  "boards": {
-  "tracked": 257,
-  "ok": 248,
+  "tracked": 260,
+  "ok": 253,
   "failed": [
-   {
-    "key": "generic:https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs",
-    "company": "Good On You",
-    "error": "FetchError: 429 Too Many Requests https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs"
-   },
    {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
@@ -1993,7 +1988,7 @@
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
    }
   ],
-  "discovered": 92
+  "discovered": 95
  },
  "companies": {
   "total": 480,
@@ -2001,10 +1996,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 57,
-  "results": 225,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 47,
+  "jobs": 0,
   "errors": 0
  },
  "llm": {

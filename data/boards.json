@@ -3261,6 +3261,33 @@
    "tags": [],
    "site_checked": "2026-12-16",
    "last_ok": "2026-12-17"
+  },
+  "workable:titanom-technologies": {
+   "company": "Titanom Technologies",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-17",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-17",
+   "last_ok": "2026-12-17"
+  },
+  "greenhouse:ogilvyuk": {
+   "company": "Ogilvy UK",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-17",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-17",
+   "last_ok": "2026-12-17"
+  },
+  "smartrecruiters:PHONEPELIMITED": {
+   "company": "Entry-level",
+   "origin": "via UX Jobs",
+   "added": "2026-12-17",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-17",
+   "last_ok": "2026-12-17"
   }
  }
 }
