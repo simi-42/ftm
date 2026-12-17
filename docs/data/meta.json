@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-16T17:00:02+00:00",
- "duration_s": 230,
+ "updated": "2026-12-17T05:04:13+00:00",
+ "duration_s": 291,
  "full": false,
  "counts": {
-  "open": 4928,
-  "new_today": 157,
+  "open": 4936,
+  "new_today": 40,
   "hu_yes": 136,
   "alerts": 0,
-  "closed_recent": 1965
+  "closed_recent": 1847
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 678,
+   "count": 676,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 27,
+   "count": 31,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 11,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 26,
+   "count": 22,
    "error": null,
    "note": null,
    "impact": false,
@@ -649,7 +649,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 2,
+   "count": 4,
    "error": null,
    "note": null,
    "impact": true,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 170,
+   "count": 169,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,14 +739,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 33,
+   "count": 34,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://4dayweek.io/remote-jobs/design",
    "closed": false,
    "why": "ok",
-   "via": "page links"
+   "via": "feed + page links"
   },
   {
    "id": "remoteclimate",
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2171 pages, 6 design, 6 opened"
+   "via": "sitemap: 2187 pages, 6 design, 6 opened"
   },
   {
    "id": "impactroles",
@@ -1231,7 +1231,7 @@
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "no_match",
+   "why": "unclear",
    "via": "feed"
   },
   {
@@ -1333,14 +1333,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 12,
+   "count": 13,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8631 pages, 25 design, 25 opened"
+   "via": "sitemap: 8637 pages, 25 design, 25 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1945,8 +1945,13 @@
  },
  "boards": {
   "tracked": 257,
-  "ok": 250,
+  "ok": 248,
   "failed": [
+   {
+    "key": "generic:https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs",
+    "company": "Good On You",
+    "error": "FetchError: 429 Too Many Requests https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs"
+   },
    {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
@@ -1996,10 +2001,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 57,
+  "results": 225,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 47,
   "errors": 0
  },
  "llm": {
