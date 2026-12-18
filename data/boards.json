@@ -3288,6 +3288,24 @@
    "tags": [],
    "site_checked": "2026-12-17",
    "last_ok": "2026-12-18"
+  },
+  "oracle:ialmme.fa.ocs.oraclecloud.com|CX": {
+   "company": "Ciklum",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-18",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-18",
+   "last_ok": "2026-12-18"
+  },
+  "workday:morningstar|wd5|morningstar": {
+   "company": "Morningstar",
+   "origin": "via UX Jobs",
+   "added": "2026-12-18",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-18",
+   "last_ok": "2026-12-18"
   }
  }
 }
