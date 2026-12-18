@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-17T17:00:46+00:00",
- "duration_s": 237,
+ "updated": "2026-12-18T05:05:04+00:00",
+ "duration_s": 311,
  "full": false,
  "counts": {
-  "open": 4954,
-  "new_today": 158,
-  "hu_yes": 139,
+  "open": 4931,
+  "new_today": 16,
+  "hu_yes": 138,
   "alerts": 0,
-  "closed_recent": 1946
+  "closed_recent": 1873
  },
  "sources": [
   {
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 30,
+   "count": 31,
    "error": null,
    "note": null,
    "impact": false,
@@ -577,7 +577,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 26,
+   "count": 28,
    "error": null,
    "note": "Moved to talent.seedcamp.com",
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 164,
+   "count": 162,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 36,
+   "count": 35,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2167 pages, 6 design, 6 opened"
+   "via": "sitemap: 2209 pages, 7 design, 7 opened"
   },
   {
    "id": "impactroles",
@@ -1333,14 +1333,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 13,
+   "count": 15,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8637 pages, 25 design, 25 opened"
+   "via": "sitemap: 8643 pages, 28 design, 28 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1945,8 +1945,13 @@
  },
  "boards": {
   "tracked": 260,
-  "ok": 253,
+  "ok": 252,
   "failed": [
+   {
+    "key": "generic:https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs",
+    "company": "Good On You",
+    "error": "FetchError: 429 Too Many Requests https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs"
+   },
    {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
@@ -1978,11 +1983,6 @@
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
    },
    {
-    "key": "generic:https://www.gousto.co.uk/jobs",
-    "company": "Gousto",
-    "error": "FetchError: 403 Forbidden https://www.gousto.co.uk/jobs"
-   },
-   {
     "key": "generic:https://jobs.lifesum.com/",
     "company": "Lifesum",
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
@@ -1996,10 +1996,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 21,
+  "results": 130,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 13,
   "errors": 0
  },
  "llm": {
