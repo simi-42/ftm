@@ -94,7 +94,8 @@ class Run:
         self.stapply_ok = self.stapply_fresh = False
         self.stapply_boards, self.stapply_sources, self.stapply_skipped = set(), set(), 0
         self.search_stats = {"provider": search.provider(), "queries": 0, "results": 0, "boards_found": 0, "jobs": 0, "errors": 0}
-        self.excluded = {norm_company(c) for c in self.profile.get("exclude_companies", [])}
+        self.hidden = {norm_company(c) for c in self.profile.get("hidden_companies", [])}   # "Not interested" on the site
+        self.excluded = {norm_company(c) for c in self.profile.get("exclude_companies", [])} | self.hidden
         self.site_url = os.environ.get("SITE_URL", "")
         self.known_domains = {norm_company(c["name"]): company_domain(c.get("site")) for c in self.companies if c.get("site")}
 
@@ -868,7 +869,7 @@ class Run:
     # ---------- 10. publish ----------
     def publish_companies(self, open_jobs):
         news = [x for x in load(PUB / "leads.json", {"leads": []}).get("leads", []) if x.get("type") == "funding"]
-        rows = _company_rows(self.companies, self.bstate["companies"], open_jobs, news)
+        rows = _company_rows(self.companies, self.bstate["companies"], open_jobs, news, self.hidden)
         save(PUB / "companies.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "count": len(rows), "companies": rows})
 
     def publish(self):
@@ -910,6 +911,7 @@ class Run:
             "search": self.search_stats,
             "leads": getattr(self, "lead_stats", {}),
             "tidy": getattr(self, "tidy_stats", {}),
+            "hidden": self.profile.get("hidden_companies", []),
         }
         save(PUB / "meta.json", meta, pretty=True)
         self.publish_companies(open_jobs)
@@ -941,8 +943,9 @@ def _same_title(a, b):
     return len(wa & wb) / len(wa | wb) >= 0.6
 
 
-def _company_rows(companies, comp_state, open_jobs, news=()):
-    """One row per company for the site's Companies tab: what it does, funding news, open design jobs.
+def _company_rows(companies, comp_state, open_jobs, news=(), hidden=frozenset()):
+    """One row per followed company for the site's Companies tab (the site shows Follow the Money and newly funded
+    companies by default): what it does, funding news, open design jobs. Hidden companies are left out.
     Funding news feeds the list: a story about a followed company is attached to it (and marks it recently
     funded); a funded company that isn't followed yet is added with the tag 'funding-news'."""
     recent = (date.fromisoformat(TODAY) - timedelta(days=90)).isoformat()
@@ -951,7 +954,7 @@ def _company_rows(companies, comp_state, open_jobs, news=()):
         item = {"t": x["title"], "u": x["url"], "d": x.get("date"), "a": x.get("amount") or None}
         for n in x.get("known") or []:
             by_name.setdefault(n, []).append(item)
-        if not x.get("known") and x.get("co") and not x.get("fund"):
+        if not x.get("known") and x.get("co") and not x.get("fund") and norm_company(x["co"]) not in hidden:
             e = extra.setdefault(norm_company(x["co"]), {"n": x["co"], "cats": [], "news": [], "hu": False})
             e["news"].append(item)
             e["cats"] += [c for c in x.get("cats") or [] if c not in e["cats"]]
@@ -963,6 +966,8 @@ def _company_rows(companies, comp_state, open_jobs, news=()):
             count[k] = count.get(k, 0) + 1
     rows = []
     for c in companies:
+        if norm_company(c["name"]) in hidden:
+            continue
         st = comp_state.get(c["name"]) or {}
         row = {"n": c["name"], "site": c.get("site"), "careers": c.get("careers") or None, "tags": c.get("tags", []),
                "cats": c.get("cats"), "region": c.get("region"), "loc": c.get("loc"), "type": c.get("type"), "offer": c.get("offer"),
