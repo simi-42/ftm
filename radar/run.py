@@ -912,6 +912,7 @@ class Run:
             "leads": getattr(self, "lead_stats", {}),
             "tidy": getattr(self, "tidy_stats", {}),
             "hidden": self.profile.get("hidden_companies", []),
+            "hidden_jobs": self.profile.get("hidden_jobs", []),
         }
         save(PUB / "meta.json", meta, pretty=True)
         self.publish_companies(open_jobs)

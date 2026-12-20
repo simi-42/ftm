@@ -1,5 +1,5 @@
 {
-  "_about": "Which listings the radar keeps and how it labels them. Nothing here ranks jobs: the list is sorted by date. Edit freely: the next run uses it. hidden_companies: companies you marked 'Not interested' on the site; their jobs are no longer collected and they leave the company list.",
+  "_about": "Which listings the radar keeps and how it labels them. Nothing here ranks jobs: the list is sorted by date. Edit freely: the next run uses it. hidden_companies: companies you marked 'Not interested' on the site; their jobs are no longer collected and they leave the company list. hidden_jobs: single postings you hid on the site (id, title, company).",
   "home": {
     "country": "HU",
     "city": "Budapest",
@@ -239,5 +239,6 @@
       "environmental"
     ]
   },
-  "hidden_companies": []
+  "hidden_companies": [],
+  "hidden_jobs": []
 }

@@ -339,12 +339,13 @@ const LABELS = {
   src: {ats:"Company job board", board:"Job board", search:"Search engine", gig:"Gig and tender boards"},
   type: {}, cat: {}, region: {},
   live: {verified:"On company board today", "page live":"Page checked", listed:"Listed on a board", unverified:"Couldn't check", closed:"Closed"},
-  other: {funded:"Recently funded", withjobs:"Has matching openings", noflags:"Hide ones needing another language", closed:"Show closed openings"},
+  has: {yes:"Has matching openings", no:"No matching openings"},
+  other: {funded:"Recently funded", noflags:"Hide ones needing another language", closed:"Show closed openings"},
 };
 // Facets per view. Openings filters also decide which openings a company counts as "matching".
 const FACETS = {
   open: [["place","Where"],["kind","Kind"],["age","Posted"],["tag","Company list"],["cat","Category"],["wp","Workplace"],["emp","Employment type"],["sen","Seniority"],["fam","Role"],["src","Found on"],["other","Other"]],
-  cos:  [["tag","Company list"],["cat","Category"],["region","Region"],["type","Type"],["other","Other"],["place","Openings: where"],["kind","Openings: kind"],["age","Openings: posted"]],
+  cos:  [["tag","Company list"],["cat","Category"],["region","Region"],["type","Type"],["has","Openings"],["place","Openings: where"],["kind","Openings: kind"],["age","Openings: posted"],["other","Other"]],
 };
 const SINGLE = new Set(["age"]);
 const GROUPS = {
@@ -355,7 +356,7 @@ const SORTS = {
   open: {new:"Newest first", rel:"Most relevant"},
   cos:  {openings:"Most matching openings", funded:"Recently funded first", name:"Name"},
 };
-const DEFAULTS = {q:"", place:["hungary","remote"], kind:["job","gig"], age:["0"], tag:[], ctag:["ftm","funding-news"], cat:[], region:[], type:[], wp:[], emp:[],
+const DEFAULTS = {q:"", place:["hungary","remote"], kind:["job","gig"], age:["0"], tag:[], ctag:["ftm","funding-news"], has:["yes"], cat:[], region:[], type:[], wp:[], emp:[],
   sen:["senior","lead","staff","principal","head","unspecified"], fam:[], src:[], other:[], cother:[], newonly:false,
   sort:{open:"new", cos:"openings"}, group:{open:"none", cos:"cat"}};
 let F = Object.assign(JSON.parse(JSON.stringify(DEFAULTS)), store.get("ftm-filters2", {}));
@@ -363,6 +364,7 @@ let TAB = location.hash === "#companies" ? "cos" : store.get("ftm-tab", "open");
 let JOBS = [], LEADS = [], COS = [], ITEMS = [], META = {}, SHOWN = 40, OPEN = new Set(), COPEN = new Set(), MOREOPTS = new Set();
 let CHECKED = store.get("radar-checked", {});
 let HIDDEN = new Set(store.get("ftm-hidden", []));
+let HIDJOBS = store.get("ftm-hidden-jobs", {});   // key -> {t: title, c: company}
 const impactOnly = () => F.tag.length === 1 && F.tag[0] === "impact";
 // Company list and Other are kept per view: the Companies view starts on your Follow the Money list.
 const key = k => (TAB === "cos" && (k === "tag" || k === "other")) ? "c" + k : k;
@@ -436,12 +438,12 @@ const OPEN_TESTS = {
   other: (it, v) => (!v.includes("funded") || !!(coOf(it) || {}).recent) && (!v.includes("noflags") || !(it.flags || []).some(f => /^needs |written in (?!German|Hungarian)/.test(f))),
 };
 function passItem(it, skip, opts = {}){
-  if (hiddenCo(it.company)) return false;
+  if (hiddenCo(it.company) || HIDJOBS[it.key]) return false;
   if (!F.other.includes("closed") && it.live === "closed") return false;
   if (F.newonly && !opts.countingNew && !isNew(it)) return false;
   for (const [k, fn] of Object.entries(OPEN_TESTS)){
     if (k === skip) continue;
-    const v = F[k];   // openings always use the Openings view's own selections
+    const v = (opts.override && opts.override[k]) || F[k];   // openings always use the Openings view's own selections
     if (v.length && !(k === "age" && v[0] === "0") && !fn(it, v)) return false;
   }
   if (!opts.ignoreSearch && F.q){
@@ -454,24 +456,27 @@ function passItem(it, skip, opts = {}){
 
 /* Companies */
 let MATCH = new Map();
-function computeMatches(){
-  MATCH = new Map();
-  for (const it of ITEMS) if (passItem(it, null, {ignoreSearch: true})){ const k = normCo(it.company); if (!MATCH.has(k)) MATCH.set(k, []); MATCH.get(k).push(it); }
+function matchMap(override){
+  const m = new Map();
+  for (const it of ITEMS) if (passItem(it, null, {ignoreSearch: true, override})){ const k = normCo(it.company); if (!m.has(k)) m.set(k, []); m.get(k).push(it); }
+  return m;
 }
+function computeMatches(){ MATCH = matchMap(); }
 const matchesOf = c => MATCH.get(normCo(c.n)) || [];
 const CO_TESTS = {
   tag: (c, v) => (c.tags || []).some(t => v.includes(t)),
   cat: (c, v) => (c.cats || []).some(x => v.includes(x)),
   region: (c, v) => v.includes(c.region || "Not stated"),
   type: (c, v) => v.includes(c.type || "Not stated"),
-  other: (c, v) => (!v.includes("funded") || !!c.recent) && (!v.includes("withjobs") || matchesOf(c).length > 0),
+  has: (c, v, m = MATCH) => v.includes((m.get(normCo(c.n)) || []).length ? "yes" : "no"),
+  other: (c, v) => !v.includes("funded") || !!c.recent,
 };
-function passCo(c, skip){
+function passCo(c, skip, m = MATCH){
   if (hiddenCo(c.n)) return false;
   for (const [k, fn] of Object.entries(CO_TESTS)){
     if (k === skip) continue;
     const v = F[(k === "tag" || k === "other") ? "c" + k : k];
-    if (v.length && !fn(c, v)) return false;
+    if (v.length && !fn(c, v, m)) return false;
   }
   if (F.q){ const hay = [c.n, c.loc, c.region, c.about, c.offer, c.type, (c.cats || []).join(" "), c.funding, (c.news || []).map(n => n.t).join(" ")].join(" ").toLowerCase();
     if (!F.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false; }
@@ -534,7 +539,8 @@ function card(j){
     <div class="when small">${when(j)}</div>
     <div class="chips">${chips.join("")}</div>
     <div class="acts"><button class="btn" type="button" data-act="why" aria-expanded="${open}">${open ? "Less" : "Details"}</button>
-      ${j.company ? `<button class="btn nope" type="button" data-hide="${esc(j.company)}" title="Hide this company and all its openings">Not interested in ${esc(j.company.length > 28 ? j.company.slice(0, 26) + "…" : j.company)}</button>` : ""}</div>${why}</article>`;
+      <button class="btn nope" type="button" data-hidejob="${esc(j.key)}" title="Hide only this posting">Hide job</button>
+      ${j.company ? `<button class="btn nope" type="button" data-hide="${esc(j.company)}" title="Hide this company and all its openings">Hide company</button>` : ""}</div>${why}</article>`;
 }
 function coRow(c){
   const matches = matchesOf(c);
@@ -603,7 +609,7 @@ function grouped(rows){
 
 /* ---------- sidebar ---------- */
 function optionValues(k){
-  if (k === "other") return TAB === "cos" ? ["funded","withjobs"] : ["funded","noflags","closed"];
+  if (k === "other") return TAB === "cos" ? ["funded"] : ["funded","noflags","closed"];
   if (k === "cat") return Object.keys(LABELS.cat);
   if (k === "region") return Object.keys(LABELS.region);
   if (k === "type") return Object.keys(LABELS.type);
@@ -612,6 +618,11 @@ function optionValues(k){
 function facetCount(k, v){
   if (TAB === "cos" && CO_TESTS[k] && k !== "other"){
     return COS.filter(c => passCo(c, k) && CO_TESTS[k](c, [v])).length;
+  }
+  if (TAB === "cos" && OPEN_TESTS[k] && k !== "other"){
+    // How many companies would show if this openings option were the only one picked.
+    const m = matchMap({[k]: [v]});
+    return COS.filter(c => passCo(c, null, m)).length;
   }
   if (TAB === "cos") return null;
   if (k === "other") return null;
@@ -622,7 +633,7 @@ function renderSide(){
   const gsel = $("#groupby");
   gsel.innerHTML = Object.entries(GROUPS[TAB]).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
   gsel.value = F.group[TAB];
-  const openState = store.get("ftm-facets-open", {place:1, kind:1, age:1, tag:1, cat:1});
+  const openState = store.get("ftm-facets-open", {place:1, kind:1, age:1, tag:1, cat:1, has:1});
   let html = "";
   for (const [k, title] of FACETS[TAB]){
     const vals = optionValues(k), chosen = sel(k);
@@ -636,10 +647,15 @@ function renderSide(){
       + (showAll ? "" : `<button class="more" type="button" data-moreopts="${k}">Show all ${vals.length}</button>`)
       + `</div></details>`;
   }
+  const hj = Object.entries(HIDJOBS);
+  html += `<details class="facet" ${hj.length && openState.hiddenjobs ? "open" : ""} data-facet="hiddenjobs"><summary>Hidden jobs${hj.length ? `<span class="on">${hj.length}</span>` : ""}</summary><div class="hidden-list">`
+    + (hj.length ? hj.map(([k, x]) => `<div><span>${esc(x.t)}<span class="small mute"> · ${esc(x.c || "")}</span></span><button type="button" data-unhidejob="${esc(k)}">Show again</button></div>`).join("")
+                 : `<p class="small mute" style="margin:0">None. Use “Hide job” on a card to hide one posting.</p>`)
+    + `</div></details>`;
   const hid = [...HIDDEN];
   html += `<details class="facet" ${hid.length && openState.hidden ? "open" : ""} data-facet="hidden"><summary>Hidden companies${hid.length ? `<span class="on">${hid.length}</span>` : ""}</summary><div class="hidden-list">`
     + (hid.length ? hid.sort().map(n => `<div><span>${esc(n)}</span><button type="button" data-unhide="${esc(n)}">Show again</button></div>`).join("")
-                  : `<p class="small mute" style="margin:0">None. Use “Not interested” on a card to hide a company and all its openings.</p>`)
+                  : `<p class="small mute" style="margin:0">None. Use “Hide company” on a card to hide a company and all its openings.</p>`)
     + `</div></details>`;
   $("#facets").innerHTML = html;
 }
@@ -672,7 +688,7 @@ function render(){
   if (TAB === "open"){ rows = sortOpen(openRows); total = ITEMS.filter(it => it.live !== "closed").length; }
   else { rows = sortCos(coRows); total = COS.length; }
   $("#count").innerHTML = TAB === "open" ? `<b class="num">${rows.length}</b> of <span class="num">${total}</span> openings`
-    : `<b class="num">${rows.length}</b> of <span class="num">${total}</span> companies · <span class="num">${rows.filter(c => matchesOf(c).length).length}</span> with matching openings`;
+    : `<b class="num">${rows.length}</b> of <span class="num">${total}</span> companies`;
   $("#b-done").textContent = `Show ${rows.length} ${TAB === "open" ? "openings" : "companies"}`;
   // Group, then page through the groups in order.
   let left = SHOWN, html = "";
@@ -682,7 +698,7 @@ function render(){
     html += `<div class="list">${items.slice(0, left).map(TAB === "open" ? card : coRow).join("")}</div>`;
     left -= items.length;
   }
-  $("#list").innerHTML = rows.length ? html : `<div class="empty">Nothing matches. Remove a filter above, or add “Probably remote”.</div>`;
+  $("#list").innerHTML = rows.length ? html : `<div class="empty">${TAB === "cos" ? "No company matches. Tick “No matching openings” under Openings to see companies without openings." : "Nothing matches. Remove a filter, or add “Probably remote”."}</div>`;
   $("#b-more").hidden = rows.length <= SHOWN;
   const nNew = TAB === "open" ? ITEMS.filter(it => it.live !== "closed" && isNew(it) && passItem(it, null, {countingNew: true})).length : 0;
   const nb = $("#b-new"); nb.hidden = TAB !== "open" || (!nNew && !F.newonly);
@@ -721,18 +737,22 @@ function subline(){
 }
 
 /* ---------- hiding companies ("Not interested") ---------- */
-async function syncHidden(name, add){
+async function syncHidden(name, add, change){
   const {tok} = gh();
   if (!tok) return false;
+  change = change || (doc => {
+    const list = doc.hidden_companies || [];
+    const has = list.some(n => normCo(n) === normCo(name));
+    if (add === has) return false;
+    doc.hidden_companies = add ? list.concat(name) : list.filter(n => normCo(n) !== normCo(name));
+    return true;
+  });
   for (let attempt = 1; attempt <= 4; attempt++){
     const f = await api(`/contents/config/filters.json?ts=${Date.now()}`);
     const doc = JSON.parse(unb64(f.content));
-    const list = doc.hidden_companies || [];
-    const has = list.some(n => normCo(n) === normCo(name));
-    if (add === has) return true;
-    doc.hidden_companies = add ? list.concat(name) : list.filter(n => normCo(n) !== normCo(name));
+    if (!change(doc)) return true;
     try {
-      await api(`/contents/config/filters.json`, {method:"PUT", body: JSON.stringify({message: `${add ? "Hide" : "Show"} company: ${name}`, content: b64(JSON.stringify(doc, null, 2) + "\n"), sha: f.sha})});
+      await api(`/contents/config/filters.json`, {method:"PUT", body: JSON.stringify({message: `${add ? "Hide" : "Show"}: ${name}`, content: b64(JSON.stringify(doc, null, 2) + "\n"), sha: f.sha})});
       return true;
     } catch(err){ if (attempt >= 4 || !/^(409|422)/.test(err.message)) throw err; await new Promise(r => setTimeout(r, 2000 * attempt)); }
   }
@@ -851,6 +871,23 @@ async function addSource(e){
 function openSources(){ renderSources(); const d = $("#p-sources"); if (!d.open) d.showModal(); }
 
 
+async function setHiddenJob(k, add){
+  const it = ITEMS.find(x => x.key === k) || {};
+  const entry = HIDJOBS[k] || {t: it.title || "", c: it.company || ""};
+  if (add) HIDJOBS[k] = entry; else delete HIDJOBS[k];
+  store.set("ftm-hidden-jobs", HIDJOBS); render();
+  try {
+    const saved = await syncHidden(entry.t, add, doc => {
+      const list = doc.hidden_jobs || [];
+      const has = list.some(x => x.id === k);
+      if (add === has) return false;
+      doc.hidden_jobs = add ? list.concat({id: k, title: entry.t, company: entry.c}) : list.filter(x => x.id !== k);
+      return true;
+    });
+    toast(add ? (saved ? "Job hidden everywhere." : "Job hidden in this browser. Save a GitHub token under Sources to hide it everywhere.") : "Job is back.");
+  } catch(e){ toast(`Hidden in this browser only: couldn't save to GitHub (${e.message.slice(0, 60)}).`, 7000); }
+}
+
 /* ---------- events ---------- */
 $("#q").addEventListener("input", (() => { let t; return e => { clearTimeout(t); t = setTimeout(() => { F.q = e.target.value.trim(); SHOWN = 40; render(); }, 180); }; })());
 $("#sort").addEventListener("change", e => { F.sort[TAB] = e.target.value; render(); });
@@ -864,11 +901,12 @@ $("#facets").addEventListener("change", e => {
 });
 $("#facets").addEventListener("click", e => {
   const m = e.target.closest("[data-moreopts]"); if (m){ MOREOPTS.add(m.dataset.moreopts); render(); return; }
+  const uj = e.target.closest("[data-unhidejob]"); if (uj){ setHiddenJob(uj.dataset.unhidejob, false); return; }
   const u = e.target.closest("[data-unhide]"); if (u){ const names = store.get("ftm-hidden-names", {}); setHidden(names[u.dataset.unhide] || u.dataset.unhide, false); }
 });
 $("#facets").addEventListener("toggle", e => {
   const d = e.target.closest("details.facet"); if (!d) return;
-  const s = store.get("ftm-facets-open", {place:1, kind:1, age:1, tag:1, cat:1}); s[d.dataset.facet] = d.open ? 1 : 0; store.set("ftm-facets-open", s);
+  const s = store.get("ftm-facets-open", {place:1, kind:1, age:1, tag:1, cat:1, has:1}); s[d.dataset.facet] = d.open ? 1 : 0; store.set("ftm-facets-open", s);
 }, true);
 $("#active").addEventListener("click", e => {
   const b = e.target.closest("[data-unset]"); if (!b) return;
@@ -890,6 +928,7 @@ $(".tabbar").addEventListener("keydown", e => {
   TAB = TAB === "open" ? "cos" : "open"; store.set("ftm-tab", TAB); render(); $(`[data-tab=${TAB}]`).focus();
 });
 $("#list").addEventListener("click", e => {
+  const hj = e.target.closest("[data-hidejob]"); if (hj){ setHiddenJob(hj.dataset.hidejob, true); return; }
   const h = e.target.closest("[data-hide]"); if (h){ setHidden(h.dataset.hide, true); return; }
   const b = e.target.closest("[data-act=why]");
   if (b){ const k = b.closest(".job").dataset.key; OPEN.has(k) ? OPEN.delete(k) : OPEN.add(k); render(); return; }
@@ -937,6 +976,7 @@ async function load(bust){
   } catch(e){ $("#sub").textContent = "No data yet. The first run hasn't finished: start it with Refresh now, or from GitHub Actions."; return; }
   // Companies hidden on any device (saved in the repo) are hidden here too.
   for (const n of META.hidden || []) HIDDEN.add(normCo(n));
+  for (const x of META.hidden_jobs || []) HIDJOBS[x.id] = {t: x.title, c: x.company};
   CO_BY = new Map(COS.map(c => [normCo(c.n), c]));
   ITEMS = JOBS.map(fromJob).concat(LEADS.filter(l => l.type === "gig").map(fromLead));
   buildLabels(); subline(); render();
