@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T07:52:16+00:00",
- "duration_s": 160,
+ "updated": "2026-12-20T07:55:31+00:00",
+ "duration_s": 123,
  "full": false,
  "counts": {
   "open": 4822,
@@ -727,8 +727,8 @@
    "impact": true,
    "direct": "https://veganjobs.com/remote-vegan-jobs/",
    "closed": false,
-   "why": "blocked",
-   "via": "page"
+   "why": "no_match",
+   "via": "feed"
   },
   {
    "id": "4dayweek",
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2090 pages, 8 design, 8 opened"
+   "via": "sitemap: 2088 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -864,15 +864,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 403 Forbidden https://pcdn.global/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://pcdn.global/",
    "closed": false,
-   "why": "blocked",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "impactpool",
@@ -990,15 +990,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 403 Forbidden https://climate.jobs/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://climate.jobs/",
    "closed": false,
-   "why": "blocked",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "conservationcareers",
@@ -1062,15 +1062,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 403 Forbidden https://nextbillion.net/jobs/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://nextbillion.net/jobs/",
    "closed": false,
-   "why": "blocked",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "impactinvestingcareers",
@@ -1494,15 +1494,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 403 Forbidden https://greenjobs.net/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://greenjobs.net/",
    "closed": false,
-   "why": "blocked",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "impactopportunity",
@@ -1945,87 +1945,12 @@
  },
  "boards": {
   "tracked": 271,
-  "ok": 219,
+  "ok": 261,
   "failed": [
-   {
-    "key": "workable:trustrace",
-    "company": "TrusTrace",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/trustrace?details=true"
-   },
-   {
-    "key": "workable:teemill",
-    "company": "Teemill",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/teemill?details=true"
-   },
-   {
-    "key": "workable:andwider",
-    "company": "&Wider",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/andwider?details=true"
-   },
-   {
-    "key": "workable:circularise",
-    "company": "Circularise",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/circularise?details=true"
-   },
-   {
-    "key": "workable:provenance",
-    "company": "Provenance",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/provenance?details=true"
-   },
-   {
-    "key": "workable:meridia",
-    "company": "Meridia",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/meridia?details=true"
-   },
-   {
-    "key": "workable:material-exchange",
-    "company": "Material Exchange",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/material-exchange?details=true"
-   },
-   {
-    "key": "workable:munch",
-    "company": "Munch",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/munch?details=true"
-   },
-   {
-    "key": "workable:saveyourwardrobe",
-    "company": "Save Your Wardrobe",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/saveyourwardrobe?details=true"
-   },
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
     "company": "Vinted",
     "error": "FetchError: 403 Forbidden https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web"
-   },
-   {
-    "key": "workable:sojo",
-    "company": "Sojo",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/sojo?details=true"
-   },
-   {
-    "key": "workable:seam",
-    "company": "The Seam",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/seam?details=true"
-   },
-   {
-    "key": "workable:flyp",
-    "company": "Flyp",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/flyp?details=true"
-   },
-   {
-    "key": "workable:loop",
-    "company": "Loop",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/loop?details=true"
-   },
-   {
-    "key": "generic:https://zerowasteeurope.eu/join-us/donate/",
-    "company": "Zero Waste Europe",
-    "error": "FetchError: 403 Forbidden https://zerowasteeurope.eu/join-us/donate/"
-   },
-   {
-    "key": "generic:https://niok.hu/karrier/",
-    "company": "NIOK",
-    "error": "FetchError: 403 Forbidden https://niok.hu/karrier/"
    },
    {
     "key": "greenhouse-eu:orbisk",
@@ -2033,19 +1958,9 @@
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/orbisk/jobs"
    },
    {
-    "key": "generic:https://cascale.org/about-us/careers/",
-    "company": "Better Buying Institute",
-    "error": "FetchError: RemoteDisconnected https://cascale.org/about-us/careers/"
-   },
-   {
     "key": "generic:https://wwf.hu/karrier/",
     "company": "WWF Hungary",
-    "error": "FetchError: 403 Forbidden https://wwf.hu/karrier/"
-   },
-   {
-    "key": "generic:https://ultinous.com/careers/",
-    "company": "Ultinous",
-    "error": "FetchError: 403 Forbidden https://ultinous.com/careers/"
+    "error": "FetchError: TimeoutError https://wwf.hu/karrier/"
    },
    {
     "key": "ashby:toggl",
@@ -2056,26 +1971,6 @@
     "key": "greenhouse:grammarly",
     "company": "Grammarly",
     "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/grammarly/jobs"
-   },
-   {
-    "key": "workable:element",
-    "company": "Element",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/element?details=true"
-   },
-   {
-    "key": "workable:cal",
-    "company": "Cal.com",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/cal?details=true"
-   },
-   {
-    "key": "workable:canva",
-    "company": "Canva",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/canva?details=true"
-   },
-   {
-    "key": "workable:personio",
-    "company": "Personio",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/personio?details=true"
    },
    {
     "key": "recruitee:livestorm",
@@ -2093,119 +1988,14 @@
     "error": "FetchError: 403 Forbidden https://careers-analytics.recruitee.com/api/offers/"
    },
    {
-    "key": "workable:picnic",
-    "company": "Picnic",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/picnic?details=true"
-   },
-   {
     "key": "teamtailor:tt",
     "company": "Oda",
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
    },
    {
-    "key": "workable:manomano",
-    "company": "ManoMano",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/manomano?details=true"
-   },
-   {
-    "key": "workable:bloomandwild",
-    "company": "Bloom & Wild",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/bloomandwild?details=true"
-   },
-   {
-    "key": "workable:memrise",
-    "company": "Memrise",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/memrise?details=true"
-   },
-   {
     "key": "generic:https://jobs.lifesum.com/",
     "company": "Lifesum",
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
-   },
-   {
-    "key": "workable:the-freedom-fund",
-    "company": "The Freedom Fund",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/the-freedom-fund?details=true"
-   },
-   {
-    "key": "workable:trybe-2",
-    "company": "Trybe",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/trybe-2?details=true"
-   },
-   {
-    "key": "workable:epignosis",
-    "company": "Epignosis",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/epignosis?details=true"
-   },
-   {
-    "key": "workable:valis",
-    "company": "Valis",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/valis?details=true"
-   },
-   {
-    "key": "workable:critical-manufacturing",
-    "company": "Critical Manufacturing",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/critical-manufacturing?details=true"
-   },
-   {
-    "key": "workable:raydar",
-    "company": "Raydar",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/raydar?details=true"
-   },
-   {
-    "key": "workable:multiplicaa",
-    "company": "Multiplicaa",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/multiplicaa?details=true"
-   },
-   {
-    "key": "workable:friends-from-the-city",
-    "company": "Friends From The City",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/friends-from-the-city?details=true"
-   },
-   {
-    "key": "workable:stride-health-1",
-    "company": "Stride Health",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/stride-health-1?details=true"
-   },
-   {
-    "key": "workable:mindwave-1",
-    "company": "MindWave",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/mindwave-1?details=true"
-   },
-   {
-    "key": "workable:amplus",
-    "company": "AMPLUS Technologies",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/amplus?details=true"
-   },
-   {
-    "key": "workable:quantumloopai",
-    "company": "QuantumLoopAI",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/quantumloopai?details=true"
-   },
-   {
-    "key": "workable:little-journey",
-    "company": "Little Journey",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/little-journey?details=true"
-   },
-   {
-    "key": "workable:propeller",
-    "company": "Propeller",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/propeller?details=true"
-   },
-   {
-    "key": "workable:biglight",
-    "company": "Biglight",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/biglight?details=true"
-   },
-   {
-    "key": "workable:vaesconsultancy",
-    "company": "Vaes Consultancy",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/vaesconsultancy?details=true"
-   },
-   {
-    "key": "workable:titanom-technologies",
-    "company": "Titanom Technologies",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/titanom-technologies?details=true"
    }
   ],
   "discovered": 97
