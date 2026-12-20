@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-20T07:55:31+00:00",
- "duration_s": 123,
+ "updated": "2026-12-20T08:15:59+00:00",
+ "duration_s": 120,
  "full": false,
  "counts": {
-  "open": 4822,
-  "new_today": 14,
-  "hu_yes": 132,
+  "open": 4610,
+  "new_today": 4,
+  "hu_yes": 126,
   "alerts": 0,
   "closed_recent": 1983
  },
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2088 pages, 8 design, 8 opened"
+   "via": "sitemap: 2074 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -1945,7 +1945,7 @@
  },
  "boards": {
   "tracked": 271,
-  "ok": 261,
+  "ok": 262,
   "failed": [
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
@@ -1956,11 +1956,6 @@
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/orbisk/jobs"
-   },
-   {
-    "key": "generic:https://wwf.hu/karrier/",
-    "company": "WWF Hungary",
-    "error": "FetchError: TimeoutError https://wwf.hu/karrier/"
    },
    {
     "key": "ashby:toggl",
@@ -2152,5 +2147,10 @@
     "error": null
    }
   }
+ },
+ "tidy": {
+  "merged": 176,
+  "stale": 4,
+  "nameless": 36
  }
 }
