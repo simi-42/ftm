@@ -764,6 +764,66 @@ class Run:
                     pm["alerted"] = dm["alerted"]
         self.cur = out
         log(f"dedup: merged {merged} duplicate listings ({len(self.cur)} unique)")
+        self.tidy()
+
+    # ---------- 7c. checks before publishing (every run) ----------
+    def tidy(self):
+        """Three checks on every run, after research:
+        1. The same company posting the same title more than once (other regions, other boards) becomes one card.
+        2. A copy from a job board or search is closed when the company's own job board was read fine this run
+           and no longer lists that title.
+        3. Board and search listings that still have no company name after research are dropped."""
+        meta = self.state["jobs"]
+        # 1. same company + same title
+        groups = {}
+        for r in self.cur.values():
+            if r.get("live") == "closed" or is_bad_company(r.get("company")):
+                continue
+            groups.setdefault((norm_company(r["company"]), _title_key(r["title"])), []).append(r)
+        merged = 0
+        for g in groups.values():
+            if len(g) < 2:
+                continue
+            primary, dropped = dedup.merge_records(g)
+            primary["posts"] = len(g)
+            for did in dropped:
+                self.cur.pop(did, None)
+                dm = meta.get(did) or {}
+                if dm.get("alerted"):
+                    meta.setdefault(primary["id"], {"first": primary.get("first") or TODAY})["alerted"] = dm["alerted"]
+            merged += len(dropped)
+        # 2. stale copies: compare with what the company's own board lists today
+        read_ok = lambda k: k in self.ok_boards or (self.stapply_fresh and self.stapply_covers(k))
+        on_board = {}
+        for r in self.cur.values():
+            if r.get("kind") == "ats" and r.get("live") != "closed":
+                k = detect.parse_ats_url(r.get("url")) or detect.parse_ats_url(r.get("apply"))
+                if k:
+                    on_board.setdefault(k, set()).add(_title_key(r["title"]))
+        stale = 0
+        for r in self.cur.values():
+            if r.get("kind") == "ats" or r.get("live") == "closed":
+                continue
+            keys = {detect.parse_ats_url(u) for u in (r.get("apply"), r.get("url"), r.get("_resolved_url"))} - {None}
+            for k in keys:
+                if read_ok(k) and not any(_same_title(_title_key(r["title"]), t) for t in on_board.get(k, set())):
+                    r.update(live="closed", closed=TODAY, gone="No longer on the company's own job board")
+                    m = meta.setdefault(r["id"], {"first": r.get("first") or TODAY})
+                    m["closed"] = TODAY
+                    stale += 1
+                    break
+        # 2b. a company field that is really a page notice ("Job is closed:") means the posting is gone
+        for r in self.cur.values():
+            if r.get("live") != "closed" and verify.CLOSED.search(r.get("company") or ""):
+                r.update(live="closed", closed=TODAY, company="", gone="The job page says it is closed")
+                stale += 1
+        # 3. no company after research
+        nameless = [jid for jid, r in self.cur.items() if r.get("kind") != "ats" and is_bad_company(r.get("company"))
+                    and (r.get("_researched") or r.get("res") or r.get("live") == "unverified")]
+        for jid in nameless:
+            self.cur.pop(jid)
+        self.tidy_stats = {"merged": merged, "stale": stale, "nameless": len(nameless)}
+        log(f"tidy: {merged} repeat postings merged, {stale} stale board copies closed, {len(nameless)} listings without a company dropped")
 
     # ---------- 8. leads: funding news and gigs ----------
     def leads(self):
@@ -807,7 +867,8 @@ class Run:
 
     # ---------- 10. publish ----------
     def publish_companies(self, open_jobs):
-        rows = _company_rows(self.companies, self.bstate["companies"], open_jobs)
+        news = [x for x in load(PUB / "leads.json", {"leads": []}).get("leads", []) if x.get("type") == "funding"]
+        rows = _company_rows(self.companies, self.bstate["companies"], open_jobs, news)
         save(PUB / "companies.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "count": len(rows), "companies": rows})
 
     def publish(self):
@@ -848,6 +909,7 @@ class Run:
             "companies": {"total": len(self.companies), "with_board": sum(1 for c in self.companies if (comp.get(c["name"]) or {}).get("board"))},
             "search": self.search_stats,
             "leads": getattr(self, "lead_stats", {}),
+            "tidy": getattr(self, "tidy_stats", {}),
         }
         save(PUB / "meta.json", meta, pretty=True)
         self.publish_companies(open_jobs)
@@ -862,8 +924,38 @@ class Run:
         log(f"published {len(jobs)} jobs ({meta['counts']['open']} open, {meta['counts']['new_today']} new, {meta['counts']['hu_yes']} doable from Hungary)")
 
 
-def _company_rows(companies, comp_state, open_jobs):
-    """One row per followed company for the site's Companies tab: what it does, last funding, open design jobs."""
+def _title_key(t):
+    """'Senior Product Designer - Remote (EMEA)' -> 'senior product designer'. Keeps the level, drops places and notes."""
+    t = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", (t or "").lower())
+    t = re.split(r"\s+[-–—|/]\s+|,\s", t)[0]
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+
+def _same_title(a, b):
+    """Loose match, so a board's rewording of a title doesn't close a job that is still open."""
+    if not a or not b:
+        return False
+    if a == b or a in b or b in a:
+        return True
+    wa, wb = set(a.split()), set(b.split())
+    return len(wa & wb) / len(wa | wb) >= 0.6
+
+
+def _company_rows(companies, comp_state, open_jobs, news=()):
+    """One row per company for the site's Companies tab: what it does, funding news, open design jobs.
+    Funding news feeds the list: a story about a followed company is attached to it (and marks it recently
+    funded); a funded company that isn't followed yet is added with the tag 'funding-news'."""
+    recent = (date.fromisoformat(TODAY) - timedelta(days=90)).isoformat()
+    by_name, extra = {}, {}
+    for x in news:
+        item = {"t": x["title"], "u": x["url"], "d": x.get("date"), "a": x.get("amount") or None}
+        for n in x.get("known") or []:
+            by_name.setdefault(n, []).append(item)
+        if not x.get("known") and x.get("co") and not x.get("fund"):
+            e = extra.setdefault(norm_company(x["co"]), {"n": x["co"], "cats": [], "news": [], "hu": False})
+            e["news"].append(item)
+            e["cats"] += [c for c in x.get("cats") or [] if c not in e["cats"]]
+            e["hu"] = e["hu"] or bool(x.get("hu"))
     count = {}
     for j in open_jobs:
         k = norm_company(j.get("company"))
@@ -876,7 +968,17 @@ def _company_rows(companies, comp_state, open_jobs):
                "cats": c.get("cats"), "region": c.get("region"), "loc": c.get("loc"), "type": c.get("type"), "offer": c.get("offer"),
                "about": c.get("about"), "funding": c.get("funding"), "bcorp": c.get("bcorp"), "board": bool(st.get("board")),
                "jobs": count.get(norm_company(c["name"]), 0), "dom": company_domain(c.get("site"))}
+        items = sorted(by_name.get(c["name"], []), key=lambda i: i.get("d") or "", reverse=True)[:5]
+        if items:
+            row["news"] = items
+            row["recent"] = (items[0].get("d") or "") >= recent
+        extra.pop(norm_company(c["name"]), None)
         rows.append({k: v for k, v in row.items() if v not in (None, "", [], False)} | {"jobs": row["jobs"]})
+    for k, e in extra.items():
+        items = sorted(e["news"], key=lambda i: i.get("d") or "", reverse=True)[:5]
+        rows.append({"n": e["n"], "tags": ["funding-news"] + (["hungary"] if e["hu"] else []), "cats": e["cats"], "news": items,
+                     "recent": (items[0].get("d") or "") >= recent, "region": "Hungary" if e["hu"] else None, "jobs": count.get(k, 0)})
+        rows[-1] = {k2: v for k2, v in rows[-1].items() if v not in (None, "", [], False)} | {"jobs": rows[-1]["jobs"]}
     return rows
 
 

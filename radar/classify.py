@@ -175,6 +175,8 @@ _LOC_LANG_LOCK = [
 _AUTH = re.compile(
     r"(?:authori[sz]ed|eligible|legally (?:able|allowed|authori[sz]ed)|right|permission|permit)\s+to\s+work\s+in\s+(?:the\s+)?([a-zäöüß .'-]{2,35})")
 _US_ONLY = re.compile(r"\b(?:us|u\.s\.|usa|united states)[- ](?:based|only|residents?)\b|\bremote\s*[(,\-–]\s*(?:us|usa|united states|u\.s\.)\b"
+                      r"|\b(?:us|usa|u\.s\.)\s+remote\b|\bremote\s+(?:us|usa|u\.s\.)\b|\b(?:north america|americas|us/canada|us and canada)[- ]?(?:only|based|remote)\b"
+                      r"|\bremote\s*[(,\-–]\s*(?:north america|americas|latam)\b|\bwithin\s+the\s+(?:us|u\.s\.|united states)\b"
                       r"|\bremote\s*[(,\-–]\s*(?:uk|united kingdom|canada|india|australia)\b|\b(?:uk|canada)[- ](?:based|only)\b")
 _APPLY_Q = [
     re.compile(r"(?:are\s+you|do\s+you)\s+(?:currently\s+|already\s+|physically\s+)?(?:living|live|residing|reside|located|based|working)\s+(?:in|within)\s+(?:the\s+)?([a-zäöüß .,'/&()-]{2,45})"),
@@ -388,7 +390,7 @@ def geo_and_eligibility(job, text_low, wp):
                 elif countries:
                     region = "Other"
 
-    us_only = bool(_US_ONLY.search(loc_low + " " + desc[:3000]))
+    us_only = bool(_US_ONLY.search(loc_low + " " + desc))
 
     tz_ok = None
     m = _TZ.search(desc) or _TZ.search(loc_low)

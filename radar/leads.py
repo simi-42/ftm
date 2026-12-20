@@ -19,7 +19,7 @@ GNEWS = "https://news.google.com/rss/search?q={q}+when:7d&hl={hl}&gl={gl}&ceid={
 _TAG = re.compile(r"<[^>]+>")
 _WS = re.compile(r"\s+")
 _AMOUNT = re.compile(r"([€$£]\s?\d+(?:[.,]\d+)?\s?(?:bn|billion|m|mn|million|k)?\b|\d+(?:[.,]\d+)?\s?(?:million|billion|millió|milliárd)\s?(?:euros?|eur|dollars?|usd|forint|ft|huf)?|\d+(?:[.,]\d+)?\s?(?:m|mn|bn)\s?(?:€|eur|euros?|\$|usd|£))", re.I)
-_FUND = re.compile(r"\b(?:closes?|raises?|launch(?:es)?|announces?)\b.{0,60}\b(?:fund|fund [ivx]+|vehicle)\b(?!ing)|\bfirst close\b|\bfinal close\b", re.I)
+_FUND = re.compile(r"\b(?:closes?|raises?|launch(?:es)?|announces?)\b.{0,60}\b(?:fund|fund [ivx]+|vehicle)\b(?!ing)|\bfirst close\b|\bfinal close\b|\b(?:investor|vc|venture capital|venture firm|fund manager|asset manager)\b.{0,80}\b(?:raises?|closes?|launch(?:es)?)\b|\bto (?:back|invest in)\b.{0,40}\b(?:startups|companies|founders)\b", re.I)
 _HU = re.compile(r"\b(hungar\w*|budapest|magyar\w*)\b", re.I)
 
 
