@@ -17,9 +17,9 @@ A shop-style layout: filters in a sidebar on the left (a slide-in panel on a pho
 Two tabs:
 
 - **Openings**: jobs from company boards, job boards and search, plus gigs from ReliefWeb, Design Gigs for Good and EU tenders (TED).
-- **Companies**: opens on your Follow the Money companies and newly funded ones, grouped by category. Clear the Company list filter to see every followed company. Each shows what it does, its funding news, and its openings that match the Openings filters (click to list them). A story about a followed company marks it "Recently funded" for 90 days; a newly funded company that isn't followed yet is added as "Found in funding news".
+- **Companies**: opens on your Follow the Money companies and newly funded ones, grouped by category. Clear the Company list filter to see every followed company. The openings filters (Where, Kind, Posted) filter companies too: by default only companies with matching openings show; tick "No matching openings" under Openings to see the whole list. Each shows what it does, its funding news, and its openings that match the Openings filters (click to list them). A story about a followed company marks it "Recently funded" for 90 days; a newly funded company that isn't followed yet is added as "Found in funding news".
 
-**Not interested**: the button on a job or company card hides that company and all its openings. With a GitHub token saved under Sources it is written to `hidden_companies` in `config/filters.json`, so it is hidden on every device and its jobs are no longer collected. "Hidden companies" in the sidebar brings them back.
+**Hide company**: the button on a job or company card hides that company and all its openings. With a GitHub token saved under Sources it is written to `hidden_companies` in `config/filters.json`, so it is hidden on every device and its jobs are no longer collected. "Hide job" hides a single posting the same way (`hidden_jobs`). "Hidden companies" and "Hidden jobs" in the sidebar bring them back.
 
 ## Checks on every run
 
