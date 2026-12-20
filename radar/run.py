@@ -1,4 +1,4 @@
-"""Daily run: collect from every angle, classify, score, verify, alert, publish.
+"""Daily run: collect from every angle, classify, verify, alert, publish. Nothing is scored: the site lists by date.
 
 python -m radar.run            # normal daily run
 python -m radar.run --full     # also run the weekly site searches and re-detect company boards
@@ -16,7 +16,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import alert, classify, dedup, detect, geo, http, score, verify
+from . import alert, classify, dedup, detect, geo, http, leads, verify
 from .adapters import ats, boards, search, stapply
 from .model import TODAY, canonical_job_url, company_domain, is_bad_company, job_key, norm_company
 
@@ -77,7 +77,7 @@ class Run:
         self.t0 = time.time()
         self.budget = budget_s
         self.full = full or datetime.now(timezone.utc).weekday() == 0
-        self.profile = load(CFG / "profile.json")
+        self.profile = load(CFG / "filters.json")
         classify.set_profile(self.profile)
         self.sources = load(CFG / "sources.json")["sources"]
         self.companies = load(CFG / "companies.json")["companies"]
@@ -370,7 +370,7 @@ class Run:
         ok = sum(1 for h in self.board_health.values() if h["ok"])
         log(f"  {ok} boards ok, {len(self.board_health) - ok} failed, {sum(h['count'] for h in self.board_health.values())} design jobs")
 
-    # ---------- 5. classify, merge, score ----------
+    # ---------- 5. classify and merge ----------
     def process(self):
         drop = set(self.profile["seniority"]["drop"])
         valid = []
@@ -446,7 +446,6 @@ class Run:
                         imp = "Ad " + t
             if imp and "impact" not in tags:
                 tags.append("impact")
-            merged = dict(p, description=desc)
             sen, senw = p["sen"], None
             if sen == "unspecified":   # no level in the title: use the experience the ad asks for
                 yr = classify.years_required(desc)
@@ -454,7 +453,7 @@ class Run:
                     sen, senw = classify.level_from_years(yr[0]), f"Ad asks for {yr[1]} of experience"
                     if sen in drop:
                         continue
-            sc, parts, matched, matched_domains, flags, gaps = score.rules(merged, self.profile, p["fam"], sen, lf, tags)
+            flags = classify.flags(text_low, lf)
             jid = hashlib.sha1(key.encode()).hexdigest()[:12]
             dom = next((x["company_domain"] for x in items if x.get("company_domain")), None) or self.known_domains.get(norm_company(p["company"]))
             if not dom:
@@ -470,8 +469,8 @@ class Run:
                 "id": jid, "title": clean_title(p["title"]), "company": "" if is_bad_company(p["company"]) else p["company"],
                 "url": p["url"], "apply": p.get("apply_url"), "sources": srcs, "kind": p["kind"],
                 "loc": loc_label(locs, best["countries"]), "cc": best["countries"], "region": best["region"], "wp": best["wp"], "hu": best["hu"], "huw": best["hu_why"],
-                "emp": emp, "sen": sen, "senw": senw, "fam": p["fam"], "score": sc, "rules": sc, "parts": parts, "skills": matched, "domains": matched_domains,
-                "flags": flags, "gaps": gaps, "posted": posted, "tags": tags, "salary": next((x["salary"] for x in items if x.get("salary")), None),
+                "emp": emp, "sen": sen, "senw": senw, "fam": p["fam"],
+                "flags": flags, "posted": posted, "tags": tags, "salary": next((x["salary"] for x in items if x.get("salary")), None),
                 "snip": desc[:320], "live": "verified" if p["kind"] == "ats" else "listed", "checked": TODAY, "imp": imp, "dom": dom,
                 "_desc": desc, "_locs": locs, "_hints": hints, "_board": p.get("board"),
             }
@@ -527,8 +526,7 @@ class Run:
                 self._apply_cached_research(r, res)
             elif r["kind"] != "ats" and m.get("live") and days_between(m.get("checked"), TODAY) < 3 and r.get("hu") == "no":
                 r["live"], r["checked"] = m["live"], m["checked"]
-            if m.get("llm"):
-                self._apply_llm(r, m["llm"])
+            m.pop("llm", None)
         carried = closed = dropped = 0
         for jid, old in self.prev.items():
             if jid in self.cur:
@@ -570,7 +568,7 @@ class Run:
         log(f"lifecycle: {closed} closed, {carried} carried over, {dropped} dropped")
 
     def _apply_cached_research(self, r, res):
-        """Re-apply persisted preliminary research so subsequent runs don't lose verified location/score data."""
+        """Re-apply persisted preliminary research so subsequent runs don't lose verified location data."""
         r["_researched"] = True
         if r.get("kind") != "ats" and res.get("live"):
             r["live"] = res["live"]
@@ -581,16 +579,13 @@ class Run:
             r["closed"] = res.get("closed") or res.get("at") or TODAY
             return
         for k in ("company", "dom", "loc", "cc", "region", "wp", "hu", "huw", "emp", "sen", "senw",
-                  "parts", "skills", "domains", "flags", "gaps", "posted", "imp", "snip", "rq"):
+                  "flags", "posted", "imp", "snip", "rq"):
             if k in res and res[k] is not None:
                 r[k] = res[k]
         if res.get("locs"):
             r["_locs"] = res["locs"]
         if res.get("rurl"):
             r["_resolved_url"] = res["rurl"]
-        if res.get("score") is not None:
-            r["rules"] = res["score"]
-            r["score"] = res["score"]
         if res.get("ok"):
             r["res"] = True
 
@@ -608,7 +603,7 @@ class Run:
 
         todo = [r for r in self.cur.values() if needs_research(r)]
         # Always research Hungary "yes" first (catch false positives), then "maybe", then remaining board liveness checks.
-        todo.sort(key=lambda r: (HU_RANK.get(r.get("hu"), 2), r.get("kind") == "ats", -r.get("score", 0)))
+        todo.sort(key=lambda r: (HU_RANK.get(r.get("hu"), 2), r.get("kind") == "ats"))
         todo = todo[:limit]
         if not todo or self.time_left() < 300:
             return
@@ -644,7 +639,7 @@ class Run:
     def _save_research(self, m, r, ok=False):
         rec = {"v": RESEARCH_VERSION, "at": TODAY, "live": r.get("live"), "ok": ok}
         for k in ("company", "dom", "loc", "cc", "region", "wp", "hu", "huw", "emp", "sen", "senw",
-                  "parts", "skills", "domains", "flags", "gaps", "posted", "imp", "snip", "rq"):
+                  "flags", "posted", "imp", "snip", "rq"):
             v = r.get(k)
             if v not in (None, "", [], {}):
                 rec[k] = v
@@ -652,12 +647,10 @@ class Run:
             rec["locs"] = r["_locs"][:8]
         if r.get("_resolved_url") and r["_resolved_url"] != r.get("url"):
             rec["rurl"] = r["_resolved_url"]
-        if r.get("rules") is not None:
-            rec["score"] = r["rules"]
         m["res"] = rec
 
     def _apply_research(self, r, live, fill):
-        """Merge researched page/ATS/apply-form data and re-run location, eligibility, and CV scoring."""
+        """Merge researched page/ATS/apply-form data and re-run location and eligibility."""
         from .model import make_job
         r["_researched"] = True
         fill = fill or {}
@@ -729,7 +722,7 @@ class Run:
         if locs:
             r["loc"] = loc_label(locs, g["countries"])
 
-        # Re-run employment, language flags, seniority from experience, impact, and CV match score on full researched text.
+        # Re-run employment, language flags, seniority from experience and impact on the full researched text.
         if len(desc) > len(orig_desc) or fill.get("emp_hint"):
             emp = list(r.get("emp") or [])
             for e in classify.employment(j, low):
@@ -751,10 +744,7 @@ class Run:
                 if yr:
                     sen, senw = classify.level_from_years(yr[0]), f"Ad asks for {yr[1]} of experience"
                     r["sen"], r["senw"] = sen, senw
-            sc, parts, matched, matched_domains, flags, gaps = score.rules(j, self.profile, r.get("fam"), sen, lf, tags)
-            r.update(rules=sc, parts=parts, skills=matched, domains=matched_domains, flags=flags, gaps=gaps)
-            if not r.get("llm"):
-                r["score"] = sc
+            r["flags"] = classify.flags(low, lf)
 
     # ---------- 7b. post-research deduplication ----------
     def dedup(self):
@@ -775,42 +765,20 @@ class Run:
         self.cur = out
         log(f"dedup: merged {merged} duplicate listings ({len(self.cur)} unique)")
 
-    # ---------- 8. optional LLM pass ----------
-    def _apply_llm(self, r, l):
-        r["llm"] = {"s": l["score"], "why": l.get("why", ""), "gaps": l.get("gaps", [])}
-        r["score"] = l["score"]
-        lhu = l.get("hu")
-        if lhu in ("yes", "maybe", "no") and (
-            (r.get("hu") == "maybe" and lhu in ("yes", "no"))
-            or (r.get("hu") == "yes" and lhu in ("maybe", "no"))
-        ):
-            r["hu"] = lhu
-            r["huw"] = (l.get("hu_why") or r.get("huw") or "") + " (read by AI)"
-
-    def llm(self):
-        key = http.secret("ANTHROPIC_API_KEY")
-        self.llm_stats = {"on": bool(key), "scored": 0, "tokens": 0}
-        if not key:
+    # ---------- 8. leads: funding news and gigs ----------
+    def leads(self):
+        """Funding news and freelance gigs. Read once a day; the second run of the day reuses them."""
+        st = self.state.setdefault("leads", {})
+        prev = load(PUB / "leads.json", {"leads": []})
+        if st.get("last") == TODAY and not self.full and prev.get("leads"):
+            self.lead_stats = st.get("stats", {})
+            log("leads: already read today")
             return
-        cfg = self.profile["llm"]
-        meta = self.state["jobs"]
-        todo = [r for r in self.cur.values() if r.get("_desc") and not meta.get(r["id"], {}).get("llm")
-                and r["rules"] >= cfg["min_rule_score"] and r["hu"] in cfg["hu"] and r.get("live") != "closed"]
-        todo.sort(key=lambda r: -r["rules"])
-        cv = http.secret("CV_TEXT")
-        for r in todo[: cfg["max_per_run"]]:
-            try:
-                res = score.llm_score({"title": r["title"], "company": r["company"], "locations": r.get("_locs") or ([r["loc"]] if r.get("loc") else []),
-                                       "workplace": r["wp"], "description": r["_desc"], "screening_questions": r.get("rq") or []}, self.profile, key, cv)
-            except Exception as e:
-                log(f"  llm failed: {type(e).__name__} {str(e)[:100]}")
-                break
-            if res:
-                meta[r["id"]]["llm"] = res
-                self._apply_llm(r, res)
-                self.llm_stats["scored"] += 1
-                self.llm_stats["tokens"] += res.get("tokens", 0)
-        log(f"llm: scored {self.llm_stats['scored']} jobs, {self.llm_stats['tokens']} tokens")
+        funders = [x["name"] for x in load(CFG / "funders.json", {"funders": []})["funders"]]
+        items, stats = leads.collect(self.profile, load(CFG / "leads.json"), self.companies, prev.get("leads", []), funders, log=log)
+        save(PUB / "leads.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "count": len(items), "leads": items})
+        st.update(last=TODAY, stats=stats)
+        self.lead_stats = stats
 
     # ---------- 9. alerts ----------
     def alerts(self):
@@ -823,12 +791,13 @@ class Run:
                     or (r.get("posted") and days_between(r["posted"][:10], TODAY) > 14):
                 continue
             ok_place = r["hu"] in cfg["hu"] or (cfg.get("also_hungary_onsite") and "HU" in r.get("cc", []))
-            if r["score"] >= cfg["min_score"] and ok_place:
+            if ok_place:
                 fresh.append(r)
-        fresh.sort(key=lambda r: -r["score"])
+        fresh.sort(key=lambda r: r.get("posted") or "", reverse=True)
+        fresh.sort(key=lambda r: "impact" not in (r.get("tags") or []))   # stable: impact jobs first
         # First run: everything is "new", so send one digest of the top matches and mark the rest as seen.
         batch = fresh[: cfg["max_per_run"]]
-        payload = [{"title": r["title"], "company": r["company"] or "Unknown", "hu_why": r["huw"], "score": r["score"],
+        payload = [{"title": r["title"], "company": r["company"] or "Unknown", "hu_why": r["huw"], "impact": "impact" in (r.get("tags") or []),
                     "loc": r["loc"], "url": r["url"], "apply_url": r.get("apply")} for r in batch]
         sent = alert.send(payload, self.site_url)
         for r in (fresh if self.first_run else batch):
@@ -837,6 +806,10 @@ class Run:
         log(f"alerts: {sent} sent ({len(fresh)} qualified)")
 
     # ---------- 10. publish ----------
+    def publish_companies(self, open_jobs):
+        rows = _company_rows(self.companies, self.bstate["companies"], open_jobs)
+        save(PUB / "companies.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "count": len(rows), "companies": rows})
+
     def publish(self):
         jobs = []
         for r in self.cur.values():
@@ -844,7 +817,8 @@ class Run:
             if out.get("sources"):
                 out["sources"] = [{k: v for k, v in x.items() if not (k == "u" and v == out.get("url"))} for x in out["sources"]]
             jobs.append(out)
-        jobs.sort(key=lambda r: (r.get("live") == "closed", -r.get("score", 0)))
+        jobs.sort(key=lambda r: r.get("seen") or r.get("first") or "", reverse=True)   # newest first
+        jobs.sort(key=lambda r: r.get("live") == "closed")   # stable: closed ones last
         save(PUB / "jobs.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "count": len(jobs), "jobs": jobs})
 
         src_rows = []
@@ -873,9 +847,10 @@ class Run:
                        "discovered": len(self.bstate["discovered"])},
             "companies": {"total": len(self.companies), "with_board": sum(1 for c in self.companies if (comp.get(c["name"]) or {}).get("board"))},
             "search": self.search_stats,
-            "llm": getattr(self, "llm_stats", {"on": False}),
+            "leads": getattr(self, "lead_stats", {}),
         }
         save(PUB / "meta.json", meta, pretty=True)
+        self.publish_companies(open_jobs)
         # state: keep job meta for 60 days after last sighting
         jm = self.state["jobs"]
         for jid in list(jm):
@@ -885,6 +860,24 @@ class Run:
         save(DATA / "state.json", self.state)
         save(DATA / "boards.json", self.bstate, pretty=True)
         log(f"published {len(jobs)} jobs ({meta['counts']['open']} open, {meta['counts']['new_today']} new, {meta['counts']['hu_yes']} doable from Hungary)")
+
+
+def _company_rows(companies, comp_state, open_jobs):
+    """One row per followed company for the site's Companies tab: what it does, last funding, open design jobs."""
+    count = {}
+    for j in open_jobs:
+        k = norm_company(j.get("company"))
+        if k:
+            count[k] = count.get(k, 0) + 1
+    rows = []
+    for c in companies:
+        st = comp_state.get(c["name"]) or {}
+        row = {"n": c["name"], "site": c.get("site"), "careers": c.get("careers") or None, "tags": c.get("tags", []),
+               "cats": c.get("cats"), "region": c.get("region"), "loc": c.get("loc"), "type": c.get("type"), "offer": c.get("offer"),
+               "about": c.get("about"), "funding": c.get("funding"), "bcorp": c.get("bcorp"), "board": bool(st.get("board")),
+               "jobs": count.get(norm_company(c["name"]), 0), "dom": company_domain(c.get("site"))}
+        rows.append({k: v for k, v in row.items() if v not in (None, "", [], False)} | {"jobs": row["jobs"]})
+    return rows
 
 
 def main(argv=None):
@@ -900,7 +893,7 @@ def main(argv=None):
     steps.append(("harvest", r.harvest))
     if not args.no_boards:
         steps += [("sites", r.find_sites), ("boards", r.run_boards)]
-    steps += [("process", r.process), ("lifecycle", r.lifecycle), ("verify", r.verify), ("dedup", r.dedup), ("llm", r.llm), ("alerts", r.alerts), ("publish", r.publish)]
+    steps += [("process", r.process), ("lifecycle", r.lifecycle), ("verify", r.verify), ("dedup", r.dedup), ("leads", r.leads), ("alerts", r.alerts), ("publish", r.publish)]
     for name, fn in steps:
         t = time.time()
         try:

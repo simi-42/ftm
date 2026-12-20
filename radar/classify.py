@@ -547,3 +547,15 @@ def impact_text(text_low):
     if len(weak) >= 2:
         return f"mentions {weak[0]} and {weak[1]}"
     return None
+
+
+# ---------- warning labels ----------
+
+def flags(text_low, lang_flags):
+    """Short warnings shown on a job: a language it needs, or a topic you'd rather avoid. They never hide a job."""
+    out = [label for label, _ in lang_flags]
+    for k in PROFILE.get("avoid", []):
+        if re.search(r"(?<![a-z0-9])" + re.escape(k) + r"(?![a-z0-9])", text_low):
+            out.append(f"mentions {k}")
+            break
+    return out

@@ -220,8 +220,7 @@ def _rank_record(r, prefer_yes=False):
     # When two researched/ATS records disagree on the exact same posting, explicit 'no' beats vague 'maybe'.
     vague_maybe = 1 if (not prefer_yes and r.get("hu") == "maybe") else 0
     desc_len = -len(r.get("_desc") or r.get("snip") or "")
-    score = -(r.get("score") or 0)
-    return (is_closed, hu_ord, kind_ord, not_res, not_live, bad_co, has_rq, vague_maybe, desc_len, score)
+    return (is_closed, hu_ord, kind_ord, not_res, not_live, bad_co, has_rq, vague_maybe, desc_len)
 
 
 def merge_records(group):

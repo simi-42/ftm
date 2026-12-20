@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("radar-theme"))||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
-<title>Job radar</title>
+<title>Follow the money</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
@@ -111,6 +111,22 @@ fieldset{border:0;margin:0;padding:0}legend{font-size:13px;color:var(--mute);mar
 .srcs{display:flex;gap:10px;flex-wrap:wrap}
 .empty{padding:40px 14px;text-align:center;color:var(--mute);background:var(--card);border-radius:14px;border:1px dashed var(--line)}
 .more-btn{margin:14px auto 0;display:block}
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;font-size:15px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab .n{font:500 12px "Geist Mono",monospace;opacity:.7;margin-left:4px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.lead h3{font-size:16px;font-weight:600;line-height:1.3;margin:0}.lead h3 a{text-decoration:none}.lead h3 a:hover{text-decoration:underline}
+.lead .meta{font-size:13.5px;color:var(--mute)}
+.lead p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.co-row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:40px 1fr auto;gap:2px 12px;align-items:start}
+.co-row .logo{width:40px;height:40px;border-radius:10px;grid-row:span 3}
+.co-row h3{font-size:16px;margin:0;font-weight:600}.co-row h3 a{text-decoration:none}
+.co-row .jobs{font:500 13px "Geist Mono",monospace;white-space:nowrap}
+.co-row .jobs button{min-height:32px;font-size:13px;padding:0 10px}
+.co-row p{grid-column:2/-1;margin:0;font-size:14px;color:var(--mute)}
+.co-row .chips{grid-column:2/-1}
 /* boards to check by hand */
 .hand-intro{margin:0 0 8px;font-size:14px}
 .hand-list{list-style:none;margin:0;padding:0 0 10px}
@@ -150,27 +166,34 @@ form.add label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:v
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand"><i></i>Job radar</div>
+    <div class="brand"><i></i>Follow the money</div>
     <div class="row">
       <button class="btn theme" id="b-theme" type="button" aria-label="Switch to dark mode" title="Light / dark"></button>
       <button class="btn" id="b-sources" type="button">Sources</button>
       <button class="btn primary" id="b-refresh" type="button">Refresh now</button>
     </div>
   </div>
-  <h1 id="headline">Loading jobs…</h1>
+  <h1 id="headline">Loading…</h1>
   <p class="stat mute" id="sub"></p>
 
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab" role="tab" data-tab="jobs" aria-selected="true">Jobs <span class="n" id="n-jobs"></span></button>
+    <button class="tab" role="tab" data-tab="gigs" aria-selected="false">Gigs <span class="n" id="n-gigs"></span></button>
+    <button class="tab" role="tab" data-tab="funding" aria-selected="false">Funding news <span class="n" id="n-funding"></span></button>
+    <button class="tab" role="tab" data-tab="cos" aria-selected="false">Companies <span class="n" id="n-cos"></span></button>
+  </nav>
+
+  <div id="panel-jobs" role="tabpanel">
   <section class="filters" aria-label="Filters">
     <div class="fbar">
-      <input type="search" id="q" placeholder="Search title, company, skill" aria-label="Search">
+      <input type="search" id="q" placeholder="Search title, company, place" aria-label="Search">
       <select id="loc" aria-label="Location"></select>
     </div>
     <div class="pills">
       <label class="pill"><span>From Hungary</span><select data-key="hu"><option value="yes">Yes</option><option value="yesmaybe">Yes + maybe</option><option value="any">Any</option></select></label>
       <label class="pill"><span>Work</span><select data-key="imp"><option value="all">All jobs</option><option value="impact">Impact only</option></select></label>
       <label class="pill"><span>Posted</span><select data-key="age"><option value="1">Last 24h</option><option value="3">Last 3 days</option><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option><option value="0">Any time</option></select></label>
-      <label class="pill"><span>Match</span><select data-key="min"><option value="0">Any</option><option value="50">50+</option><option value="60">60+</option><option value="70">70+</option><option value="80">80+</option></select></label>
-      <label class="pill"><span>Sort</span><select data-key="sort"><option value="match">Best match</option><option value="recent">Newest</option></select></label>
+      <label class="pill"><span>Sort</span><select data-key="sort"><option value="found">Newest found</option><option value="recent">Newest posted</option></select></label>
       <button class="pill drop" type="button" id="b-more-f" aria-expanded="false" aria-controls="more">More filters<span class="cnt" id="more-n"></span></button>
     </div>
     <div class="morepanel" id="more" hidden>
@@ -181,7 +204,6 @@ form.add label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:v
         <fieldset><legend>Role</legend><div data-multi="fam"></div></fieldset>
         <fieldset><legend>Company lists</legend><div data-multi="tag"></div></fieldset>
         <fieldset><legend>Found on</legend><div data-multi="kind"></div></fieldset>
-        <fieldset><legend>Your status</legend><div data-multi="st"></div></fieldset>
         <fieldset><legend>Other</legend>
           <label class="chk"><input type="checkbox" id="f-closed">Show closed jobs</label>
           <label class="chk"><input type="checkbox" id="f-noflags">Hide jobs needing another language</label>
@@ -201,6 +223,47 @@ form.add label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:v
   </div>
   <div class="list" id="list"></div>
   <button class="btn more-btn" id="b-more" type="button" hidden>Show more</button>
+  </div>
+
+  <div id="panel-gigs" role="tabpanel" hidden>
+    <section class="filters" aria-label="Gig filters">
+      <div class="fbar"><input type="search" id="g-q" placeholder="Search title, organisation, place" aria-label="Search gigs"></div>
+      <div class="pills">
+        <label class="pill"><span>From Hungary</span><select data-g="hu"><option value="yesmaybe">Yes + maybe</option><option value="yes">Yes</option><option value="any">Any</option></select></label>
+        <label class="pill"><span>Kind</span><select data-g="kind"><option value="gig">Freelance, contract, part-time</option><option value="tender">EU tenders</option><option value="all">Everything (incl. full-time)</option></select></label>
+        <label class="pill"><span>Found</span><select data-g="age"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="0">Any time</option></select></label>
+      </div>
+    </section>
+    <div class="count"><span id="g-count"></span></div>
+    <div class="list" id="g-list"></div>
+    <p class="small mute" id="g-src"></p>
+  </div>
+
+  <div id="panel-funding" role="tabpanel" hidden>
+    <section class="filters" aria-label="Funding filters">
+      <div class="fbar"><input type="search" id="f-q" placeholder="Search company, topic, amount" aria-label="Search funding news"><select id="f-cat" aria-label="Category"></select></div>
+      <div class="pills">
+        <label class="pill"><span>Where</span><select data-f="where"><option value="any">Anywhere</option><option value="hu">Hungary only</option></select></label>
+        <label class="pill"><span>Show</span><select data-f="kind"><option value="rounds">Company rounds</option><option value="all">Rounds + new funds</option><option value="known">Companies or funders you follow</option></select></label>
+        <label class="pill"><span>Date</span><select data-f="age"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="0">Any time</option></select></label>
+      </div>
+    </section>
+    <div class="count"><span id="fd-count"></span></div>
+    <div class="list" id="fd-list"></div>
+    <p class="small mute" id="fd-src"></p>
+  </div>
+
+  <div id="panel-cos" role="tabpanel" hidden>
+    <section class="filters" aria-label="Company filters">
+      <div class="fbar"><input type="search" id="c-q" placeholder="Search name, city, what they do" aria-label="Search companies"><select id="c-cat" aria-label="Category"></select><select id="c-region" aria-label="Region"></select></div>
+      <div class="pills">
+        <label class="pill"><span>List</span><select data-c="list"><option value="ftm">Follow the Money</option><option value="hungary">Hungarian companies</option><option value="all">Every followed company</option></select></label>
+        <label class="pill"><span>Jobs</span><select data-c="jobs"><option value="any">Any</option><option value="open">Open design jobs now</option></select></label>
+      </div>
+    </section>
+    <div class="count"><span id="c-count"></span></div>
+    <div class="list" id="c-list"></div>
+  </div>
 
   <dialog class="sheet" id="p-sources" aria-labelledby="h-src">
     <div class="sheet-head"><h2 id="h-src">Sources</h2><button class="btn close" type="button" data-close aria-label="Close">✕</button></div>
@@ -219,7 +282,7 @@ form.add label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:v
     <h2 style="font-size:16px;margin-top:22px">Connection</h2>
     <p class="small mute">Refreshing and adding boards need a GitHub token, kept only in this browser. Make a <a href="https://github.com/settings/personal-access-tokens/new" rel="noopener">fine-grained token</a> for this repository only, with <b>Actions: read and write</b> and <b>Contents: read and write</b>.</p>
     <form class="add" id="f-token">
-      <label>Repository<input type="text" id="t-repo" placeholder="owner/job-radar"></label>
+      <label>Repository<input type="text" id="t-repo" placeholder="owner/repository"></label>
       <label>Token<input type="password" id="t-tok" placeholder="github_pat_…" autocomplete="off"></label>
       <button class="btn" type="submit">Save</button>
     </form>
@@ -251,23 +314,23 @@ const LABELS = {
   fam: {core:"Product / UX / design systems", leadership:"Design leadership", adjacent:"Nearby (UI, design engineer…)"},
   tag: {ftm:"Follow the Money", impact:"Impact & sustainability", "design-forward":"Design-forward", "top-eu":"Top EU startups", hungary:"Hungarian companies", "remote-first":"Remote-first", discovered:"Found by the radar"},
   kind: {ats:"Company job board", board:"Job board", search:"Search engine"},
-  st: {none:"Not marked", saved:"Saved", applied:"Applied", hidden:"Hidden"},
   live: {verified:"On company board today", "page live":"Page checked", listed:"Listed on a board", unverified:"Couldn't check", closed:"Closed"},
 };
-const STEM = {prototyp:"prototyping", facilitat:"facilitation", sustainab:"sustainability", traceab:"traceability", transparen:"transparency", mentor:"mentoring", "a/b test":"A/B testing", "ab test":"A/B testing", "usability test":"usability testing", "user interview":"user interviews", "design system":"design systems"};
-const nice = k => STEM[k] || k;
-const DEFAULTS = {imp:"all", hu:"yes", age:"0", sort:"match", min:"0", newonly:false, q:"", loc:"", closed:false, noflags:false,
-  wp:[], emp:[], sen:["senior","lead","staff","principal","head","unspecified"], fam:[], tag:[], kind:[], st:["none","saved","applied"]};
+const DEFAULTS = {imp:"all", hu:"yes", age:"0", sort:"found", newonly:false, q:"", loc:"", closed:false, noflags:false,
+  wp:[], emp:[], sen:["senior","lead","staff","principal","head","unspecified"], fam:[], tag:[], kind:[]};
 let F = Object.assign({}, DEFAULTS, store.get("radar-filters", {}));
-F.min = String([0, 50, 60, 70, 80].filter(v => v <= +F.min).pop() || 0);   // older saves could hold any number from the slider
-let STATUS = store.get("radar-status", {});
-let JOBS = [], META = {}, SHOWN = 40, OPEN = new Set();
+if (!["found", "recent"].includes(F.sort)) F.sort = "found";   // older saves sorted by match score, which is gone
+delete F.min; delete F.st;
+const G = Object.assign({hu:"yesmaybe", kind:"gig", age:"30", q:""}, store.get("radar-gigs", {}));
+const FD = Object.assign({where:"any", kind:"rounds", age:"30", q:"", cat:""}, store.get("radar-funding", {}));
+const CO = Object.assign({list:"ftm", jobs:"any", q:"", cat:"", region:""}, store.get("radar-cos", {}));
+let TAB = location.hash.slice(1) || store.get("radar-tab", "jobs");   // #gigs, #funding, #cos link straight to a tab
+let JOBS = [], META = {}, LEADS = [], COS = [], SHOWN = 40, OPEN = new Set();
 let CHECKED = store.get("radar-checked", {});
 
 // Jobs with no posting date that were already on a board when the radar first read it have no real date: they only show under "Any".
 const ageDays = j => { const d = j.posted || (j.undated ? null : j.first); if (!d) return 999; return Math.max(0, Math.round((Date.parse(TODAY) - Date.parse(d)) / 864e5)); };
 const ago = n => n >= 999 ? "" : n === 0 ? "today" : n < 14 ? `${n}d ago` : n < 60 ? `${Math.round(n / 7)}w ago` : `${Math.round(n / 30)}mo ago`;
-const status = j => STATUS[j.id] || "none";
 const regionOf = j => j.region || "Not stated";
 
 function locMatch(j){
@@ -276,14 +339,13 @@ function locMatch(j){
   if (F.loc.startsWith("cc:")) return (j.cc || []).includes(F.loc.slice(3));
   return regionOf(j) === F.loc;
 }
-function pass(j, ignoreScore, countingNew){
+function pass(j, _unused, countingNew){
   if (!F.closed && j.live === "closed") return false;
   if (F.imp === "impact" && !(j.tags || []).includes("impact")) return false;
   if (F.hu === "yes" && j.hu !== "yes") return false;
   if (F.hu === "yesmaybe" && j.hu === "no") return false;
   if (F.newonly && !countingNew && !isNew(j)) return false;
   if (+F.age && !F.newonly && !countingNew && ageDays(j) > +F.age) return false;   // a newly found job can be an older posting
-  if (!ignoreScore && j.score < +F.min) return false;
   if (!locMatch(j)) return false;
   if (F.wp.length && !F.wp.includes(j.wp || "unknown")) return false;
   if (F.emp.length && !(j.emp && j.emp.length ? j.emp : ["none"]).some(e => F.emp.includes(e))) return false;
@@ -291,9 +353,8 @@ function pass(j, ignoreScore, countingNew){
   if (F.fam.length && !F.fam.includes(j.fam)) return false;
   if (F.tag.length && !(j.tags || []).some(t => F.tag.includes(t))) return false;
   if (F.kind.length && !(j.sources || []).some(s => F.kind.includes(s.k))) return false;
-  if (F.st.length && !F.st.includes(status(j))) return false;
   if (F.noflags && (j.flags || []).some(f => /^needs |written in (?!German|Hungarian)/.test(f))) return false;
-  if (F.q){ const hay = [j.title, j.company, j.loc, (j.skills || []).join(" "), (j.tags || []).join(" "), j.snip].join(" ").toLowerCase();
+  if (F.q){ const hay = [j.title, j.company, j.loc, (j.tags || []).join(" "), j.snip].join(" ").toLowerCase();
     if (!F.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false; }
   return true;
 }
@@ -317,8 +378,7 @@ function when(j){
   return `First seen ${seen}`;
 }
 function card(j){
-  const sc = Math.round(j.score), cls = sc >= 70 ? "hi" : "";
-  const st = status(j), n = ageDays(j);
+  const n = ageDays(j);
   const chips = [];
   if (isNew(j) && j.live !== "closed") chips.push(`<span class="chip new" title="Found since your last visit">New</span>`);
   if ((j.tags || []).includes("impact")) chips.push(`<span class="chip imp" title="${esc(j.imp || "Impact")}">Impact</span>`);
@@ -330,42 +390,32 @@ function card(j){
   chips.push(`<span class="chip ${j.live === "verified" || j.live === "page live" ? "live" : ""}"${j.res ? ' title="Job page researched before publishing"' : ""}>${esc(liveLbl)}${j.live === "closed" && j.closed ? " " + esc(j.closed) : ""}</span>`);
   (j.flags || []).forEach(f => chips.push(`<span class="chip flag">${esc(f)}</span>`));
   const open = OPEN.has(j.id);
-  const p = j.parts || {};
-  const bar = (label, v, max) => `<span>${label}</span><span class="bar ${v < 0 ? "neg" : ""}"><i style="width:${Math.min(100, Math.abs(v) / max * 100)}%"></i></span><span class="num r">${v}/${max}</span>`;
   const why = open ? `<div class="why">
-      ${j.llm ? `<p><b>AI read:</b> ${esc(j.llm.why)}${j.llm.gaps && j.llm.gaps.length ? `<br><span class="mute">Gaps: ${esc(j.llm.gaps.join("; "))}</span>` : ""}</p>` : ""}
-      <div class="bars small">${bar("Title", p.title || 0, 30)}${bar("Seniority", p.seniority || 0, 15)}${bar("Skills", p.skills || 0, 35)}${bar("Domain", p.domain || 0, 10)}${p.penalty ? `<span>Penalty</span><span class="bar neg"><i style="width:${Math.min(100, -p.penalty * 4)}%"></i></span><span class="num r">${p.penalty}</span>` : ""}</div>
-      ${j.llm ? `<p class="small mute">Rules score ${j.rules}; AI score ${j.llm.s} is shown.</p>` : ""}
       ${j.senw ? `<p class="small"><b>Level:</b> ${esc(LABELS.sen[j.sen] || j.sen)} (${esc(j.senw.charAt(0).toLowerCase() + j.senw.slice(1))})</p>` : ""}
-      ${j.skills && j.skills.length ? `<p class="small"><b>Your skills it mentions:</b> ${esc([...new Set(j.skills.map(nice))].join(", "))}</p>` : ""}
       ${j.imp ? `<p class="small"><b>Impact:</b> ${esc(j.imp)}</p>` : ""}
-      ${Array.isArray(j.domains) && j.domains.length ? `<p class="small"><b>Domain:</b> ${esc([...new Set(j.domains.map(nice))].join(", "))}</p>` : ""}
       ${j.rq && j.rq.length ? `<p class="small"><b>Apply form asks:</b> ${esc(j.rq.join(" · "))}</p>` : ""}
-      ${j.gaps && j.gaps.length ? `<p class="small mute">${esc(j.gaps.join("; "))}</p>` : ""}
       ${j.snip ? `<div class="snip small">${esc(j.snip)}</div>` : ""}
       <div class="srcs small"><span class="mute">Found on:</span>${(j.sources || []).map(s => `<a href="${esc(s.u || j.url)}" rel="noopener" target="_blank">${esc(s.n)}</a>`).join("")}</div>
     </div>` : "";
-  return `<article class="job ${j.live === "closed" ? "closed" : ""} ${st === "hidden" ? "hidden" : ""}" data-id="${j.id}">
+  return `<article class="job ${j.live === "closed" ? "closed" : ""}" data-id="${j.id}">
     ${logo(j)}
-    <div class="head"><h3 class="jt"><a href="${esc(j.apply || j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h3><span class="match ${cls}" title="Match with your CV">${sc} match</span></div>
+    <div class="head"><h3 class="jt"><a href="${esc(j.apply || j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h3></div>
     <div class="co">${esc(j.company || "Company not stated")}${j.tags && j.tags.filter(t => LABELS.tag[t] && t !== "impact").length ? ` · <span class="small">${esc(j.tags.filter(t => LABELS.tag[t] && t !== "impact").map(t => LABELS.tag[t]).slice(0, 2).join(", "))}</span>` : ""}</div>
     <div class="when small">${when(j)}</div>
     <div class="chips">${chips.join("")}</div>
     <div class="acts">
       <button class="btn" type="button" data-act="why" aria-expanded="${open}">${open ? "Less" : "Details"}</button>
-      <button class="btn" type="button" data-act="saved" aria-pressed="${st === "saved"}">Save</button>
-      <button class="btn" type="button" data-act="applied" aria-pressed="${st === "applied"}">Applied</button>
-      <button class="btn" type="button" data-act="hidden" aria-pressed="${st === "hidden"}">Hide</button>
     </div>${why}</article>`;
 }
 
 function render(){
   store.set("radar-filters", F);
   const rows = JOBS.filter(j => pass(j));
-  rows.sort(F.sort === "recent" ? (a, b) => ageDays(a) - ageDays(b) || b.score - a.score : (a, b) => b.score - a.score || ageDays(a) - ageDays(b));
+  const seenAt = j => Date.parse(j.seen || (j.first ? j.first + "T00:00:00Z" : "")) || 0;
+  rows.sort(F.sort === "recent" ? (a, b) => ageDays(a) - ageDays(b) || seenAt(b) - seenAt(a) : (a, b) => seenAt(b) - seenAt(a) || ageDays(a) - ageDays(b));
   $("#count").innerHTML = `<b class="num">${rows.length}</b> of <span class="num">${JOBS.filter(j => j.live !== "closed").length}</span> open jobs`;
   $("#list").innerHTML = rows.length ? rows.slice(0, SHOWN).map(card).join("") :
-    `<div class="empty">No jobs match these filters. Try “Yes + maybe”, a longer time range or a lower minimum score.</div>`;
+    `<div class="empty">No jobs match these filters. Try “Yes + maybe” or a longer time range.</div>`;
   $("#b-more").hidden = rows.length <= SHOWN;
   const nNew = JOBS.filter(j => j.live !== "closed" && isNew(j) && pass(j, false, true)).length;
   const nb = $("#b-new"); nb.hidden = !nNew && !F.newonly;
@@ -412,13 +462,15 @@ const isNew = j => Date.parse(j.seen || (j.first ? j.first + "T00:00:00Z" : ""))
 
 function headline(){
   const open = JOBS.filter(j => j.live !== "closed");
-  const fresh = open.filter(j => j.hu === "yes" && isNew(j) && j.score >= 60).length;
+  const fresh = open.filter(j => j.hu === "yes" && isNew(j)).length;
   const doable = open.filter(j => j.hu === "yes").length;
-  $("#headline").textContent = fresh ? `${fresh} new ${fresh === 1 ? "match" : "matches"} you can do from Hungary` : `${doable} open jobs you can do from Hungary`;
+  const nf = LEADS.filter(l => l.type === "funding" && leadNew(l)).length, ng = LEADS.filter(l => l.type === "gig" && leadNew(l) && l.hu !== "no").length;
+  $("#headline").textContent = [fresh ? `${fresh} new ${fresh === 1 ? "job" : "jobs"} you can do from Hungary` : `${doable} open jobs you can do from Hungary`,
+    ng ? `${ng} new ${ng === 1 ? "gig" : "gigs"}` : "", nf ? `${nf} new funding ${nf === 1 ? "story" : "stories"}` : ""].filter(Boolean).join(" · ");
   const up = META.updated ? new Date(META.updated) : null;
   const srcOk = (META.sources || []).filter(s => s.ok).length;
   $("#sub").textContent = [up ? `Updated ${up.toLocaleString([], {weekday:"short", hour:"2-digit", minute:"2-digit"})}` : "",
-    `${open.length} open design jobs`, META.boards ? `${META.boards.ok} company boards` : "", srcOk ? `${srcOk} job boards` : ""].filter(Boolean).join(" · ");
+    `${open.length} open design jobs`, LEADS.length ? `${LEADS.filter(l => l.type === "funding").length} funding stories` : "", META.boards ? `${META.boards.ok} company boards` : "", srcOk ? `${srcOk} job boards` : ""].filter(Boolean).join(" · ");
 }
 
 /* ---------- boards to check by hand ---------- */
@@ -447,8 +499,8 @@ function renderHand(){
 /* ---------- sources panel ---------- */
 function renderSources(){
   const S = META.sources || [];
-  const b = META.boards || {}, c = META.companies || {}, s = META.search || {}, l = META.llm || {}, sp = META.stapply || {};
-  $("#src-sum").innerHTML = (sp.on ? `<b>Stapply open data:</b> ${sp.jobs || 0} design jobs from its snapshot of ${esc(String(sp.generated_at || "").slice(0, 10))}, covering ${(sp.covered_boards || 0).toLocaleString()} company boards (${sp.skipped_boards || 0} of ours no longer read separately).<br>` : "") + `${S.filter(x => x.enabled).length} job boards (${S.filter(x => x.ok).length} read fine last run) · ${b.ok || 0} of ${b.tracked || 0} company job boards read · ${c.with_board || 0} of ${c.total || 0} listed companies have a known board · ${b.discovered || 0} boards found by the radar · search: ${esc(s.provider || "off")}, ${s.queries || 0} queries, ${s.boards_found || 0} new boards${s.last_error && !s.queries ? ` <b>(failing: ${esc(s.last_error)})</b>` : ""} · AI scoring: ${l.on ? `${l.scored} jobs` : "off"}`;
+  const b = META.boards || {}, c = META.companies || {}, s = META.search || {}, sp = META.stapply || {};
+  $("#src-sum").innerHTML = (sp.on ? `<b>Stapply open data:</b> ${sp.jobs || 0} design jobs from its snapshot of ${esc(String(sp.generated_at || "").slice(0, 10))}, covering ${(sp.covered_boards || 0).toLocaleString()} company boards (${sp.skipped_boards || 0} of ours no longer read separately).<br>` : "") + `${S.filter(x => x.enabled).length} job boards (${S.filter(x => x.ok).length} read fine last run) · ${b.ok || 0} of ${b.tracked || 0} company job boards read · ${c.with_board || 0} of ${c.total || 0} listed companies have a known board · ${b.discovered || 0} boards found by the radar · search: ${esc(s.provider || "off")}, ${s.queries || 0} queries, ${s.boards_found || 0} new boards${s.last_error && !s.queries ? ` <b>(failing: ${esc(s.last_error)})</b>` : ""} · funding news: ${(META.leads || {}).funding || 0} stories · gigs: ${(META.leads || {}).gigs || 0}`;
   $("#t-src").innerHTML = `<thead><tr><th>Board</th><th>Status</th><th>Design jobs</th><th>How</th><th>From</th></tr></thead><tbody>` +
     S.map(x => `<tr><td data-l="Board"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></td>
       <td data-l="Status"><span class="dot ${x.adapter === "none" || (x.ok && needsHand(x)) ? "" : x.ok ? "ok" : x.ok === false ? "bad" : ""}"></span>${!x.enabled ? "Paused" + (x.note ? ": " + esc(x.note) : "") : x.adapter === "none" ? (x.search ? "Search only" : "Off") + (x.note ? `<br><span class="small mute">${esc(x.note)}</span>` : "") : x.ok ? (x.count ? "OK" + (x.via && x.via !== "page" ? ` <span class="small mute">via ${esc(x.via)}</span>` : "") : x.why === "no_match" ? "Read fine, no design jobs today" : x.why === "covered" ? "Covered by Stapply's daily data" : WHY[x.why] || "OK, nothing found") : x.ok === false ? esc((x.error || "Failed").slice(0, 80)) : "Not run yet"}</td>
@@ -522,6 +574,123 @@ async function addSource(e){
 }
 function openSources(){ renderSources(); const d = $("#p-sources"); if (!d.open) d.showModal(); }
 
+/* ---------- gigs, funding news, companies ---------- */
+const leadNew = l => Date.parse((l.first || l.date || "") + "T23:59:59Z") > BASE;
+const daysSince = d => d ? Math.max(0, Math.round((Date.parse(TODAY) - Date.parse(d)) / 864e5)) : 999;
+const HU_TXT = {yes:"Doable from Hungary", maybe:"Maybe from Hungary", no:"Not from Hungary"};
+const EMP_TXT = {freelance:"Freelance", contract:"Contract", "part-time":"Part-time", "full-time":"Full-time", tender:"Public tender"};
+function hayOk(q, parts){ if (!q) return true; const h = parts.join(" ").toLowerCase(); return q.toLowerCase().split(/\s+/).every(w => h.includes(w)); }
+
+function gigRows(){
+  // Gigs = gig leads + contract, freelance and part-time jobs from the job list.
+  const fromJobs = JOBS.filter(j => j.live !== "closed" && (j.emp || []).some(e => ["contract","freelance","part-time"].includes(e)))
+    .map(j => ({id: "j" + j.id, type: "gig", title: j.title, org: j.company, url: j.apply || j.url, date: j.posted || j.first, first: j.first,
+      where: j.loc, via: (j.sources || [])[0]?.n || "Job list", emp: (j.emp || []).find(e => e !== "full-time") || "contract", hu: j.hu, huw: j.huw, cats: [], snip: j.snip}));
+  return LEADS.filter(l => l.type === "gig").concat(fromJobs);
+}
+function renderGigs(){
+  store.set("radar-gigs", G);
+  const rows = gigRows().filter(l => {
+    if (G.hu === "yes" && l.hu !== "yes") return false;
+    if (G.hu === "yesmaybe" && l.hu === "no") return false;
+    if (G.kind === "gig" && !["freelance","contract","part-time",""].includes(l.emp || "")) return false;
+    if (G.kind === "tender" && l.emp !== "tender") return false;
+    if (+G.age && daysSince(l.first || l.date) > +G.age) return false;
+    return hayOk(G.q, [l.title, l.org, l.where, l.via, l.snip]);
+  }).sort((a, b) => (b.first || b.date || "").localeCompare(a.first || a.date || "") || (b.date || "").localeCompare(a.date || ""));
+  $("#g-count").innerHTML = `<b class="num">${rows.length}</b> gigs`;
+  $("#g-list").innerHTML = rows.length ? rows.slice(0, 120).map(l => `<article class="lead">
+      <h3><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a></h3>
+      <div class="meta">${[l.org, l.where, l.via, l.date ? "posted " + ago(daysSince(l.date)) : "", l.deadline ? "deadline " + esc(l.deadline) : ""].filter(Boolean).map(esc).join(" · ")}</div>
+      <div class="chips" style="margin-top:4px">${leadNew(l) ? `<span class="chip new">New</span>` : ""}<span class="chip ${l.hu}" title="${esc(l.huw || "")}">${esc(l.huw || HU_TXT[l.hu] || l.hu)}</span>${l.emp ? `<span class="chip">${esc(EMP_TXT[l.emp] || l.emp)}</span>` : ""}${(l.cats || []).slice(0, 2).map(c => `<span class="chip imp">${esc(c)}</span>`).join("")}</div>
+    </article>`).join("") : `<div class="empty">No gigs match. Try “Any” place or a longer time range.</div>`;
+  srcLine("#g-src", ["ReliefWeb", "Design Gigs for Good", "EU tenders (TED)"], "Contract, freelance and part-time roles from the job list are included.");
+}
+
+function renderFunding(){
+  store.set("radar-funding", FD);
+  const rows = LEADS.filter(l => l.type === "funding").filter(l => {
+    if (FD.where === "hu" && !l.hu) return false;
+    if (FD.kind === "rounds" && l.fund) return false;
+    if (FD.kind === "known" && !(l.known || []).length && !(l.funders || []).length) return false;
+    if (FD.cat && !(l.cats || []).includes(FD.cat)) return false;
+    if (+FD.age && daysSince(l.date) > +FD.age) return false;
+    return hayOk(FD.q, [l.title, l.co, l.amount, (l.cats || []).join(" "), l.snip]);
+  });
+  $("#fd-count").innerHTML = `<b class="num">${rows.length}</b> funding stories`;
+  $("#fd-list").innerHTML = rows.length ? rows.slice(0, 150).map(l => `<article class="lead">
+      <h3><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a></h3>
+      <div class="meta">${[l.co, l.amount, l.via, ago(daysSince(l.date))].filter(Boolean).map(esc).join(" · ")}</div>
+      <div class="chips" style="margin-top:4px">${leadNew(l) ? `<span class="chip new">New</span>` : ""}${l.hu ? `<span class="chip yes">Hungary</span>` : ""}${l.fund ? `<span class="chip">New fund</span>` : ""}${(l.known || []).map(n => `<span class="chip live">On your list: ${esc(n)}</span>`).join("")}${(l.funders || []).map(n => `<span class="chip live">Funder you follow: ${esc(n)}</span>`).join("")}${(l.cats || []).slice(0, 3).map(c => `<span class="chip imp">${esc(c)}</span>`).join("")}</div>
+      ${l.snip ? `<p>${esc(l.snip)}</p>` : ""}
+    </article>`).join("") : `<div class="empty">No funding news matches. Try “Any time” or another category.</div>`;
+  const s = (META.leads || {}).sources || {};
+  const bad = Object.entries(s).filter(([k, v]) => !v.ok && !["ReliefWeb", "Design Gigs for Good", "EU tenders (TED)"].includes(k)).map(([k]) => k);
+  $("#fd-src").textContent = `From ${Object.keys(s).length - 3 > 0 ? Object.keys(s).length - 3 : 0} news searches and feeds (Google News per category, EU-Startups, Tech.eu, Sifted, Silicon Canals, ESG Today, Green Queen, BBJ, Portfolio.hu), read once a day.` + (bad.length ? ` Failed last run: ${bad.join(", ")}.` : "");
+}
+function srcLine(sel, names, extra){
+  const s = (META.leads || {}).sources || {};
+  $(sel).textContent = "Sources: " + names.map(n => `${n} ${s[n] ? (s[n].ok ? `(${s[n].count})` : "(failed last run)") : "(not run yet)"}`).join(", ") + ". " + (extra || "");
+}
+
+function renderCos(){
+  store.set("radar-cos", CO);
+  const rows = COS.filter(c => {
+    if (CO.list !== "all" && !(c.tags || []).includes(CO.list)) return false;
+    if (CO.jobs === "open" && !c.jobs) return false;
+    if (CO.cat && !(c.cats || []).includes(CO.cat)) return false;
+    if (CO.region && c.region !== CO.region) return false;
+    return hayOk(CO.q, [c.n, c.loc, c.about, c.offer, c.type, (c.cats || []).join(" "), c.funding]);
+  }).sort((a, b) => (b.jobs > 0) - (a.jobs > 0) || a.n.localeCompare(b.n));
+  $("#c-count").innerHTML = `<b class="num">${rows.length}</b> companies · <span class="num">${rows.filter(c => c.jobs).length}</span> with open design jobs`;
+  $("#c-list").innerHTML = rows.length ? rows.slice(0, 250).map(c => `<article class="co-row">
+      ${logo({dom: c.dom, company: c.n})}
+      <h3><a href="${esc(c.site || "#")}" target="_blank" rel="noopener">${esc(c.n)}</a> <span class="small mute">${esc([c.type, c.loc || c.region].filter(Boolean).join(" · "))}</span></h3>
+      <span class="jobs">${c.jobs ? `<button class="btn" type="button" data-co="${esc(c.n)}">${c.jobs} open ${c.jobs === 1 ? "job" : "jobs"}</button>` : c.careers ? `<a class="small mute" href="${esc(c.careers)}" target="_blank" rel="noopener">Careers page ↗</a>` : `<span class="small mute">${c.board ? "No design jobs" : "No board found"}</span>`}</span>
+      ${c.about ? `<p>${esc(c.about)}</p>` : ""}
+      ${c.funding ? `<p><b>Funding:</b> ${esc(c.funding)}</p>` : ""}
+      <div class="chips">${(c.cats || []).map(x => `<span class="chip imp">${esc(x)}</span>`).join("")}${c.offer ? `<span class="chip">${esc(c.offer)}</span>` : ""}${c.bcorp ? `<span class="chip">B Corp</span>` : ""}</div>
+    </article>`).join("") : `<div class="empty">No companies match.</div>`;
+}
+function fillSelect(sel, label, values, cur){
+  $(sel).innerHTML = `<option value="">${label}</option>` + values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+  $(sel).value = cur || "";
+}
+function buildLeadFilters(){
+  const cats = [...new Set(LEADS.flatMap(l => l.cats || []).concat(COS.flatMap(c => c.cats || [])))].sort();
+  fillSelect("#f-cat", "Every category", cats, FD.cat);
+  fillSelect("#c-cat", "Every category", [...new Set(COS.flatMap(c => c.cats || []))].sort(), CO.cat);
+  fillSelect("#c-region", "Every region", [...new Set(COS.map(c => c.region).filter(Boolean))].sort(), CO.region);
+  document.querySelectorAll("[data-g]").forEach(x => x.value = G[x.dataset.g]);
+  document.querySelectorAll("[data-f]").forEach(x => x.value = FD[x.dataset.f]);
+  document.querySelectorAll("[data-c]").forEach(x => x.value = CO[x.dataset.c]);
+  $("#g-q").value = G.q; $("#f-q").value = FD.q; $("#c-q").value = CO.q;
+}
+function counts(){
+  $("#n-jobs").textContent = JOBS.filter(j => j.live !== "closed" && j.hu !== "no").length || "";
+  $("#n-gigs").textContent = gigRows().filter(l => l.hu !== "no").length || "";
+  $("#n-funding").textContent = LEADS.filter(l => l.type === "funding" && !l.fund && daysSince(l.date) <= 30).length || "";
+  $("#n-cos").textContent = COS.filter(c => (c.tags || []).includes("ftm")).length || "";
+}
+function showTab(t){
+  TAB = ["jobs","gigs","funding","cos"].includes(t) ? t : "jobs"; store.set("radar-tab", TAB);
+  if (location.hash.slice(1) !== TAB) history.replaceState(null, "", "#" + TAB);
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === TAB)));
+  ["jobs","gigs","funding","cos"].forEach(k => $("#panel-" + k).hidden = k !== TAB);
+  ({gigs: renderGigs, funding: renderFunding, cos: renderCos, jobs: render})[TAB]();
+}
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+const bindLead = (attr, obj, fn) => document.querySelectorAll(`[${attr}]`).forEach(x => x.addEventListener("change", () => { obj[x.getAttribute(attr)] = x.value; fn(); }));
+bindLead("data-g", G, renderGigs); bindLead("data-f", FD, renderFunding); bindLead("data-c", CO, renderCos);
+[["#g-q", G, renderGigs], ["#f-q", FD, renderFunding], ["#c-q", CO, renderCos]].forEach(([sel, obj, fn]) => { let t; $(sel).addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { obj.q = e.target.value.trim(); fn(); }, 180); }); });
+$("#f-cat").addEventListener("change", e => { FD.cat = e.target.value; renderFunding(); });
+$("#c-cat").addEventListener("change", e => { CO.cat = e.target.value; renderCos(); });
+$("#c-region").addEventListener("change", e => { CO.region = e.target.value; renderCos(); });
+$("#c-list").addEventListener("click", e => {
+  const b = e.target.closest("[data-co]"); if (!b) return;
+  F.q = b.dataset.co; F.hu = "any"; F.age = "0"; $("#q").value = F.q; showTab("jobs");
+});
+
 /* ---------- events ---------- */
 document.querySelectorAll(".pills select[data-key]").forEach(sel => sel.addEventListener("change", () => { F[sel.dataset.key] = sel.value; SHOWN = 40; render(); }));
 $("#b-more-f").addEventListener("click", e => { const open = $("#more").hidden; $("#more").hidden = !open; e.currentTarget.setAttribute("aria-expanded", String(open)); });
@@ -559,19 +728,20 @@ $("#list").addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const id = b.closest(".job").dataset.id, act = b.dataset.act;
   if (act === "why"){ OPEN.has(id) ? OPEN.delete(id) : OPEN.add(id); }
-  else { STATUS[id] = STATUS[id] === act ? undefined : act; if (!STATUS[id]) delete STATUS[id]; store.set("radar-status", STATUS); }
   render();
 });
 
 async function load(bust){
   const q = bust ? `?t=${Date.now()}` : `?d=${TODAY}`;
   try {
-    const [jr, mr] = await Promise.all([fetch("data/jobs.json" + q), fetch("data/meta.json" + q)]);
+    const [jr, mr, lr, cr] = await Promise.all([fetch("data/jobs.json" + q), fetch("data/meta.json" + q), fetch("data/leads.json" + q), fetch("data/companies.json" + q)]);
     const jd = await jr.json(); META = mr.ok ? await mr.json() : {};
     JOBS = jd.jobs || [];
+    LEADS = lr.ok ? ((await lr.json()).leads || []) : [];
+    COS = cr.ok ? ((await cr.json()).companies || []) : [];
     setBase(jd.updated);
   } catch(e){ $("#headline").textContent = "No data yet"; $("#sub").textContent = "The first run hasn't finished. Start it with Refresh now, or from GitHub Actions."; return; }
-  buildFilters(); headline(); render();
+  buildFilters(); buildLeadFilters(); headline(); counts(); showTab(TAB);
   if ($("#p-sources").open) renderSources();
 }
 $("#t-repo").value = gh().repo;

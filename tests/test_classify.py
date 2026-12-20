@@ -5,7 +5,7 @@ import unittest
 from radar import classify
 from radar.model import make_job
 
-classify.set_profile(json.loads((pathlib.Path(__file__).parent.parent / "config" / "profile.json").read_text()))
+classify.set_profile(json.loads((pathlib.Path(__file__).parent.parent / "config" / "filters.json").read_text()))
 
 
 def elig(locations=None, desc="", remote=None, workplace=None, title="Senior Product Designer", questions=None):

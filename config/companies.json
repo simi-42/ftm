@@ -1,5 +1,5 @@
 {
- "_about": "Companies whose own job boards are polled daily. 'ats' is filled in automatically by the weekly discover run (kind:slug). Add a company with just name and site; leave ats empty.",
+ "_about": "Companies the radar follows. Each one's job board is found automatically and read twice a day. Follow the Money companies (tag ftm) also carry categories, region, type, a short description and their last known funding. Edit freely: the next run uses it.",
  "companies": [
   {
    "name": "TrusTrace",
@@ -9,6 +9,20 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fashion & textiles",
+    "Supply-chain transparency"
+   ],
+   "region": "Nordics",
+   "loc": "Stockholm, Sweden",
+   "type": "Scale-up",
+   "offer": "B2B software",
+   "about": "Traceability and compliance platform that standardises how fashion brands and suppliers capture and share supply-chain and material data.",
+   "funding": "$24M growth round led by Circularity Capital (with Industrifonden, Fairpoint Capital)",
+   "found_via": [
+    "ffg",
+    "circcap"
    ]
   },
   {
@@ -19,16 +33,47 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fashion & textiles",
+    "Supply-chain transparency"
+   ],
+   "region": "DACH",
+   "loc": "Düsseldorf, Germany",
+   "type": "Scale-up",
+   "offer": "B2B software",
+   "about": "Platform for sourcing, product compliance and supplier collaboration in fashion and textile supply chains; describes itself as AI-first.",
+   "funding": "€15M Series A, Sep 2024 (Partech lead; Alante, Alstin, Samaipata, F-Log)",
+   "found_via": [
+    "s_theme",
+    "partech",
+    "alante",
+    "samaipata"
    ]
   },
   {
    "name": "Fairly Made",
    "site": "https://www.fairlymade.com",
-   "careers": "",
+   "careers": "https://www.welcometothejungle.com/en/companies/fairly-made/jobs/head-of-product-cdi-f-m-x_paris",
    "ats": "",
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fashion & textiles",
+    "Supply-chain transparency"
+   ],
+   "region": "France",
+   "loc": "Paris, France",
+   "type": "Scale-up",
+   "offer": "B2B software",
+   "about": "Traceability, impact measurement and eco-design software for fashion brands.",
+   "funding": "€15M Series B, Apr 2025",
+   "found_via": [
+    "s_theme",
+    "etf",
+    "getfund"
    ]
   },
   {
@@ -39,6 +84,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fashion & textiles",
+    "Conscious consumption"
+   ],
+   "region": "Rest of world",
+   "loc": "Sydney, Australia",
+   "type": "Social enterprise",
+   "offer": "Consumer app",
+   "about": "Rates fashion and beauty brands on labour, environment and animals for shoppers and retailers.",
+   "funding": "Crowdfunding + seed (Fashion for Good, Plug and Play, PDS Ventures)",
+   "found_via": [
+    "ffg"
    ]
   },
   {
@@ -49,6 +107,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fashion & textiles",
+    "Supply-chain transparency"
+   ],
+   "region": "DACH",
+   "loc": "Germany",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Data platform for supply-chain impact measurement and decarbonisation in fashion.",
+   "found_via": [
+    "ffg",
+    "trustex"
    ]
   },
   {
@@ -59,6 +130,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fashion & textiles",
+    "Supply-chain transparency"
+   ],
+   "region": "Benelux",
+   "loc": "Amsterdam, Netherlands",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Transparency labels and digital product passports for fashion brands.",
+   "funding": "Seed (~$1M, 2021)",
+   "found_via": [
+    "s_theme"
    ]
   },
   {
@@ -69,6 +153,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fashion & textiles",
+    "Fair trade & sourcing"
+   ],
+   "region": "Benelux",
+   "loc": "Netherlands",
+   "type": "Startup",
+   "offer": "Marketplace",
+   "about": "Marketplace connecting conscious brands with sustainable, ethical manufacturers across Europe.",
+   "funding": "Early-stage VC (NOM, Durdane Investments, ChangemakerXchange)",
+   "found_via": [
+    "eitmanuf"
    ]
   },
   {
@@ -79,6 +176,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fashion & textiles",
+    "Recycling & waste"
+   ],
+   "region": "UK & Ireland",
+   "loc": "Isle of Wight, UK",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Print-on-demand software and products for businesses, built around organic cotton and a take-back scheme.",
+   "found_via": [
+    "s_theme"
    ]
   },
   {
@@ -89,6 +198,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fashion & textiles",
+    "Supply-chain transparency"
+   ],
+   "region": "US & Canada",
+   "loc": "Canada",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Helps fashion brands measure and share their environmental and social impact.",
+   "found_via": [
+    "fourimpact"
    ]
   },
   {
@@ -99,6 +220,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fashion & textiles"
+   ],
+   "region": "Nordics",
+   "loc": "Copenhagen, Denmark",
+   "type": "Industry body",
+   "offer": "Programmes",
+   "about": "Fashion industry body; partner in the Circula-TEX EU project.",
+   "found_via": [
+    "circulatex"
    ]
   },
   {
@@ -109,6 +241,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights",
+    "Conscious consumption"
+   ],
+   "region": "DACH",
+   "loc": "Cologne, Germany",
+   "type": "Startup",
+   "offer": "Platform",
+   "about": "Lets shoppers tip the workers who made a product, to raise wages. Steward-owned.",
+   "found_via": [
+    "purposev"
    ]
   },
   {
@@ -119,6 +263,20 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights",
+    "Supply-chain transparency"
+   ],
+   "region": "Global / remote",
+   "loc": "Fully remote (US-registered)",
+   "type": "Nonprofit",
+   "offer": "Platform",
+   "about": "Free, open map of the world's production facilities, built to improve human rights and environmental conditions around factories.",
+   "funding": "Laudes grants (three, up to €1.6M each) plus corporate and government funders",
+   "found_via": [
+    "laudes",
+    "s_jobads"
    ]
   },
   {
@@ -129,6 +287,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights"
+   ],
+   "region": "Benelux",
+   "loc": "Amsterdam, Netherlands",
+   "type": "Nonprofit",
+   "offer": "Platform",
+   "about": "Runs wage-data websites for workers in many countries; Laudes funds its work on worker-informed data in Indonesia.",
+   "found_via": [
+    "laudes"
    ]
   },
   {
@@ -139,6 +308,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights",
+    "Fashion & textiles"
+   ],
+   "region": "Benelux",
+   "loc": "Amsterdam, Netherlands",
+   "type": "Nonprofit",
+   "offer": "Platform",
+   "about": "Labour-rights organisation with 90+ member brands; has online tools on fair wages and on violence in garment factories.",
+   "found_via": [
+    "s_theme"
    ]
   },
   {
@@ -149,6 +330,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights",
+    "NGO & civic platforms"
+   ],
+   "region": "Global / remote",
+   "loc": "Global",
+   "type": "Nonprofit",
+   "offer": "Platform",
+   "about": "NGO tracking companies' human-rights impacts and responses.",
+   "funding": "€2M Laudes general operating grant",
+   "found_via": [
+    "laudes"
    ]
   },
   {
@@ -159,26 +353,63 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights",
+    "Supply-chain transparency"
+   ],
+   "region": "Unknown",
+   "loc": "Not confirmed",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Mobile tool that lets workers and smallholders report regularly on working conditions.",
+   "found_via": [
+    "ffg"
    ]
   },
   {
    "name": "Quizrr",
    "site": "https://www.quizrr.se",
-   "careers": "",
+   "careers": "https://jobs.norrsken.org/companies/quizrr",
    "ats": "",
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights"
+   ],
+   "region": "Nordics",
+   "loc": "Stockholm, Sweden",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Digital training on workers' rights and responsibilities for factory workers and managers.",
+   "found_via": [
+    "wcf",
+    "norrsken"
    ]
   },
   {
    "name": "Ulula",
    "site": "https://ulula.com",
-   "careers": "",
+   "careers": "https://www.themuse.com/jobs/ecovadis/product-designer-ulula",
    "ats": "",
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights"
+   ],
+   "region": "US & Canada",
+   "loc": "Toronto, Canada (now EcoVadis, Paris)",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Anonymous multichannel surveys (SMS, voice, chat) that let workers report on their working conditions.",
+   "funding": "Acquired by EcoVadis, Sep 2024",
+   "found_via": [
+    "wcf",
+    "s_theme"
    ]
   },
   {
@@ -189,6 +420,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights",
+    "Fashion & textiles"
+   ],
+   "region": "UK & Ireland",
+   "loc": "UK, global network",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Campaigns for fashion supply-chain transparency; a Laudes grantee.",
+   "found_via": [
+    "laudes"
    ]
   },
   {
@@ -199,6 +442,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Supply-chain transparency",
+    "Recycling & waste"
+   ],
+   "region": "Benelux",
+   "loc": "Netherlands",
+   "type": "Scale-up",
+   "offer": "B2B software",
+   "about": "Supply-chain traceability platform for materials and product data.",
+   "found_via": [
+    "fourimpact"
    ]
   },
   {
@@ -209,6 +464,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Supply-chain transparency"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK",
+   "type": "Scale-up",
+   "offer": "B2B software",
+   "about": "Platform helping brands and retailers show supply-chain and product transparency.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "wcf"
    ]
   },
   {
@@ -219,6 +487,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Supply-chain transparency",
+    "Fair trade & sourcing"
+   ],
+   "region": "Benelux",
+   "loc": "Amsterdam, Netherlands",
+   "type": "Scale-up",
+   "offer": "B2B software",
+   "about": "Verifies farm and value-chain data for smallholder supply chains (e.g. land documentation in Ghana).",
+   "funding": "€5.2M raise",
+   "found_via": [
+    "regenvc"
    ]
   },
   {
@@ -229,6 +510,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Supply-chain transparency"
+   ],
+   "region": "UK & Ireland",
+   "loc": "UK",
+   "type": "Scale-up",
+   "offer": "B2B software",
+   "about": "End-to-end material traceability.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "regenvc"
    ]
   },
   {
@@ -239,6 +533,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Supply-chain transparency",
+    "Climate & nature"
+   ],
+   "region": "Unknown",
+   "loc": "Not confirmed",
+   "type": "Scale-up",
+   "offer": "B2B software",
+   "about": "Satellite and AI monitoring of deforestation and supply-chain risk.",
+   "found_via": [
+    "fourimpact"
    ]
   },
   {
@@ -249,6 +555,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Supply-chain transparency"
+   ],
+   "region": "Rest of world",
+   "loc": "Sydney, Australia",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Verifies sustainable and ethical production claims and tracks products through supply chains; founded by WWF Australia and BCG Digital Ventures.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "wcf"
    ]
   },
   {
@@ -259,6 +578,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Supply-chain transparency",
+    "Fair trade & sourcing"
+   ],
+   "region": "US & Canada",
+   "loc": "Santa Cruz, US",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Supplier management and responsible-sourcing platform.",
+   "found_via": [
+    "wcf"
    ]
   },
   {
@@ -269,6 +600,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Supply-chain transparency"
+   ],
+   "region": "DACH",
+   "loc": "Switzerland",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Product authentication and traceability; partner in the TRUSTEX EU project.",
+   "found_via": [
+    "trustex"
    ]
   },
   {
@@ -279,6 +621,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Supply-chain transparency",
+    "Fashion & textiles"
+   ],
+   "region": "Southern Europe",
+   "loc": "Italy",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Product traceability technology; partner in the Circula-TEX EU project.",
+   "found_via": [
+    "circulatex"
    ]
   },
   {
@@ -289,6 +643,20 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fair trade & sourcing",
+    "Repair, resale & rental"
+   ],
+   "region": "Benelux",
+   "loc": "Amsterdam, Netherlands",
+   "type": "Social enterprise",
+   "offer": "Hardware",
+   "about": "Modular, repairable phones; works on fair materials sourcing and worker welfare in electronics supply chains.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_jobads"
    ]
   },
   {
@@ -299,6 +667,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fair trade & sourcing"
+   ],
+   "region": "DACH",
+   "loc": "Zurich, Switzerland",
+   "type": "Scale-up",
+   "offer": "Marketplace",
+   "about": "Direct-trade green coffee marketplace that also handles contracts, freight, financing and logistics.",
+   "funding": "CHF 4M (last disclosed, 2019)",
+   "found_via": [
+    "s_theme"
    ]
   },
   {
@@ -309,6 +689,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fair trade & sourcing",
+    "Worker rights"
+   ],
+   "region": "Benelux",
+   "loc": "Amsterdam, Netherlands",
+   "type": "Company",
+   "offer": "Platform",
+   "about": "Tony's Chocolonely's sourcing platform for slave-free cocoa, with a portal for member brands ('Mission Allies').",
+   "found_via": [
+    "tonys"
    ]
   },
   {
@@ -319,6 +711,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fair trade & sourcing"
+   ],
+   "region": "DACH",
+   "loc": "Bonn, Germany",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Global fair-trade certification body; launched a free geolocation tool to help coffee and cocoa co-ops meet EU deforestation rules.",
+   "found_via": [
+    "s_theme"
    ]
   },
   {
@@ -329,6 +732,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fair trade & sourcing",
+    "Fashion & textiles"
+   ],
+   "region": "Nordics",
+   "loc": "Sweden",
+   "type": "Scale-up",
+   "offer": "Marketplace",
+   "about": "B2B marketplace that helps companies source more sustainable materials.",
+   "funding": "€25M Series A (date not confirmed)",
+   "found_via": [
+    "s_theme"
    ]
   },
   {
@@ -339,6 +755,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Fair trade & sourcing"
+   ],
+   "region": "Benelux",
+   "loc": "Utrecht, Netherlands",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Runs responsible-sourcing and agricultural landscape programmes.",
+   "found_via": [
+    "laudes"
    ]
   },
   {
@@ -349,6 +776,21 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "Fashion & textiles"
+   ],
+   "region": "Benelux",
+   "loc": "Amsterdam (+ Paris, London)",
+   "type": "Social enterprise",
+   "offer": "Service",
+   "about": "Social enterprise repairing returned clothing for brands such as Patagonia, Decathlon, Lululemon and Levi's; staff are refugees and migrants.",
+   "funding": "Opened a Paris hub and joined the Denim Deal (Sep 2026)",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_repair"
    ]
   },
   {
@@ -359,17 +801,46 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental"
+   ],
+   "region": "DACH",
+   "loc": "Vienna, Austria",
+   "type": "Scale-up",
+   "offer": "Marketplace",
+   "about": "Marketplace for professionally refurbished electronics and household products across many EU markets.",
+   "funding": "€50M, Oct 2025; profitable",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_theme",
+    "speedinvest"
    ]
   },
   {
    "name": "Munch",
    "site": "https://munch.hu",
-   "careers": "",
+   "careers": "https://www.glassdoor.com/Interview/Munch-Hungary-Interview-E8144008-RVW90036141.htm",
    "ats": "",
    "tags": [
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Food & alt protein",
+    "Recycling & waste"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Scale-up",
+   "offer": "Consumer app",
+   "about": "Food-rescue app selling surplus food from shops and restaurants at a discount, in Hungary, Slovakia, Czechia and Romania.",
+   "funding": "New investment Jan 2026 (Interactive Venture Partners); profitable in Hungary and Czechia",
+   "found_via": [
+    "tilia",
+    "interactive"
    ]
   },
   {
@@ -380,6 +851,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental"
+   ],
+   "region": "France",
+   "loc": "Paris, France",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Software that lets brands launch and scale rental and second-hand programmes.",
+   "found_via": [
+    "ffg",
+    "speedinvest"
    ]
   },
   {
@@ -390,6 +873,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "Fashion & textiles"
+   ],
+   "region": "UK & Ireland",
+   "loc": "UK / France",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Aftersales platform for brands: repair, defect handling, warranties and care in one system; bought Les Raccommodeurs in 2025.",
+   "found_via": [
+    "s_repair"
    ]
   },
   {
@@ -400,36 +895,88 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental"
+   ],
+   "region": "CEE & Baltics",
+   "loc": "Vilnius, Lithuania",
+   "type": "Startup",
+   "offer": "Platform",
+   "about": "AI-powered repair platform scaling across Europe.",
+   "funding": "€1.5M round, Feb 2026 (Coinvest Capital lead; Firstpick, NGL Ventures, Heartfelt, BADideas, Purpose Tech)",
+   "found_via": [
+    "s_theme",
+    "coinvest"
    ]
   },
   {
    "name": "Fleek",
    "site": "https://www.joinfleek.com",
-   "careers": "",
+   "careers": "https://www.ycombinator.com/companies/fleek/jobs/hgoC1vX-vp-product-and-design",
    "ats": "",
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "Fashion & textiles"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK",
+   "type": "Startup",
+   "offer": "Marketplace",
+   "about": "B2B marketplace for wholesale secondhand fashion; AI grades, prices and sorts items from a photo.",
+   "funding": "Series B, $25M, Jul 2026 (Burda Principal Investments lead; eBay, a16z, FJ Labs, HV Capital, Y Combinator)",
+   "found_via": [
+    "s_theme",
+    "s_search4"
    ]
   },
   {
    "name": "Back Market",
    "site": "https://www.backmarket.com",
-   "careers": "",
+   "careers": "https://www.welcometothejungle.com/en/companies/back-market/jobs",
    "ats": "",
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental"
+   ],
+   "region": "France",
+   "loc": "Paris, France",
+   "type": "Scale-up",
+   "offer": "Marketplace",
+   "about": "Marketplace for refurbished devices.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_jobads"
    ]
   },
   {
    "name": "Vinted",
    "site": "https://www.vinted.com",
-   "careers": "",
+   "careers": "https://jobs.accel.com/companies/vinted-2/jobs/78239033-product-designer-security",
    "ats": "",
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "Fashion & textiles"
+   ],
+   "region": "CEE & Baltics",
+   "loc": "Vilnius, Lithuania",
+   "type": "Scale-up",
+   "offer": "Marketplace",
+   "about": "Europe's large secondhand clothing marketplace.",
+   "found_via": [
+    "s_jobads"
    ]
   },
   {
@@ -440,6 +987,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "NGO & civic platforms"
+   ],
+   "region": "Benelux",
+   "loc": "Belgium",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "European network of social enterprises working in reuse, repair and recycling.",
+   "found_via": [
+    "cisutac"
    ]
   },
   {
@@ -450,6 +1009,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental"
+   ],
+   "region": "US & Canada",
+   "loc": "US",
+   "type": "Scale-up",
+   "offer": "B2B software",
+   "about": "Software and operations for brand-run resale programmes.",
+   "funding": "$30M Series B, Feb 2025",
+   "found_via": [
+    "s_theme"
    ]
   },
   {
@@ -460,6 +1031,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "Fashion & textiles"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK",
+   "type": "Startup",
+   "offer": "Consumer app",
+   "about": "Clothing repair and alterations app with in-store repair hubs for retailers.",
+   "found_via": [
+    "s_repair"
    ]
   },
   {
@@ -470,6 +1053,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "Fashion & textiles"
+   ],
+   "region": "UK & Ireland",
+   "loc": "UK",
+   "type": "Startup",
+   "offer": "Service",
+   "about": "Repair, resale and rental services for clothing.",
+   "found_via": [
+    "spin",
+    "s_repair"
    ]
   },
   {
@@ -480,6 +1076,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental"
+   ],
+   "region": "DACH",
+   "loc": "Berlin, Germany",
+   "type": "Scale-up",
+   "offer": "Consumer app",
+   "about": "Consumer tech rental.",
+   "found_via": [
+    "circcap"
    ]
   },
   {
@@ -490,6 +1097,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "Fashion & textiles"
+   ],
+   "region": "Unknown",
+   "loc": "Not confirmed",
+   "type": "Startup",
+   "offer": "Marketplace",
+   "about": "Marketplace for buying and selling pre-owned designer fashion.",
+   "found_via": [
+    "fourimpact"
    ]
   },
   {
@@ -500,6 +1119,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental"
+   ],
+   "region": "US & Canada",
+   "loc": "US",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Branded resale software.",
+   "found_via": [
+    "alante"
    ]
   },
   {
@@ -510,6 +1140,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental"
+   ],
+   "region": "US & Canada",
+   "loc": "US",
+   "type": "Startup",
+   "offer": "Consumer app",
+   "about": "App that helps people sell their secondhand items.",
+   "found_via": [
+    "alante"
    ]
   },
   {
@@ -520,6 +1161,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "Recycling & waste"
+   ],
+   "region": "US & Canada",
+   "loc": "New Jersey, US",
+   "type": "Scale-up",
+   "offer": "Platform",
+   "about": "Global reuse platform for packaging.",
+   "found_via": [
+    "regenvc"
    ]
   },
   {
@@ -528,9 +1181,22 @@
    "careers": "",
    "ats": "",
    "tags": [
-    "ftm",
-    "impact"
-   ]
+    "impact",
+    "ftm"
+   ],
+   "cats": [
+    "Recycling & waste",
+    "Fashion & textiles"
+   ],
+   "region": "UK & Ireland",
+   "loc": "UK, international",
+   "type": "Company",
+   "offer": "Service",
+   "about": "Tech-enabled service (since Apr 2024) helping brands meet textile producer-responsibility rules: obligations across countries, data and reporting, take-back and repair.",
+   "found_via": [
+    "rehubs"
+   ],
+   "ftm_name": "ReDress (Reconomy)"
   },
   {
    "name": "Re_fashion",
@@ -540,16 +1206,42 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Recycling & waste",
+    "Repair, resale & rental"
+   ],
+   "region": "France",
+   "loc": "France",
+   "type": "Industry body",
+   "offer": "Platform",
+   "about": "Runs producer responsibility for clothing, household linen and shoes in France, including the national repair bonus and a portal for repairers.",
+   "found_via": [
+    "rehubs"
    ]
   },
   {
    "name": "Reverse Resources",
    "site": "https://reverseresources.net",
-   "careers": "",
+   "careers": "https://www.careers-page.com/reverse-resources/job/Y635539V",
    "ats": "",
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Recycling & waste",
+    "Fashion & textiles"
+   ],
+   "region": "CEE & Baltics",
+   "loc": "Estonia",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Maps leftover textile waste at factories and sources it for recyclers.",
+   "funding": "Laudes funded Fashion for Good to scale it",
+   "found_via": [
+    "ffg",
+    "laudes"
    ]
   },
   {
@@ -560,6 +1252,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Recycling & waste",
+    "Worker rights"
+   ],
+   "region": "Benelux",
+   "loc": "Amsterdam, Netherlands",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Circular-economy foundation; Laudes funds its work on supplier and worker inclusion in EU textile policy.",
+   "found_via": [
+    "laudes"
    ]
   },
   {
@@ -568,10 +1272,23 @@
    "careers": "",
    "ats": "",
    "tags": [
-    "ftm",
     "impact",
-    "hungary"
-   ]
+    "hungary",
+    "ftm"
+   ],
+   "cats": [
+    "Recycling & waste",
+    "NGO & civic platforms"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Nonprofit",
+   "offer": "Platform",
+   "about": "Zero-waste NGO; its Maradékbazár platform lets companies give production leftovers to schools and makers instead of binning them.",
+   "found_via": [
+    "s_hungarian"
+   ],
+   "ftm_name": "Humusz Szövetség (Maradékbazár)"
   },
   {
    "name": "Zero Waste Europe",
@@ -581,6 +1298,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Recycling & waste"
+   ],
+   "region": "Unknown",
+   "loc": "Europe (HQ not confirmed)",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Network working on textile producer-responsibility best practice across EU countries.",
+   "found_via": [
+    "laudes"
    ]
   },
   {
@@ -591,6 +1319,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Recycling & waste",
+    "Fashion & textiles"
+   ],
+   "region": "US & Canada",
+   "loc": "New York, US",
+   "type": "Startup",
+   "offer": "Marketplace",
+   "about": "B2B marketplace and software that turns brands' deadstock fabric into revenue instead of landfill.",
+   "funding": "New round 2026 (Future Planet Capital lead, True Wealth Ventures)",
+   "found_via": [
+    "s_theme"
    ]
   },
   {
@@ -601,6 +1342,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Digital minimalism"
+   ],
+   "region": "CEE & Baltics",
+   "loc": "Warsaw, Poland",
+   "type": "Company",
+   "offer": "Hardware",
+   "about": "Minimalist phones and apps designed to reduce screen time.",
+   "found_via": [
+    "s_theme"
    ]
   },
   {
@@ -611,6 +1363,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Digital minimalism"
+   ],
+   "region": "Benelux",
+   "loc": "Delft, Netherlands",
+   "type": "Startup",
+   "offer": "Hardware",
+   "about": "Physical tag plus app: distracting apps stay blocked until you tap the tag on your phone.",
+   "found_via": [
+    "s_theme"
    ]
   },
   {
@@ -621,6 +1384,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "DACH",
+   "loc": "Switzerland",
+   "type": "Scale-up",
+   "offer": "Consumer app",
+   "about": "Tap-to-ride public transport ticketing app.",
+   "found_via": [
+    "s_jobads"
    ]
   },
   {
@@ -631,6 +1405,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "DACH",
+   "loc": "Leipzig, Germany",
+   "type": "Company",
+   "offer": "Consumer app",
+   "about": "Bike-sharing systems run for cities and public transport authorities.",
+   "funding": "Revenue up 32%; expanding in 2026",
+   "found_via": [
+    "s_theme"
    ]
   },
   {
@@ -641,6 +1427,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "Benelux",
+   "loc": "Netherlands / Belgium",
+   "type": "Co-op",
+   "offer": "Service",
+   "about": "Cooperative running night trains across Europe, now including routes to Milan and Switzerland.",
+   "found_via": [
+    "s_theme"
    ]
   },
   {
@@ -652,6 +1449,18 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Mobility",
+    "NGO & civic platforms"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Nonprofit",
+   "offer": "Consumer app",
+   "about": "National cycling association with a bike app and partnerships with BKK and MÁV-Start.",
+   "found_via": [
+    "s_hungarian"
    ]
   },
   {
@@ -660,10 +1469,22 @@
    "careers": "",
    "ats": "",
    "tags": [
-    "ftm",
     "impact",
-    "hungary"
-   ]
+    "hungary",
+    "ftm"
+   ],
+   "cats": [
+    "NGO & civic platforms"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Nonprofit",
+   "offer": "Platform",
+   "about": "Hungary's main civil-sector service provider; runs the Adjukössze fundraising platform and plans service development.",
+   "found_via": [
+    "s_hungarian"
+   ],
+   "ftm_name": "NIOK · Adjukössze"
   },
   {
    "name": "betterplace.org",
@@ -673,16 +1494,39 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "NGO & civic platforms"
+   ],
+   "region": "DACH",
+   "loc": "Berlin, Germany",
+   "type": "Nonprofit",
+   "offer": "Platform",
+   "about": "Nonprofit platform for donations, volunteering and free fundraising campaigns.",
+   "found_via": [
+    "s_theme"
    ]
   },
   {
    "name": "Tech To The Rescue",
    "site": "https://www.techtotherescue.org",
-   "careers": "",
+   "careers": "https://jobs.ffwd.org/companies/tech-to-the-rescue",
    "ats": "",
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "NGO & civic platforms"
+   ],
+   "region": "CEE & Baltics",
+   "loc": "Warsaw, Poland",
+   "type": "Nonprofit",
+   "offer": "Platform",
+   "about": "Matches software agencies with nonprofits for pro-bono digital projects.",
+   "found_via": [
+    "fastforward",
+    "s_theme"
    ]
   },
   {
@@ -693,6 +1537,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "NGO & civic platforms"
+   ],
+   "region": "Global / remote",
+   "loc": "Remote",
+   "type": "Nonprofit",
+   "offer": "Platform",
+   "about": "Open-data nonprofit; has hired remote UX consultants before (2024 call: US$250–300/day, some overlap with CET).",
+   "found_via": [
+    "s_agency"
    ]
   },
   {
@@ -703,6 +1558,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "NGO & civic platforms"
+   ],
+   "region": "DACH",
+   "loc": "Berlin, Germany",
+   "type": "Company",
+   "offer": "Platform",
+   "about": "Steward-owned petition platform.",
+   "found_via": [
+    "purposev"
    ]
   },
   {
@@ -714,6 +1580,17 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "NGO & civic platforms"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Nonprofit",
+   "offer": "Platform",
+   "about": "Anti-corruption watchdog building public-data tools.",
+   "found_via": [
+    "s_hungarian"
    ]
   },
   {
@@ -725,6 +1602,18 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Conscious consumption",
+    "NGO & civic platforms"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Association of Conscious Consumers; a member of BEUC, the European consumer organisation.",
+   "found_via": [
+    "s_hungarian"
    ]
   },
   {
@@ -736,6 +1625,17 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Conscious consumption"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Startup",
+   "offer": "Consumer app",
+   "about": "Free Hungarian green app with a carbon calculator, eco map, events and coupons from sustainable businesses.",
+   "found_via": [
+    "s_hungarian"
    ]
   },
   {
@@ -747,6 +1647,17 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Conscious consumption"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Company",
+   "offer": "Marketplace",
+   "about": "Marketplace for Hungarian handmade goods, positioned as the local alternative to Temu.",
+   "found_via": [
+    "s_hungarian"
    ]
   },
   {
@@ -757,6 +1668,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Conscious consumption"
+   ],
+   "region": "DACH",
+   "loc": "Freiburg, Germany",
+   "type": "Company",
+   "offer": "Service",
+   "about": "Steward-owned mobile phone provider.",
+   "found_via": [
+    "purposev"
    ]
   },
   {
@@ -767,6 +1689,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Food & alt protein",
+    "NGO & civic platforms"
+   ],
+   "region": "DACH",
+   "loc": "Berlin + country offices",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Food-awareness NGO pushing the shift to plant-based diets; runs the ProVeg Incubator.",
+   "found_via": [
+    "proveg",
+    "s_theme"
    ]
   },
   {
@@ -777,6 +1712,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Food & alt protein",
+    "Recycling & waste"
+   ],
+   "region": "Nordics",
+   "loc": "Sweden",
+   "type": "Scale-up",
+   "offer": "Webshop",
+   "about": "Online shop selling surplus food.",
+   "found_via": [
+    "circcap"
    ]
   },
   {
@@ -787,6 +1734,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Food & alt protein",
+    "Recycling & waste"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK",
+   "type": "Scale-up",
+   "offer": "B2B software",
+   "about": "Food-waste tracking for commercial kitchens.",
+   "found_via": [
+    "circcap"
    ]
   },
   {
@@ -797,6 +1756,20 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Food & alt protein",
+    "Recycling & waste"
+   ],
+   "region": "Benelux",
+   "loc": "Netherlands",
+   "type": "Startup",
+   "offer": "Hardware",
+   "about": "Food-waste analytics for commercial kitchens.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "regenvc"
    ]
   },
   {
@@ -807,6 +1780,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "DACH",
+   "loc": "Berlin, Germany",
+   "type": "Company",
+   "offer": "Consumer app",
+   "about": "Steward-owned search engine that puts its profits into tree planting and climate action.",
+   "found_via": [
+    "s_jobads",
+    "purposev"
    ]
   },
   {
@@ -817,6 +1802,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Climate & nature",
+    "Impact agency"
+   ],
+   "region": "Global / remote",
+   "loc": "NL · UK · Sweden · South Korea",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Systems-change lab working on new economic models; the closest match to your degrowth interest.",
+   "found_via": [
+    "s_agency"
    ]
   },
   {
@@ -827,6 +1824,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Impact agency"
+   ],
+   "region": "DACH",
+   "loc": "Munich · Berlin, Germany",
+   "type": "Agency",
+   "offer": "Service",
+   "about": "B Corp design and technology studio building digital products; gives 5% of its time to nonprofits.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_agency"
    ]
   },
   {
@@ -837,6 +1847,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Impact agency",
+    "NGO & civic platforms"
+   ],
+   "region": "Global / remote",
+   "loc": "Fully remote",
+   "type": "Nonprofit",
+   "offer": "Service",
+   "about": "Fully remote nonprofit of digital-rights activists, researchers and technologists supporting social-justice organisations.",
+   "found_via": [
+    "s_agency"
    ]
   },
   {
@@ -847,6 +1869,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Impact agency"
+   ],
+   "region": "DACH",
+   "loc": "Berlin, Germany",
+   "type": "Agency",
+   "offer": "Service",
+   "about": "Small studio making open-source and human-rights tech usable: Tor, Mozilla, Open Technology Fund, Wikimedia Deutschland, OONI.",
+   "found_via": [
+    "s_agency"
    ]
   },
   {
@@ -857,6 +1890,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Impact agency"
+   ],
+   "region": "Benelux",
+   "loc": "The Hague, Netherlands",
+   "type": "Agency",
+   "offer": "Service",
+   "about": "Design and tech studio for civil society and humanitarian groups (CIVICUS, OCCRP, Open Technology Fund).",
+   "found_via": [
+    "s_agency"
    ]
   },
   {
@@ -867,6 +1911,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Impact agency"
+   ],
+   "region": "UK & Ireland",
+   "loc": "Bristol, UK",
+   "type": "Agency",
+   "offer": "Service",
+   "about": "Employee-owned B Corp digital agency for charities, public sector, health and culture.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_agency"
    ]
   },
   {
@@ -877,6 +1934,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Impact agency"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London · Leeds, UK",
+   "type": "Agency",
+   "offer": "Service",
+   "about": "Employee-owned agency building digital public services for public and nonprofit organisations.",
+   "found_via": [
+    "s_agency"
    ]
   },
   {
@@ -887,6 +1955,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Impact agency",
+    "NGO & civic platforms"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK",
+   "type": "Co-op",
+   "offer": "Service",
+   "about": "Not-for-profit co-op of technologists and designers working with grassroots movements (NEON, Tipping Point UK, migrant networks).",
+   "found_via": [
+    "s_agency",
+    "cotech"
    ]
   },
   {
@@ -897,6 +1978,20 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Impact agency"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK",
+   "type": "Agency",
+   "offer": "Service",
+   "about": "B Corp agency building fast, low-carbon websites for B Corps and mission-driven organisations.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_agency",
+    "zifera"
    ]
   },
   {
@@ -907,16 +2002,39 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Impact agency"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK",
+   "type": "Co-op",
+   "offer": "Service",
+   "about": "Tech worker co-op in the CoTech network; runs SPACE4 for digital activists.",
+   "found_via": [
+    "s_agency",
+    "cotech"
    ]
   },
   {
    "name": "Superbloom",
    "site": "https://superbloom.design",
-   "careers": "",
+   "careers": "https://superbloom.design/community/opportunities/f2026-design-researcher/",
    "ats": "",
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Impact agency"
+   ],
+   "region": "US & Canada",
+   "loc": "US",
+   "type": "Nonprofit",
+   "offer": "Service",
+   "about": "US nonprofit design studio for human-rights and privacy tech; runs UX guidance programmes.",
+   "found_via": [
+    "s_agency"
    ]
   },
   {
@@ -927,6 +2045,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Impact agency"
+   ],
+   "region": "US & Canada",
+   "loc": "Chicago, US",
+   "type": "Agency",
+   "offer": "Service",
+   "about": "B Corp sustainable digital agency for mission-driven organisations.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_agency"
    ]
   },
   {
@@ -937,6 +2068,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights",
+    "Fashion & textiles"
+   ],
+   "region": "Benelux",
+   "loc": "Amsterdam, Netherlands",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Global alliance of unions and NGOs fighting for garment workers' rights; international office in Amsterdam coordinates 127 European member organisations.",
+   "found_via": [
+    "ccc",
+    "s_search2"
    ]
   },
   {
@@ -947,6 +2091,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights",
+    "Supply-chain transparency"
+   ],
+   "region": "US & Canada",
+   "loc": "US",
+   "type": "Nonprofit",
+   "offer": "Platform",
+   "about": "Platform where suppliers anonymously rate brands' purchasing practices (prices, lead times, payment terms); publishes the Better Buying Purchasing Practices Index.",
+   "found_via": [
+    "s_search2"
    ]
   },
   {
@@ -957,6 +2113,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights",
+    "Fashion & textiles"
+   ],
+   "region": "DACH",
+   "loc": "Bonn, Germany",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "German NGO for the rights of women garment workers; part of the Clean Clothes Campaign.",
+   "found_via": [
+    "ccc"
    ]
   },
   {
@@ -967,6 +2135,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights"
+   ],
+   "region": "DACH",
+   "loc": "Zurich, Switzerland",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Swiss NGO investigating corporate abuses, including in garment supply chains; Clean Clothes Campaign member in Switzerland.",
+   "found_via": [
+    "ccc"
    ]
   },
   {
@@ -977,6 +2156,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights"
+   ],
+   "region": "DACH",
+   "loc": "Vienna, Austria",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Austrian development NGO that runs the Clean Clothes campaign in Austria.",
+   "found_via": [
+    "ccc"
    ]
   },
   {
@@ -987,6 +2177,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights"
+   ],
+   "region": "UK & Ireland",
+   "loc": "Bristol, UK",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "UK campaign group for garment workers' rights; Clean Clothes Campaign member.",
+   "found_via": [
+    "ccc"
    ]
   },
   {
@@ -997,6 +2198,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights"
+   ],
+   "region": "Nordics",
+   "loc": "Stockholm, Sweden",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Swedish NGO pressing companies on fair working conditions; Clean Clothes Campaign member.",
+   "found_via": [
+    "ccc"
    ]
   },
   {
@@ -1007,6 +2219,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "Fashion & textiles"
+   ],
+   "region": "CEE & Baltics",
+   "loc": "Bulgaria",
+   "type": "Scale-up",
+   "offer": "Marketplace",
+   "about": "Secondhand fashion e-commerce in 10 European countries; AI sorts, prices and tracks each garment, and it offers resale-as-a-service to brands.",
+   "funding": "Series A, Dec 2025: Rockaway Ventures took a 20% stake",
+   "found_via": [
+    "rockaway"
    ]
   },
   {
@@ -1017,6 +2242,20 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Recycling & waste",
+    "Fashion & textiles"
+   ],
+   "region": "DACH",
+   "loc": "Berlin, Germany",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "TU Berlin spin-off automating used-textile sorting: AI reads brand, condition and material and routes each garment to reuse or recycling (line.sort, co.sort).",
+   "funding": "Seven-figure pre-seed extension, Jul 2026 (HTGF lead)",
+   "found_via": [
+    "htgf",
+    "s_search2"
    ]
   },
   {
@@ -1027,6 +2266,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Supply-chain transparency",
+    "Fashion & textiles"
+   ],
+   "region": "Benelux",
+   "loc": "Netherlands (not confirmed)",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Software and Shopify app for fashion brands to create and publish EU digital product passports.",
+   "found_via": [
+    "s_search2"
    ]
   },
   {
@@ -1037,6 +2288,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Recycling & waste",
+    "Fashion & textiles"
+   ],
+   "region": "Southern Europe",
+   "loc": "Rome, Italy",
+   "type": "Startup",
+   "offer": "Marketplace",
+   "about": "B2B platform for circular textiles.",
+   "funding": "$52K pre-seed, Dec 2024",
+   "found_via": [
+    "vcbacked"
    ]
   },
   {
@@ -1047,6 +2311,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Worker rights",
+    "Supply-chain transparency"
+   ],
+   "region": "US & Canada",
+   "loc": "Boston, US (work from anywhere)",
+   "type": "Nonprofit",
+   "offer": "Platform",
+   "about": "Open platform from Northeastern University that flags risks to workers in global supply chains by combining expert investigations with machine learning on customs records; the pilot covers forced-labour risk in apparel.",
+   "found_via": [
+    "s_search3"
    ]
   },
   {
@@ -1057,6 +2333,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental"
+   ],
+   "region": "Rest of world",
+   "loc": "Santiago, Chile",
+   "type": "Scale-up",
+   "offer": "Marketplace",
+   "about": "Runs trade-in programmes for Latin America's largest retailers and brands, then diagnoses devices with its own software, refurbishes and resells phones and computers.",
+   "funding": "Series A, $21M, Oct 2026 (At One Ventures lead); expanding to Colombia",
+   "found_via": [
+    "atone",
+    "s_search4"
    ]
   },
   {
@@ -1067,6 +2356,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "NGO & civic platforms"
+   ],
+   "region": "UK & Ireland",
+   "loc": "UK",
+   "type": "Scale-up",
+   "offer": "Platform",
+   "about": "Fundraising platform linking charities, fundraisers, donors and events; started with contactless donation points and now sits inside event sign-up flows to recruit fundraisers.",
+   "funding": "£9M (about $12M), Sep 2026 (Mercia Ventures lead, Love Ventures); listed as a Series A by PostRound",
+   "found_via": [
+    "mercia",
+    "s_search4"
    ]
   },
   {
@@ -1077,6 +2379,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Recycling & waste"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK",
+   "type": "Scale-up",
+   "offer": "B2B software",
+   "about": "AI cameras and analytics in recycling facilities that show what waste is being sorted, and show brands what happens to their packaging.",
+   "funding": "Series B, $27M, Jul 2026",
+   "found_via": [
+    "s_search4"
    ]
   },
   {
@@ -1087,6 +2401,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental"
+   ],
+   "region": "DACH",
+   "loc": "Frankfurt, Germany",
+   "type": "Scale-up",
+   "offer": "Service",
+   "about": "Subscription for children's mobility products (bikes, balance bikes, strollers, car seats) from brands like Woom, Bugaboo and Thule, swapped as the child grows.",
+   "funding": "€22M equity and debt, Oct 2026 (Hanse Ventures, HGDF, JOSS, Hessen Kapital I; credit from Growth Credit Partners). Not labelled Series A or B.",
+   "found_via": [
+    "s_search4"
    ]
   },
   {
@@ -1097,6 +2423,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "France",
+   "loc": "Paris, France",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Measures and cuts methane from rice farming: AI satellite analysis, field-data tools and emissions modelling, plus project financing and carbon-credit sales for cooperatives and agribusinesses.",
+   "funding": "Series A, €7M, Oct 2026 (Colam Impact lead; Proparco, Suma Capital, elea, Working Capital Fund, Bpifrance)",
+   "found_via": [
+    "wcf",
+    "s_search4"
    ]
   },
   {
@@ -1107,6 +2446,20 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Food & alt protein",
+    "Recycling & waste"
+   ],
+   "region": "Nordics",
+   "loc": "Copenhagen, Denmark",
+   "type": "Scale-up",
+   "offer": "Consumer app",
+   "about": "App that sells surplus food from shops and restaurants as discounted 'surprise bags', in 19 countries; also runs a parcels business and campaigns on date labelling.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search5"
    ]
   },
   {
@@ -1117,6 +2470,21 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Supply-chain transparency",
+    "Fashion & textiles"
+   ],
+   "region": "Benelux",
+   "loc": "North Holland, Netherlands",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Platform that collects and verifies supply-chain data for clothing from factory to raw material, with digital product passports and an ESG dashboard for brands.",
+   "funding": "B Corp since Jun 2023 (score 111.3)",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search5"
    ]
   },
   {
@@ -1127,6 +2495,21 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "Fashion & textiles"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK",
+   "type": "Startup",
+   "offer": "Service",
+   "about": "Runs take-back, resale and end-of-life recycling for 30+ clothing brands (Sweaty Betty, Finisterre, FatFace, Urban Outfitters) and sells graded secondhand clothes on its own marketplace.",
+   "funding": "B Corp since Mar 2025 (score 98.9)",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search5"
    ]
   },
   {
@@ -1137,6 +2520,21 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Recycling & waste",
+    "Fashion & textiles"
+   ],
+   "region": "France",
+   "loc": "Île-de-France, France",
+   "type": "Startup",
+   "offer": "Service",
+   "about": "Takes brands' unsold stock and sends it to donation, reuse or recycling, then produces recycled materials in Europe from it; works in France, Italy, Portugal and Spain.",
+   "funding": "B Corp since Dec 2023 (score 96.7)",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search5"
    ]
   },
   {
@@ -1147,6 +2545,20 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "Fashion & textiles"
+   ],
+   "region": "France",
+   "loc": "Paris, France",
+   "type": "Scale-up",
+   "offer": "Marketplace",
+   "about": "Marketplace for pre-owned designer fashion, with offices in Paris, New York, Hong Kong, Singapore and a Berlin tech hub.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search5"
    ]
   },
   {
@@ -1157,6 +2569,20 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "NGO & civic platforms"
+   ],
+   "region": "UK & Ireland",
+   "loc": "UK",
+   "type": "Scale-up",
+   "offer": "Marketplace",
+   "about": "Takes in people's unwanted clothes, resells them online and shares proceeds with charities; owned by CTR Group, which bought rental platform Hirestreet in Sep 2026.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search5"
    ]
   },
   {
@@ -1167,6 +2593,20 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "Fashion & textiles"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK",
+   "type": "Startup",
+   "offer": "Marketplace",
+   "about": "UK rental and resale marketplace for pre-owned designer clothing and bags, with 80,000+ items.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search5"
    ]
   },
   {
@@ -1177,6 +2617,20 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Food & alt protein",
+    "Conscious consumption"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK (no office, distributed)",
+   "type": "Scale-up",
+   "offer": "Consumer app",
+   "about": "App for giving away surplus food and household items to neighbours, plus a volunteer network that collects unsold food from shops.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search5"
    ]
   },
   {
@@ -1187,6 +2641,20 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Conscious consumption",
+    "Fair trade & sourcing"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK",
+   "type": "Startup",
+   "offer": "Marketplace",
+   "about": "Online marketplace for sustainable micro-businesses worldwide, built to counter greenwashing and build trust between shoppers and small makers.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search5"
    ]
   },
   {
@@ -1197,6 +2665,20 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Conscious consumption",
+    "Fashion & textiles"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK",
+   "type": "Scale-up",
+   "offer": "Marketplace",
+   "about": "Marketplace for independent ethical fashion, home and beauty brands.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search5"
    ]
   },
   {
@@ -1207,6 +2689,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "NGO & civic platforms"
+   ],
+   "region": "DACH",
+   "loc": "Berlin, Germany",
+   "type": "Startup",
+   "offer": "Platform",
+   "about": "Digital giving platform: anyone can open a foundation-like donor account, invest it sustainably and give to 500,000+ organisations.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search5"
    ]
   },
   {
@@ -1218,6 +2713,19 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "NGO & civic platforms"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Social enterprise",
+   "offer": "Service",
+   "about": "Hungary's first B Corp (2017): builds long-term capacity for nonprofits and social businesses and runs pro bono projects for corporate employees and individual professionals.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search5"
    ]
   },
   {
@@ -1228,6 +2736,20 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "NGO & civic platforms",
+    "Supply-chain transparency"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK",
+   "type": "Company",
+   "offer": "Platform",
+   "about": "The largest open database of company records, used by journalists and investigators to trace corporate ownership.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search5"
    ]
   },
   {
@@ -1238,6 +2760,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Impact agency"
+   ],
+   "region": "Southern Europe",
+   "loc": "Porto, Portugal",
+   "type": "Agency",
+   "offer": "Service",
+   "about": "Digital product design and development studio building user-centred apps, websites and e-commerce.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search5"
    ]
   },
   {
@@ -1248,6 +2783,19 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK",
+   "type": "Scale-up",
+   "offer": "Consumer app",
+   "about": "Runs bike-share schemes for UK cities and councils.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search5"
    ]
   },
   {
@@ -1258,6 +2806,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental"
+   ],
+   "region": "US & Canada",
+   "loc": "US",
+   "type": "Scale-up",
+   "offer": "B2B software",
+   "about": "Software and operations that let brands buy back used items from customers and resell them under their own name (brand-run resale).",
+   "found_via": [
+    "prelude"
    ]
   },
   {
@@ -1269,6 +2828,20 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Supply-chain transparency",
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Cloud software for environmental, health, safety and sustainability data, chemical management and CSRD reporting; 500+ corporate users (MOL, Telekom, Mercedes, E.ON). Spun off from EY denkstatt in 2021.",
+   "funding": "€1M seed, Jun 2024 (Óbuda Uni Venture Capital, Sofia Angel Ventures)",
+   "found_via": [
+    "ouvc",
+    "s_hu"
    ]
   },
   {
@@ -1280,6 +2853,18 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Supply-chain transparency"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Online ESG platform that produces ESG reports and runs supplier assessments through questionnaires, built for EU and Hungarian supply-chain due-diligence rules.",
+   "found_via": [
+    "bcsdh",
+    "s_hu"
    ]
   },
   {
@@ -1288,21 +2873,48 @@
    "careers": "",
    "ats": "",
    "tags": [
-    "ftm",
     "impact",
-    "hungary"
-   ]
+    "hungary",
+    "ftm"
+   ],
+   "cats": [
+    "Climate & nature",
+    "Supply-chain transparency"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Hungarian company-information firm whose SME products include a GRI-accredited ESG report and DoYourCarbon, a 3-minute carbon footprint calculator built with Mastercard.",
+   "found_via": [
+    "bcsdh",
+    "s_hu"
+   ],
+   "ftm_name": "OPTEN (ESG report and DoYourCarbon)"
   },
   {
    "name": "Diligent",
    "site": "https://www.diligent.com",
-   "careers": "",
+   "careers": "https://job-boards.greenhouse.io/diligentcorporation/jobs/5991409004",
    "ats": "greenhouse:diligentcorporation",
    "tags": [
-    "ftm",
     "impact",
-    "hungary"
-   ]
+    "hungary",
+    "ftm"
+   ],
+   "cats": [
+    "Other",
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary (US HQ)",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "US governance, risk and compliance software company with a large Budapest product hub; its suite includes ESG and climate reporting.",
+   "found_via": [
+    "s_hu"
+   ],
+   "ftm_name": "Diligent (Budapest office)"
   },
   {
    "name": "greehill",
@@ -1313,6 +2925,17 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Scale-up",
+   "offer": "B2B software",
+   "about": "Platform for managing city trees and green space: mobile mapping, remote sensing and machine learning for nature-based smart-city work. Production HQ in Budapest.",
+   "found_via": [
+    "s_hu"
    ]
   },
   {
@@ -1321,10 +2944,22 @@
    "careers": "",
    "ats": "",
    "tags": [
-    "ftm",
     "impact",
-    "hungary"
-   ]
+    "hungary",
+    "ftm"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Energy-management software for companies, with sustainability reporting features.",
+   "found_via": [
+    "s_hu"
+   ],
+   "ftm_name": "Panda Energia (Panda Szoftver)"
   },
   {
    "name": "GreenHESS",
@@ -1332,10 +2967,22 @@
    "careers": "",
    "ats": "",
    "tags": [
-    "ftm",
     "impact",
-    "hungary"
-   ]
+    "hungary",
+    "ftm"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Debrecen, Hungary",
+   "type": "Small business",
+   "offer": "Consumer app",
+   "about": "Debrecen company behind HMKE.APP, a web app (beta, Oct 2025) that shows households their solar generation and consumption, with alerts, dashboards and cost estimates.",
+   "found_via": [
+    "s_hu"
+   ],
+   "ftm_name": "GreenHESS (HMKE.APP)"
   },
   {
    "name": "SpaceCrop",
@@ -1346,6 +2993,17 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Satellite-based smart irrigation advice for farms, to save water under drought; ESA BIC alumnus, partnered with METOS Hungary.",
+   "found_via": [
+    "s_hu"
    ]
   },
   {
@@ -1357,6 +3015,18 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Climate & nature",
+    "NGO & civic platforms"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Energy and climate policy think tank; runs projects on energy poverty and building renovation.",
+   "found_via": [
+    "s_hu"
    ]
   },
   {
@@ -1368,6 +3038,18 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Climate & nature",
+    "Conscious consumption"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Nonprofit",
+   "offer": "Consumer app",
+   "about": "Conservation NGO; built Léptem, an app that helps people cut overconsumption and their water footprint.",
+   "found_via": [
+    "s_hu"
    ]
   },
   {
@@ -1379,6 +3061,20 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Fleet-management software that helps companies move mixed fleets to electric: charging optimisation, operations and AI services; trialled with Royal Mail.",
+   "funding": "€2.5M seed, Jun 2026 (Movens Capital lead; Day One Capital, Nesprit)",
+   "found_via": [
+    "dayone",
+    "movens",
+    "s_hu"
    ]
   },
   {
@@ -1390,6 +3086,19 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Scale-up",
+   "offer": "Consumer app",
+   "about": "Digital parking and EV charging for offices and city drivers.",
+   "funding": "€4M, 2024 (Lead Ventures)",
+   "found_via": [
+    "lead",
+    "s_hu"
    ]
   },
   {
@@ -1401,6 +3110,17 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Company",
+   "offer": "Platform",
+   "about": "Hungary's best-known carpooling site: drivers post free seats and share fuel costs.",
+   "found_via": [
+    "s_hu"
    ]
   },
   {
@@ -1409,10 +3129,22 @@
    "careers": "https://bkk.karrierportal.hu/allasok",
    "ats": "",
    "tags": [
-    "ftm",
     "impact",
-    "hungary"
-   ]
+    "hungary",
+    "ftm"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Company",
+   "offer": "Consumer app",
+   "about": "Runs Budapest's public transport planning and the BudapestGO app (tickets, trip planning, shared mobility), plus the MOL Bubi bike share.",
+   "found_via": [
+    "s_hu"
+   ],
+   "ftm_name": "BKK (Budapest transport authority)"
   },
   {
    "name": "MÁV Group",
@@ -1420,10 +3152,22 @@
    "careers": "",
    "ats": "",
    "tags": [
-    "ftm",
     "impact",
-    "hungary"
-   ]
+    "hungary",
+    "ftm"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Company",
+   "offer": "Consumer app",
+   "about": "Hungarian State Railways; its MÁVPlusz app handles tickets and journey planning across rail and bus.",
+   "found_via": [
+    "s_hu"
+   ],
+   "ftm_name": "MÁV Group (MÁVPlusz app)"
   },
   {
    "name": "GreenGo",
@@ -1434,6 +3178,18 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Startup",
+   "offer": "Consumer app",
+   "about": "Electric car-sharing in Budapest.",
+   "found_via": [
+    "startupniu",
+    "s_hu"
    ]
   },
   {
@@ -1445,6 +3201,18 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "NGO & civic platforms"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Startup",
+   "offer": "Platform",
+   "about": "Neighbourhood platform and app for lending tools, sharing things and asking for local help, plus surveys and news for local councils; about 60,000 users.",
+   "found_via": [
+    "s_hu"
    ]
   },
   {
@@ -1453,10 +3221,23 @@
    "careers": "https://mirehu.hu/karrier",
    "ats": "",
    "tags": [
-    "ftm",
     "impact",
-    "hungary"
-   ]
+    "hungary",
+    "ftm"
+   ],
+   "cats": [
+    "Recycling & waste"
+   ],
+   "region": "Hungary",
+   "loc": "Miskolc, Hungary",
+   "type": "Nonprofit",
+   "offer": "Consumer app",
+   "about": "Miskolc-based nonprofit waste company; its MaKuApp (Oct 2025) gives residents pickup calendars, collection points, sorting help and illegal-dumping reports. Green Awards 2026 finalist.",
+   "found_via": [
+    "greenawards",
+    "s_hu"
+   ],
+   "ftm_name": "MiReHu (MaKuApp)"
   },
   {
    "name": "MOHU",
@@ -1464,10 +3245,22 @@
    "careers": "",
    "ats": "",
    "tags": [
-    "ftm",
     "impact",
-    "hungary"
-   ]
+    "hungary",
+    "ftm"
+   ],
+   "cats": [
+    "Recycling & waste"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Company",
+   "offer": "Service",
+   "about": "National waste-management concession company running the REpont bottle and can deposit-return system.",
+   "found_via": [
+    "s_hu"
+   ],
+   "ftm_name": "MOHU (REpont deposit return)"
   },
   {
    "name": "Jófogás",
@@ -1478,6 +3271,17 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Repair, resale & rental"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Company",
+   "offer": "Marketplace",
+   "about": "Hungary's large classifieds marketplace for used goods (Adevinta group).",
+   "found_via": [
+    "s_hu"
    ]
   },
   {
@@ -1489,6 +3293,17 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary (US HQ)",
+   "type": "Scale-up",
+   "offer": "B2B software",
+   "about": "Generative design software that produces early-stage designs for water and wastewater treatment plants and other infrastructure in hours; large engineering team in Budapest (Transcend Europa Kft.).",
+   "found_via": [
+    "s_hu2"
    ]
   },
   {
@@ -1500,6 +3315,17 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Plant-monitoring sensors and software for greenhouse growers (weight, drain, plant activity) to cut water, fertiliser and energy use.",
+   "found_via": [
+    "s_hu2"
    ]
   },
   {
@@ -1511,6 +3337,17 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Company",
+   "offer": "Service",
+   "about": "Budapest-listed energy company: renewable plants, a virtual power plant that controls distributed assets, energy services and EV charging.",
+   "found_via": [
+    "s_hu2"
    ]
   },
   {
@@ -1522,6 +3359,17 @@
     "ftm",
     "impact",
     "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Company",
+   "offer": "Service",
+   "about": "Budapest company running EU research and innovation projects on energy, environment and climate, including digital tools and platforms.",
+   "found_via": [
+    "s_hu2"
    ]
   },
   {
@@ -1532,6 +3380,18 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Food & alt protein",
+    "Recycling & waste"
+   ],
+   "region": "CEE & Baltics",
+   "loc": "Romania",
+   "type": "Startup",
+   "offer": "Consumer app",
+   "about": "App connecting shoppers with local independent grocers to sell near-expiry food at a discount.",
+   "found_via": [
+    "impactv"
    ]
   },
   {
@@ -1542,6 +3402,17 @@
    "tags": [
     "ftm",
     "impact"
+   ],
+   "cats": [
+    "Other"
+   ],
+   "region": "Nordics",
+   "loc": "Helsinki, Finland",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Steward-owned software for building marketplaces, including sharing and rental ones.",
+   "found_via": [
+    "purposev"
    ]
   },
   {
@@ -4684,6 +6555,1095 @@
    "tags": [
     "impact",
     "tech4good"
+   ]
+  },
+  {
+   "name": "Fashion Producer Collective",
+   "site": "https://www.laudesfoundation.org/how-we-work/grants-database/",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Fashion & textiles",
+    "Worker rights"
+   ],
+   "region": "Benelux",
+   "loc": "Netherlands",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Foundation that strengthens and amplifies the voices of garment suppliers.",
+   "found_via": [
+    "laudes"
+   ]
+  },
+  {
+   "name": "Global Textile Scheme",
+   "site": "https://cordis.europa.eu/project/id/101060375",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Fashion & textiles",
+    "Supply-chain transparency"
+   ],
+   "region": "DACH",
+   "loc": "Germany",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Standard for structured textile data exchange between brands and suppliers.",
+   "found_via": [
+    "cisutac"
+   ]
+  },
+  {
+   "name": "WOVO (Labor Solutions)",
+   "site": "https://www.laborsolutions.tech/wovo",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Worker rights"
+   ],
+   "region": "Unknown",
+   "loc": "Not confirmed",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Grievance and worker-communication app used by manufacturers such as Gildan.",
+   "found_via": [
+    "s_theme"
+   ]
+  },
+  {
+   "name": "Solidar Suisse",
+   "site": "https://www.solidar.ch",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Worker rights"
+   ],
+   "region": "DACH",
+   "loc": "Switzerland",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Builds trade-union data capacity for garment-worker bargaining.",
+   "found_via": [
+    "laudes"
+   ]
+  },
+  {
+   "name": "The Freedom Fund",
+   "site": "https://www.freedomfund.org",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Worker rights"
+   ],
+   "region": "Unknown",
+   "loc": "Not confirmed",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Coalition advocating market restrictions on goods made with forced labour.",
+   "found_via": [
+    "laudes"
+   ]
+  },
+  {
+   "name": "Impactt",
+   "site": "https://impacttlimited.com",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Worker rights"
+   ],
+   "region": "UK & Ireland",
+   "loc": "UK",
+   "type": "Company",
+   "offer": "Service",
+   "about": "Ethical-trade consultancy; Laudes funds its negotiation training for women apparel leaders.",
+   "found_via": [
+    "laudes"
+   ]
+  },
+  {
+   "name": "Mended",
+   "site": "https://fashionunited.de/nachrichten/business/reparatur-plattform-mended-kommt-mit-armedangels-nach-deutschland/2024051656517",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "Fashion & textiles"
+   ],
+   "region": "Benelux",
+   "loc": "Netherlands",
+   "type": "Startup",
+   "offer": "Platform",
+   "about": "Online repair and alterations platform with a white-label service for brands (Kings of Indigo, MUD Jeans, Armedangels).",
+   "found_via": [
+    "s_repair"
+   ]
+  },
+  {
+   "name": "VNYX",
+   "site": "https://www.eu-startups.com/2026/05/amsterdams-vnyx-secures-over-e1-million-to-make-fashion-resale-more-profitable-than-dumping-and-burning/",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental",
+    "Fashion & textiles"
+   ],
+   "region": "Benelux",
+   "loc": "Amsterdam, Netherlands",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Makes fashion resale more profitable than dumping or burning unsold stock.",
+   "funding": "€1M+, May 2026 (Baltic Business Angels, Squads Fund, RVO grant)",
+   "found_via": [
+    "s_theme",
+    "vnyxinv"
+   ]
+  },
+  {
+   "name": "Lendis",
+   "site": "https://www.circularitycapital.com/portfolio",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental"
+   ],
+   "region": "DACH",
+   "loc": "Berlin, Germany",
+   "type": "Scale-up",
+   "offer": "Service",
+   "about": "Rents furniture and office equipment to businesses.",
+   "found_via": [
+    "circcap"
+   ]
+  },
+  {
+   "name": "Arrive Recommerce",
+   "site": "https://thearriveplatform.com/",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental"
+   ],
+   "region": "US & Canada",
+   "loc": "California, US",
+   "type": "Startup",
+   "offer": "Service",
+   "about": "Full-service rental and resale solution for brands.",
+   "found_via": [
+    "regenvc"
+   ]
+  },
+  {
+   "name": "TexCycle",
+   "site": "https://fashionunited.uk/news/business/texcycle-in-bulgaria-textile-sorting-recycling-and-upcycling-under-one-roof/2025101684430",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Recycling & waste",
+    "Repair, resale & rental"
+   ],
+   "region": "CEE & Baltics",
+   "loc": "Bulgaria",
+   "type": "Company",
+   "offer": "Service",
+   "about": "Textile collection, sorting, repair and upcycling under one roof; street collection with smart bins.",
+   "found_via": [
+    "rehubs",
+    "circulatex"
+   ]
+  },
+  {
+   "name": "Erion Textiles",
+   "site": "https://erion.it",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Recycling & waste",
+    "Fashion & textiles"
+   ],
+   "region": "Southern Europe",
+   "loc": "Italy",
+   "type": "Industry body",
+   "offer": "Programmes",
+   "about": "New consortium managing textile waste on behalf of producers; has pledged consumer awareness campaigns and trainings.",
+   "found_via": [
+    "rehubs"
+   ]
+  },
+  {
+   "name": "Nox Mobility",
+   "site": "https://www.eu-startups.com/2026/04/berlins-nox-mobility-raises-e2-million-to-put-europes-night-trains-back-on-track/",
+   "careers": "https://www.arbeitnow.com/jobs/companies/nox-mobility",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "DACH",
+   "loc": "Berlin, Germany",
+   "type": "Startup",
+   "offer": "Service",
+   "about": "Building night trains with private rooms.",
+   "funding": "€2M pre-seed, Apr 2026",
+   "found_via": [
+    "s_theme"
+   ]
+  },
+  {
+   "name": "Illuminem",
+   "site": "https://parsers.vc/startup/spin.vc",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Unknown",
+   "loc": "Not confirmed",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Environmental data software for regulatory compliance and resource efficiency.",
+   "found_via": [
+    "spin"
+   ]
+  },
+  {
+   "name": "Fairtrade Czech Republic & Slovakia",
+   "site": "https://www.fairtrade-cesko.cz",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Fair trade & sourcing",
+    "NGO & civic platforms"
+   ],
+   "region": "CEE & Baltics",
+   "loc": "Czechia",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Fairtrade national organisation for Czechia and Slovakia; WFTO Europe member.",
+   "found_via": [
+    "wfto"
+   ]
+  },
+  {
+   "name": "Közjóért és Közbizalomért Egyesület",
+   "site": "https://www.companywall.hu/v%C3%A1llalat/kozjoert-es-kozbizalomert-egyesulet/MMjlq7ZC",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Fair trade & sourcing",
+    "NGO & civic platforms"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Budapest association listed as Hungary's only WFTO Europe member ('For Common Good and Public Trust Association'). Little public information.",
+   "found_via": [
+    "wfto"
+   ]
+  },
+  {
+   "name": "MannyAI",
+   "site": "https://manny-ai.xyz",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Fashion & textiles",
+    "Fair trade & sourcing"
+   ],
+   "region": "UK & Ireland",
+   "loc": "London, UK",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Matches fashion brands with suppliers for on-demand production to cut overproduction.",
+   "funding": "$1.3M pre-seed, Nov 2024",
+   "found_via": [
+    "vcbacked"
+   ]
+  },
+  {
+   "name": "Cress",
+   "site": "https://wearecress.com",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Repair, resale & rental"
+   ],
+   "region": "UK & Ireland",
+   "loc": "Manchester, UK",
+   "type": "Startup",
+   "offer": "Marketplace",
+   "about": "Marketplace for secondhand children's clothing.",
+   "funding": "$296K pre-seed, Feb 2025",
+   "found_via": [
+    "vcbacked"
+   ]
+  },
+  {
+   "name": "Zerow",
+   "site": "https://vestbee.com/insights/articles/zerow-secures-400-k",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Fashion & textiles"
+   ],
+   "region": "Southern Europe",
+   "loc": "Italy",
+   "type": "Startup",
+   "offer": "Platform",
+   "about": "Italian circular luxury fashion startup.",
+   "funding": "€400k pre-seed (Startup Wise Guys)",
+   "found_via": [
+    "swg"
+   ]
+  },
+  {
+   "name": "Work for Impact",
+   "site": "https://we.workforimpact.com",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Impact agency"
+   ],
+   "region": "Unknown",
+   "loc": "Not confirmed",
+   "type": "Company",
+   "offer": "Marketplace",
+   "about": "Certified B Corp freelance marketplace for socially and environmentally responsible organisations and nonprofits; designers sign up free.",
+   "bcorp": true,
+   "found_via": [
+    "bcorp",
+    "s_search3"
+   ]
+  },
+  {
+   "name": "Mill",
+   "site": "https://mill.com",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Food & alt protein",
+    "Recycling & waste"
+   ],
+   "region": "US & Canada",
+   "loc": "US",
+   "type": "Startup",
+   "offer": "Hardware",
+   "about": "Kitchen bin that dries and grinds food scraps at home, with an app; the grounds go back to farms as chicken feed.",
+   "found_via": [
+    "prelude"
+   ]
+  },
+  {
+   "name": "VIR Zrt.",
+   "site": "https://virzrt.hu/csrd",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Management information systems company with a CSRD and ESG reporting module.",
+   "found_via": [
+    "s_hu"
+   ]
+  },
+  {
+   "name": "FeketeLáb",
+   "site": "https://feketelab.hu",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Nonprofit",
+   "offer": "Platform",
+   "about": "Free web tool that estimates a company's carbon footprint from financial or energy data, founded by economist Gábor Szigel.",
+   "found_via": [
+    "s_hu"
+   ]
+  },
+  {
+   "name": "Carbon Controlling (OurOffset)",
+   "site": "https://carboncontrolling.hu",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Company",
+   "offer": "Service",
+   "about": "Carbon accounting and CSRD/ESG advice for Hungarian companies, with a free footprint calculator and offset registry under the OurOffset brand.",
+   "found_via": [
+    "s_hu"
+   ]
+  },
+  {
+   "name": "WattsON",
+   "site": "https://wattson.hu/energy.html",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Energy-management system for companies.",
+   "found_via": [
+    "s_hu"
+   ]
+  },
+  {
+   "name": "Meterise",
+   "site": "https://meterise.com",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Energy-management and metering system for companies.",
+   "found_via": [
+    "s_hu"
+   ]
+  },
+  {
+   "name": "Smart Monitoring",
+   "site": "https://www.smartmonitoring.hu",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Energy-consumption monitoring and compliance for companies.",
+   "found_via": [
+    "s_hu"
+   ]
+  },
+  {
+   "name": "Futurenergy (Smart Energy Vision)",
+   "site": "https://futurenergy.hu",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Company",
+   "offer": "B2B software",
+   "about": "Smart Energy Vision energy-monitoring product.",
+   "found_via": [
+    "s_hu"
+   ]
+  },
+  {
+   "name": "Soler (iOkos)",
+   "site": "https://soler.hu",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Company",
+   "offer": "Service",
+   "about": "Solar company with iOkos, a home energy-management system for solar owners.",
+   "found_via": [
+    "s_hu"
+   ]
+  },
+  {
+   "name": "scoutlabs (Smapp Labs)",
+   "site": "https://startuponline.hu/public/kik-kaptak-a-legnagyobb-befekteteseket-iden-a-magyar-startup-okoszisztemaban",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "AI insect monitoring for crops, so growers spray only when pests appear.",
+   "funding": "€1.8M seed, 2024 (Interactive Venture Partners lead)",
+   "found_via": [
+    "interactive",
+    "impactv",
+    "s_hu"
+   ]
+  },
+  {
+   "name": "Proofminder",
+   "site": "https://impactventures.hu/portfolio/proofminder/",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Drone imagery and AI giving farmers plant-level insights (stand counts, weeds, damage, yield) to use fewer inputs.",
+   "found_via": [
+    "impactv",
+    "s_hu"
+   ]
+  },
+  {
+   "name": "MTVSZ (Friends of the Earth Hungary)",
+   "site": "https://mtvsz.hu",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature",
+    "NGO & civic platforms"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Environmental NGO campaigning on climate, energy transition and preparing municipalities for climate change.",
+   "found_via": [
+    "s_hu"
+   ]
+  },
+  {
+   "name": "EV.analytica (EV.app)",
+   "site": "https://villanyautosok.hu/2026/03/12/magyar-startup-vetne-veget-a-toltesi-mizerianak/",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Startup",
+   "offer": "Consumer app",
+   "about": "EV.app: start and pay for charging at any operator's station in Europe from one app, with price and time estimates.",
+   "funding": "HUF 150M first round, Dec 2024 (Uni Inno, Lunar Program); raising $3–5M in Q4 2026",
+   "found_via": [
+    "s_hu"
+   ]
+  },
+  {
+   "name": "Smart Charging Kft.",
+   "site": "https://smartcharging.hu/en/",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Company",
+   "offer": "Service",
+   "about": "EV charging services and software.",
+   "found_via": [
+    "s_hu"
+   ]
+  },
+  {
+   "name": "Sharee",
+   "site": "https://hellobiznisz.telekom.hu/igy-kototte-ossze-az-ellenerdekelt-vallalkozasokat-ket-egykori-egyetemista-a-sharee-applikacio-tortenete",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Startup",
+   "offer": "Consumer app",
+   "about": "App that puts Budapest's shared cars, scooters and bikes (MOL Limo, GreenGo, Wigo and others) on one map, also sold to employers instead of company cars.",
+   "found_via": [
+    "s_hu"
+   ]
+  },
+  {
+   "name": "MyBusDirect",
+   "site": "https://economx.hu/nemzetkozi-vallalatok/munkaltato-telekocsi-innovacio-magyar-startup.807664.html",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Startup",
+   "offer": "Service",
+   "about": "Shared employee buses for companies and industrial parks, with an app for timetables, seat booking and alerts; won Minőség-Innováció 2024.",
+   "found_via": [
+    "s_hu"
+   ]
+  },
+  {
+   "name": "MOL Limo",
+   "site": "https://mollimo.hu",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Company",
+   "offer": "Consumer app",
+   "about": "Car-sharing in Budapest owned by oil company MOL.",
+   "found_via": [
+    "s_hu"
+   ]
+  },
+  {
+   "name": "Compocity",
+   "site": "https://bcsdh.hu/en/member-news/compobot-compocitys-community-composting-solution-launched-on-the-international-stage/",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Recycling & waste",
+    "Food & alt protein"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Startup",
+   "offer": "Service",
+   "about": "Office and community composting system (CompoBot) with a gamified app and sustainability reporting for companies.",
+   "funding": "€736k seed, 2024 (KDT Holding); earlier Kék Bolygó investment",
+   "found_via": [
+    "kekbolygo",
+    "s_hu"
+   ]
+  },
+  {
+   "name": "Magyar Élelmiszerbank Egyesület",
+   "site": "https://www.elelmiszerbank.hu",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Food & alt protein",
+    "NGO & civic platforms"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Nonprofit",
+   "offer": "Programmes",
+   "about": "Hungarian Food Bank Association: rescues surplus food from retailers and producers and passes it to charities; Green Awards 2026 finalist.",
+   "found_via": [
+    "greenawards",
+    "s_hu"
+   ]
+  },
+  {
+   "name": "Wenerate",
+   "site": "https://www.dolinalotnicza.pl/wp-content/uploads/2025/02/Onepager_Wenerate_EN.pdf",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "AI energy-management platform for energy-intensive companies (manufacturing, logistics, property): cloud app plus sub-meters and sensors, claiming about 10% energy-cost savings.",
+   "found_via": [
+    "s_hu2"
+   ]
+  },
+  {
+   "name": "Carbon.Crane",
+   "site": "https://trademagazin.hu/en/a-legnagyobb-hazai-webshopok-oldalainak-a-karbonlabnyomat-merte-meg-a-magyar-startup",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Startup",
+   "offer": "B2B software",
+   "about": "Measures and cuts the carbon footprint of websites and digital services with an ISO-compatible method and browser extension (validated by Bureau Veritas); BCSDH member.",
+   "found_via": [
+    "bcsdh",
+    "s_hu2"
+   ]
+  },
+  {
+   "name": "Green Cloud",
+   "site": "https://trademagazin.hu/en/zoldenergia-mint-versenyelony-igy-irja-ujra-a-green-cloud-a-vallalati-fenntarthatosag-szabalyait",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Company",
+   "offer": "Marketplace",
+   "about": "Open green-energy marketplace linking Hungarian solar producers directly with large corporate buyers through long-term power contracts.",
+   "found_via": [
+    "s_hu2"
+   ]
+  },
+  {
+   "name": "MET Group",
+   "site": "https://group.met.com",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary (Swiss HQ)",
+   "type": "Company",
+   "offer": "Service",
+   "about": "Hungarian-owned, Swiss-based energy group trading gas and power, with a growing solar and battery arm.",
+   "found_via": [
+    "s_hu2"
+   ]
+  },
+  {
+   "name": "denkstatt Hungary",
+   "site": "https://denkstatt.hu",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Company",
+   "offer": "Service",
+   "about": "Sustainability consultancy (ESG, life-cycle assessment, climate strategy); denxpert spun off from it.",
+   "found_via": [
+    "s_hu2"
+   ]
+  },
+  {
+   "name": "Green Brother",
+   "site": "https://greenbrother.hu",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Company",
+   "offer": "Programmes",
+   "about": "Sustainable business advisor and accelerator in Budapest; Hungarian hub for EIT InnoEnergy and EIT Urban Mobility.",
+   "found_via": [
+    "s_hu2"
+   ]
+  },
+  {
+   "name": "NECS Environmental Consulting",
+   "site": "https://www.ecohubmap.com/company/business/necs-environmental-consulting-ltd./l08bfls8",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Hungary",
+   "type": "Company",
+   "offer": "Service",
+   "about": "Environmental consulting firm.",
+   "found_via": [
+    "s_hu2"
+   ]
+  },
+  {
+   "name": "Vibrocomp",
+   "site": "https://www.google.com/search?q=Vibrocomp+Hungary",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Climate & nature"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Company",
+   "offer": "Service",
+   "about": "Noise and vibration consultancy (environmental noise mapping and measurement).",
+   "found_via": [
+    "s_hu2"
+   ]
+  },
+  {
+   "name": "CleenUp",
+   "site": "https://impactventures.hu/portfolio/cleenup/",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact",
+    "hungary"
+   ],
+   "cats": [
+    "Mobility"
+   ],
+   "region": "Hungary",
+   "loc": "Budapest, Hungary",
+   "type": "Startup",
+   "offer": "Consumer app",
+   "about": "Waterless car washing with nanotechnology, booked through an app, plus on-site fleet washing; also runs in Germany.",
+   "found_via": [
+    "impactv",
+    "s_hu2"
+   ]
+  },
+  {
+   "name": "Candam Technologies",
+   "site": "https://impactventures.hu/portfolio/candam/",
+   "careers": "",
+   "ats": "",
+   "tags": [
+    "ftm",
+    "impact"
+   ],
+   "cats": [
+    "Recycling & waste"
+   ],
+   "region": "Southern Europe",
+   "loc": "Spain",
+   "type": "Startup",
+   "offer": "Hardware",
+   "about": "IoT system that helps people sort packaging waste correctly to cut non-recycled packaging.",
+   "found_via": [
+    "impactv"
    ]
   }
  ]

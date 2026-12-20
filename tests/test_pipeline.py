@@ -70,8 +70,9 @@ class Pipeline(unittest.TestCase):
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp())
         (self.tmp / "config").mkdir()
-        shutil.copy(HERE.parent / "config" / "profile.json", self.tmp / "config")
+        shutil.copy(HERE.parent / "config" / "filters.json", self.tmp / "config")
         shutil.copy(HERE.parent / "config" / "search.json", self.tmp / "config")
+        shutil.copy(HERE.parent / "config" / "leads.json", self.tmp / "config")
         srcs = [
             {"id": "hiddenjobs", "name": "Hidden Jobs", "url": "https://raw.githubusercontent.com/sarabrunettini/hiddenjobs/main/jobs.json", "adapter": "hiddenjobs"},
             {"id": "remotive", "name": "Remotive", "url": "https://remotive.com/api/remote-jobs?category=design", "adapter": "remotive"},
@@ -110,7 +111,7 @@ class Pipeline(unittest.TestCase):
 
         acme = by[("Acme", "Senior Product Designer")]
         self.assertEqual((acme["hu"], acme["wp"], acme["live"]), ("yes", "remote", "verified"))
-        self.assertGreaterEqual(acme["score"], 70)
+        self.assertNotIn("score", acme)   # nothing is scored any more
         self.assertIn("ftm", acme["tags"])
         self.assertEqual(acme.get("imp"), "On your Follow the Money list")
 
@@ -146,6 +147,10 @@ class Pipeline(unittest.TestCase):
         self.assertGreater(len(hidden), 40)
         self.assertGreater(meta["boards"]["discovered"], 20)  # harvested from Hidden Jobs URLs
         self.assertTrue(meta["sources"][0]["ok"])
+        comps = json.loads((run.PUB / "companies.json").read_text())["companies"]
+        self.assertEqual({c["n"] for c in comps}, {"Acme", "Beta", "Gamma"})
+        self.assertGreaterEqual(next(c for c in comps if c["n"] == "Acme")["jobs"], 1)
+        self.assertTrue((run.PUB / "leads.json").exists())   # every lead source fails offline; the file is still written
 
         # second run: Acme job disappears from its board -> closed; cached research for 1KOMMA5° persists without wiping out!
         FIX2 = dict(http.FIXTURES)

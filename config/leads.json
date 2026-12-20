@@ -1,0 +1,74 @@
+{
+  "_about": "Funding news and freelance gigs, read once a day. Word rules only: nothing is scored and no AI is used. Edit freely: the next run uses it.",
+  "keep_days": {"funding": 90, "gig": 45},
+  "categories": {
+    "Fashion & textiles": ["fashion", "textile", "apparel", "garment", "clothing", "divat", "textil"],
+    "Worker rights": ["worker", "labour rights", "labor rights", "forced labour", "forced labor", "living wage", "human rights", "due diligence", "modern slavery"],
+    "Supply-chain transparency": ["traceab", "supply chain", "supply-chain", "transparen", "product passport", "provenance", "csrd", "esg data", "scope 3", "ellátási lánc"],
+    "Fair trade & sourcing": ["fair trade", "fairtrade", "ethical sourcing", "responsible sourcing", "cocoa", "smallholder"],
+    "Repair, resale & rental": ["repair", "resale", "second-hand", "secondhand", "second hand", "refurbish", "rental", "recommerce", "re-commerce", "reuse", "javít", "használt"],
+    "Recycling & waste": ["recycl", "waste", "circular", "circularity", "zero waste", "hulladék", "újrahasznos", "körforgás"],
+    "Digital minimalism": ["digital wellbeing", "digital well-being", "screen time", "digital minimalism", "privacy-first", "dumbphone"],
+    "Mobility": ["mobility", "public transport", "cycling", "bike", "e-bike", "rail", "micromobility", "carpool", "ride-shar", "közlekedés"],
+    "NGO & civic platforms": ["nonprofit", "non-profit", "ngo", "civic", "donation", "fundraising", "volunteer", "charity", "philanthrop", "civil", "adomány"],
+    "Conscious consumption": ["conscious", "ethical consumer", "sustainable shopping", "carbon footprint", "eco-friendly", "sustainable brand"],
+    "Food & alt protein": ["alt protein", "alternative protein", "plant-based", "cultivated meat", "precision fermentation", "food waste", "foodtech", "agrifood", "agritech", "regenerative agri", "élelmiszer"],
+    "Climate & nature": ["climate", "carbon", "biodiversity", "nature-based", "net zero", "net-zero", "decarbon", "emission", "energy transition", "climate tech", "climatetech", "sustainab", "klíma", "fenntarthat", "zöld", "karbon"],
+    "Impact & social": ["impact", "social enterprise", "b corp", "b-corp", "tech for good", "social impact", "edtech", "accessibility", "társadalmi"]
+  },
+  "funding_words": {
+    "verbs": "\\b(raises?|raised|secures?|secured|lands|landed|bags|bagged|nabs|snaps up|closes|closed|receives|received|picks up|attracts|wins)\\b",
+    "money": "(€|\\$|£|\\bmillion\\b|\\bmn\\b|\\d\\s?m\\b|\\bseed\\b|pre-seed|series [a-d]\\b|funding|investment|round|\\bgrant\\b|capital)",
+    "phrases": "(funding round|seed round|series [a-d] round|pre-seed|invests? in|leads? .{0,40}round|backs\\b|backed by|venture debt)",
+    "hungarian": "(tőkebevon|befektet|milliós|milliárdos|finanszíroz|kockázati tőke|támogatást nyert|forrást|tőkét)"
+  },
+  "block": {
+    "_about": "Out by your rules. The Hungary exception keeps EV-related Hungarian news.",
+    "words": ["electric vehicle", "ev charging", "charging station", "charging network", "ev maker", "fast fashion", "oil and gas", "defence", "defense", "crypto", "casino", "gambling", "betting", "tobacco"],
+    "hungary_keeps": ["electric vehicle", "ev charging", "charging station", "charging network", "ev maker"]
+  },
+  "google_news": {
+    "_about": "One search per category. 'when:7d' keeps only the last week. Each result keeps the category of its search.",
+    "en": [
+      {"cat": "Supply-chain transparency", "q": "(traceability OR \"supply chain transparency\" OR \"product passport\") startup (raises OR funding OR seed)"},
+      {"cat": "Worker rights", "q": "(\"worker voice\" OR \"forced labour\" OR \"living wage\" OR \"human rights due diligence\") startup (raises OR funding)"},
+      {"cat": "Fashion & textiles", "q": "(fashion OR textile) (circular OR resale OR traceability) startup (raises OR funding OR seed)"},
+      {"cat": "Fair trade & sourcing", "q": "(\"fair trade\" OR \"ethical sourcing\" OR \"responsible sourcing\") platform (raises OR funding)"},
+      {"cat": "Repair, resale & rental", "q": "(repair OR resale OR refurbished OR rental OR recommerce) startup Europe (raises OR funding OR seed)"},
+      {"cat": "Recycling & waste", "q": "(\"circular economy\" OR recycling OR \"zero waste\") startup Europe (raises OR funding OR seed)"},
+      {"cat": "Digital minimalism", "q": "(\"digital wellbeing\" OR \"screen time\" OR \"digital minimalism\") app (raises OR funding)"},
+      {"cat": "Mobility", "q": "(\"public transport\" OR cycling OR \"shared mobility\") startup Europe (raises OR funding OR seed)"},
+      {"cat": "NGO & civic platforms", "q": "(nonprofit OR civic OR fundraising OR volunteering) platform Europe (raises OR funding OR grant)"},
+      {"cat": "Food & alt protein", "q": "(\"food waste\" OR \"alternative protein\" OR \"plant-based\") startup Europe (raises OR funding OR seed)"},
+      {"cat": "Climate & nature", "q": "(climate OR biodiversity OR carbon) software startup Europe (raises OR seed OR \"series a\")"},
+      {"cat": "Impact & social", "q": "(\"impact startup\" OR \"tech for good\" OR \"social enterprise\") Europe (raises OR funding OR seed)"},
+      {"cat": "", "q": "(Hungarian OR Budapest) startup (raises OR funding OR seed OR \"series a\")"},
+      {"cat": "", "q": "(CEE OR \"Central Europe\" OR Poland OR Czech OR Romania OR Baltic) impact startup (raises OR funding)"}
+    ],
+    "hu": [
+      {"cat": "", "q": "startup (befektetés OR tőkebevonás OR milliós)"},
+      {"cat": "Climate & nature", "q": "(fenntartható OR zöld OR klíma OR körforgásos) startup (befektetés OR tőkebevonás OR támogatás)"}
+    ]
+  },
+  "feeds": [
+    {"name": "EU-Startups funding", "url": "https://www.eu-startups.com/category/fundin/feed/", "needs_category": true},
+    {"name": "Tech.eu", "url": "https://tech.eu/feed/", "needs_category": true},
+    {"name": "Sifted", "url": "https://sifted.eu/feed", "needs_category": true},
+    {"name": "Silicon Canals", "url": "https://siliconcanals.com/feed/", "needs_category": true},
+    {"name": "ESG Today", "url": "https://www.esgtoday.com/feed/", "needs_category": false},
+    {"name": "Green Queen", "url": "https://www.greenqueen.com.hk/feed/", "needs_category": false},
+    {"name": "BBJ", "url": "https://bbj.hu/rss", "needs_category": false, "hungary": true},
+    {"name": "Portfolio.hu", "url": "https://www.portfolio.hu/rss/all.xml", "needs_category": true, "hungary": true}
+  ],
+  "gigs": {
+    "design_words": "\\b(ux|ui|user experience|product design(?:er)?|web ?design(?:er)?|digital design(?:er)?|service design(?:er)?|interaction design(?:er)?|graphic design(?:er)?|visual design(?:er)?|design system|figma|prototyp\\w*|website redesign)\\b",
+    "reliefweb": "https://reliefweb.int/jobs/rss.xml?search=title:(UX%20OR%20designer%20OR%20%22user%20experience%22%20OR%20%22web%20design%22%20OR%20%22digital%20design%22%20OR%20%22graphic%20design%22%20OR%20website)",
+    "design_gigs_for_good": "https://groups.google.com/g/design-gigs-for-good",
+    "ted": {
+      "_about": "EU public tenders. Only these exact codes: 72413000 website design, 79822500 graphic design, 72212224 web page editing software. Buyer countries you could pitch in (English, German, Hungarian).",
+      "cpv": ["72413000", "79822500", "72212224"],
+      "countries": ["HUN", "IRL", "MLT", "AUT", "DEU", "LUX", "BEL", "NLD"],
+      "days": 21
+    }
+  }
+}

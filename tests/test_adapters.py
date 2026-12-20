@@ -7,7 +7,7 @@ import unittest
 from radar import classify, detect, http, verify
 from radar.adapters import ats, boards, search
 
-classify.set_profile(json.loads((pathlib.Path(__file__).parent.parent / "config" / "profile.json").read_text()))
+classify.set_profile(json.loads((pathlib.Path(__file__).parent.parent / "config" / "filters.json").read_text()))
 DESC = "Senior product designer for our SaaS platform, Figma, design systems. " * 8
 
 
