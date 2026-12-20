@@ -3551,6 +3551,45 @@
    "tags": [],
    "site_checked": "2026-12-18",
    "last_ok": "2026-12-20"
+  },
+  "ashby:true-talent-solutions-partners": {
+   "company": "True Talent Solutions Partners",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-20",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-20",
+   "site": "truetalentsolutionspartners.com",
+   "last_ok": "2026-12-20"
+  },
+  "ashby:loop-earplugs": {
+   "company": "Loop Earplugs",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-20",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-20",
+   "site": "loopearplugs.com",
+   "last_ok": "2026-12-20"
+  },
+  "ashby:noeri": {
+   "company": "Noeri",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-20",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-20",
+   "site": "noeri.ai",
+   "last_ok": "2026-12-20"
+  },
+  "bamboohr:plusminusone": {
+   "company": "İstanbul, İstanbul",
+   "origin": "via UX Jobs",
+   "added": "2026-12-20",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-20",
+   "last_ok": "2026-12-20"
   }
  }
 }
