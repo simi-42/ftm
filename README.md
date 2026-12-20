@@ -6,17 +6,20 @@ It runs twice a day (05:17 and 17:17 Budapest time) on GitHub Actions, which is 
 
 ## The page
 
-Search, sort and filters sit at the top and apply to both views:
+A shop-style layout: filters in a sidebar on the left (a slide-in panel on a phone), results on the right. Each filter option shows how many results it would give.
 
+- **Group by** at the top of the sidebar: openings by company, category, place, kind, company list or week; companies by category, region, type or company list.
 - **Where**: Hungary, Fully remote, Probably remote (remote, but the country is limited or not stated), Elsewhere. Hungary and Fully remote are on by default.
-- **Kind**: Jobs and Gigs (freelance, contract, part-time and EU tenders) in one list; turn either off.
+- **Kind**: Jobs and Gigs (freelance, contract, part-time and EU tenders) in one list.
 - **Sort**: newest first, or most relevant (closest to a senior, UX-focused product designer role; used only for ordering, never shown).
-- **More filters**: company lists (Follow the Money, impact, top EU, Hungarian…), categories, workplace, employment type, seniority, role, source, recently funded companies.
+- **Company list, category, workplace, employment type, seniority, role, source**, and recently funded companies.
 
 Two tabs:
 
 - **Openings**: jobs from company boards, job boards and search, plus gigs from ReliefWeb, Design Gigs for Good and EU tenders (TED).
-- **Companies**: every followed company with what it does, its funding news and its openings that match your filters (click to list them). Funding news feeds this list: a story about a followed company is attached and marks it "Recently funded" for 90 days; a newly funded company that isn't followed yet is added as "Found in funding news".
+- **Companies**: opens on your Follow the Money companies and newly funded ones, grouped by category. Clear the Company list filter to see every followed company. Each shows what it does, its funding news, and its openings that match the Openings filters (click to list them). A story about a followed company marks it "Recently funded" for 90 days; a newly funded company that isn't followed yet is added as "Found in funding news".
+
+**Not interested**: the button on a job or company card hides that company and all its openings. With a GitHub token saved under Sources it is written to `hidden_companies` in `config/filters.json`, so it is hidden on every device and its jobs are no longer collected. "Hidden companies" in the sidebar brings them back.
 
 ## Checks on every run
 

@@ -163,25 +163,48 @@ form.add label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:v
 @media(prefers-reduced-motion:no-preference){.job{transition:opacity .2s}}
 </style>
 <style>
-/* One filter area for both views, then real tabs, then the list. */
-.top{margin-bottom:18px}
-.sub{margin:-8px 0 16px;font-size:14px}
-.search-row{display:flex;gap:8px;flex-wrap:wrap}
-.search-row input[type=search]{flex:1 1 260px}
-.search-row select{flex:0 0 auto}
-.chipset{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:999px;background:var(--card);overflow:hidden}
-.chipset button{min-height:36px;padding:0 12px;border:0;background:transparent;font-size:14px;cursor:pointer;color:var(--mute);border-left:1px solid var(--line)}
-.chipset button:first-child{border-left:0}
-.chipset button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.chipset .lbl{display:inline-flex;align-items:center;padding:0 4px 0 12px;font-size:13px;color:var(--mute)}
-.tabbar{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:18px 0 14px}
+/* LAYOUT: a shop-style page. Header, then a sticky filter sidebar on the left and the results on the right.
+   On a phone the sidebar becomes a panel that slides in from the left. */
+.wrap{max-width:1320px}
+.top{margin-bottom:14px}
+.shell{display:grid;grid-template-columns:272px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+.side-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px}
+.side-head h2{font-size:16px;margin:0}
+.side .reset{background:none;border:0;color:var(--mute);font-size:13px;cursor:pointer;text-decoration:underline;min-height:32px}
+.groupby{display:flex;flex-direction:column;gap:4px;margin:0 0 12px;padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.groupby label{font-size:13px;color:var(--mute)}
+.groupby select{width:100%}
+details.facet{border-bottom:1px solid var(--line);padding:4px 0}
+details.facet summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:40px;font-weight:600;font-size:14px}
+details.facet summary::-webkit-details-marker{display:none}
+details.facet summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:4px}
+details.facet[open] summary::after{transform:rotate(-135deg)}
+details.facet summary .on{font:500 12px "Geist Mono",monospace;color:var(--acc);margin-left:auto;margin-right:10px}
+.opts{display:flex;flex-direction:column;padding:0 0 8px}
+.opt{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;min-height:32px;font-size:14px;cursor:pointer}
+.opt input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
+.opt .c{font:500 12px "Geist Mono",monospace;color:var(--mute)}
+.opt.zero{opacity:.45}
+.opts .more{background:none;border:0;padding:4px 0;text-align:left;font-size:13px;color:var(--mute);cursor:pointer;text-decoration:underline}
+.mainhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mainhead input[type=search]{flex:1 1 260px}
+.btn.filters-btn{display:none}
+.tabbar{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:14px 0 12px}
 .tabbar button{appearance:none;border:0;background:none;padding:10px 0 9px;margin-bottom:-1px;font:500 15px/1.2 Geist,system-ui,sans-serif;color:var(--mute);cursor:pointer;border-bottom:2px solid transparent}
 .tabbar button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
 .tabbar button:hover{color:var(--ink)}
 .tabbar .n{font:500 12px "Geist Mono",monospace;margin-left:6px;color:var(--mute)}
+.activebar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.activebar button{display:inline-flex;gap:6px;align-items:center;min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;cursor:pointer}
+.activebar button::after{content:"✕";font-size:11px;color:var(--mute)}
+.grp{margin:18px 0 8px;display:flex;align-items:baseline;gap:8px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:1}
+.grp h2{font-size:17px;margin:0}
+.grp .n{font:500 12px "Geist Mono",monospace;color:var(--mute)}
 .co-row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:40px 1fr auto;gap:2px 12px;align-items:start}
 .co-row .logo{width:40px;height:40px;border-radius:10px;grid-row:span 3}
 .co-row h3{font-size:16px;margin:0;font-weight:600}.co-row h3 a{text-decoration:none}.co-row h3 a:hover{text-decoration:underline}
+.co-row .jobs{display:flex;gap:6px;align-items:center}
 .co-row .jobs .btn{min-height:34px;font-size:13px;padding:0 10px}
 .co-row .jobs .btn[aria-expanded=true]{background:var(--ink);color:var(--bg)}
 .co-row p{grid-column:2/-1;margin:0;font-size:14px;color:var(--mute)}
@@ -189,10 +212,25 @@ form.add label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:v
 .co-row .open{grid-column:1/-1;margin-top:8px;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px}
 .co-row .open a{font-weight:500}
 .co-row .news{grid-column:2/-1;font-size:14px;margin:2px 0 0;padding:0;list-style:none}
-.co-row .news li{margin:2px 0}
+.btn.nope{min-height:34px;font-size:13px;padding:0 10px;color:var(--mute)}
 .chip.funded{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-weight:500}
 .chip.gig{background:transparent;box-shadow:inset 0 0 0 1px var(--mute)}
-@media(max-width:600px){.co-row{grid-template-columns:36px 1fr}.co-row .jobs{grid-column:2}.co-row .logo{width:36px;height:36px}}
+.hidden-list{display:flex;flex-direction:column;gap:4px;padding:0 0 8px;font-size:14px}
+.hidden-list div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hidden-list button{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px;min-height:30px}
+.side-foot{display:none}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .btn.filters-btn{display:inline-flex;align-items:center;gap:6px}
+  .side{position:fixed;inset:0 auto 0 0;width:min(360px,88vw);max-height:none;height:100dvh;top:0;z-index:20;background:var(--bg);padding:16px 16px 90px;
+        transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px rgb(0 0 0 / .25)}
+  .side.open{transform:none}
+  .side-foot{display:block;position:fixed;bottom:0;left:0;width:min(360px,88vw);padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:21}
+  .side:not(.open) + .scrim, .side:not(.open) ~ .side-foot{display:none}
+  .scrim{position:fixed;inset:0;background:rgb(0 0 0 / .4);z-index:19}
+  .co-row{grid-template-columns:36px 1fr}.co-row .jobs{grid-column:2}.co-row .logo{width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
 </style>
 </head>
 <body>
@@ -205,70 +243,45 @@ form.add label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:v
       <button class="btn primary" id="b-refresh" type="button">Refresh now</button>
     </div>
   </div>
-  <p class="sub mute" id="sub">Loading…</p>
 
-  <section class="filters" aria-label="Search and filters">
-    <div class="search-row">
-      <input type="search" id="q" placeholder="Search title, company, place, topic" aria-label="Search">
-      <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="rel">Most relevant</option></select>
-    </div>
-    <div class="pills">
-      <span class="chipset" role="group" aria-label="Where"><span class="lbl">Where</span>
-        <button type="button" data-place="hungary">Hungary</button>
-        <button type="button" data-place="remote">Fully remote</button>
-        <button type="button" data-place="probably">Probably remote</button>
-        <button type="button" data-place="elsewhere">Elsewhere</button>
-      </span>
-      <span class="chipset" role="group" aria-label="Kind"><span class="lbl">Kind</span>
-        <button type="button" data-kind="job">Jobs</button>
-        <button type="button" data-kind="gig">Gigs</button>
-      </span>
-      <label class="pill"><span>Posted</span><select id="age"><option value="1">Last 24h</option><option value="3">Last 3 days</option><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option><option value="0">Any time</option></select></label>
-      <button class="pill drop" type="button" id="b-more-f" aria-expanded="false" aria-controls="more">More filters<span class="cnt" id="more-n"></span></button>
-    </div>
-    <div class="morepanel" id="more" hidden>
-      <div class="grid">
-        <fieldset><legend>Company lists</legend><div data-multi="tag"></div></fieldset>
-        <fieldset><legend>Category</legend><div data-multi="cat"></div></fieldset>
-        <fieldset><legend>Workplace</legend><div data-multi="wp"></div></fieldset>
-        <fieldset><legend>Employment type</legend><div data-multi="emp"></div></fieldset>
-        <fieldset><legend>Seniority</legend><div data-multi="sen"></div></fieldset>
-        <fieldset><legend>Role</legend><div data-multi="fam"></div></fieldset>
-        <fieldset><legend>Found on</legend><div data-multi="src"></div></fieldset>
-        <fieldset><legend>Other</legend>
-          <label class="chk"><input type="checkbox" id="f-funded">Recently funded companies only</label>
-          <label class="chk"><input type="checkbox" id="f-noflags">Hide openings needing another language</label>
-          <label class="chk"><input type="checkbox" id="f-closed">Show closed openings</label>
-          <button class="btn" type="button" id="f-reset" style="margin-top:8px">Reset filters</button>
-        </fieldset>
+  <div class="shell">
+    <aside class="side" id="side" aria-label="Filters">
+      <div class="side-head"><h2>Filters</h2><button class="reset" type="button" id="f-reset">Reset all</button></div>
+      <div class="groupby">
+        <label for="groupby">Group by</label>
+        <select id="groupby"></select>
       </div>
-    </div>
-  </section>
+      <div id="facets"></div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+    <div class="side-foot"><button class="btn primary" type="button" id="b-done" style="width:100%"></button></div>
 
-  <div class="tabbar" role="tablist" aria-label="Views">
-    <button role="tab" id="t-open" aria-controls="v-open" data-tab="open">Openings<span class="n" id="n-open"></span></button>
-    <button role="tab" id="t-cos" aria-controls="v-cos" data-tab="cos">Companies<span class="n" id="n-cos"></span></button>
-  </div>
+    <main>
+      <div class="mainhead">
+        <button class="btn filters-btn" type="button" id="b-filters" aria-controls="side" aria-expanded="false">Filters <span class="cnt" id="f-n"></span></button>
+        <input type="search" id="q" placeholder="Search title, company, place, topic" aria-label="Search">
+        <select id="sort" aria-label="Sort"></select>
+      </div>
+      <p class="mute small" id="sub" style="margin:8px 0 0">Loading…</p>
 
-  <div id="v-open" role="tabpanel" aria-labelledby="t-open">
-    <div class="count">
-      <span id="count"></span>
-      <span class="count-acts">
-        <button class="pill newbtn" type="button" id="b-new" hidden></button>
-        <button class="pill drop" type="button" id="b-hand" hidden aria-haspopup="dialog"></button>
-      </span>
-    </div>
-    <div class="list" id="list"></div>
-    <button class="btn more-btn" id="b-more" type="button" hidden>Show more</button>
-  </div>
+      <div class="tabbar" role="tablist" aria-label="Views">
+        <button role="tab" id="t-open" aria-controls="v-list" data-tab="open">Openings<span class="n" id="n-open"></span></button>
+        <button role="tab" id="t-cos" aria-controls="v-list" data-tab="cos">Companies<span class="n" id="n-cos"></span></button>
+      </div>
 
-  <div id="v-cos" role="tabpanel" aria-labelledby="t-cos" hidden>
-    <div class="count">
-      <span id="c-count"></span>
-      <label class="chk small"><input type="checkbox" id="c-withjobs">Only companies with matching openings</label>
-    </div>
-    <div class="list" id="c-list"></div>
-    <button class="btn more-btn" id="c-more" type="button" hidden>Show more</button>
+      <div id="v-list" role="tabpanel">
+        <div class="activebar" id="active"></div>
+        <div class="count">
+          <span id="count"></span>
+          <span class="count-acts">
+            <button class="pill newbtn" type="button" id="b-new" hidden></button>
+            <button class="pill drop" type="button" id="b-hand" hidden aria-haspopup="dialog"></button>
+          </span>
+        </div>
+        <div id="list"></div>
+        <button class="btn more-btn" id="b-more" type="button" hidden>Show more</button>
+      </div>
+    </main>
   </div>
 
   <dialog class="sheet" id="p-sources" aria-labelledby="h-src">
@@ -315,31 +328,53 @@ const store = {get(k, d){try{const v = localStorage.getItem(k); return v == null
                set(k, v){try{localStorage.setItem(k, JSON.stringify(v))}catch(e){}}};
 const TODAY = new Date().toISOString().slice(0, 10);
 const LABELS = {
+  place: {hungary:"Hungary", remote:"Fully remote", probably:"Probably remote", elsewhere:"Elsewhere"},
+  kind: {job:"Jobs", gig:"Gigs (freelance, contract, tenders)"},
+  age: {"1":"Last 24 hours", "3":"Last 3 days", "7":"Last 7 days", "14":"Last 14 days", "30":"Last 30 days", "0":"Any time"},
+  tag: {ftm:"Follow the Money", "funding-news":"Found in funding news", impact:"Impact & sustainability", hungary:"Hungarian companies", "top-eu":"Top EU startups", "design-forward":"Design-forward", "remote-first":"Remote-first", fintech:"Fintech", health:"Health", edtech:"Edtech", tech4good:"Tech for good", discovered:"Found by the radar"},
   wp: {remote:"Remote", hybrid:"Hybrid", onsite:"Office", unknown:"Not stated"},
   emp: {"full-time":"Full-time", "part-time":"Part-time", contract:"Contract", freelance:"Freelance", tender:"Public tender", none:"Not stated"},
   sen: {senior:"Senior", lead:"Lead / manager", staff:"Staff", principal:"Principal", head:"Head / director", mid:"Mid", unspecified:"Not stated"},
   fam: {core:"Product / UX / design systems", leadership:"Design leadership", adjacent:"Nearby (UI, design engineer…)", other:"Other design work"},
-  tag: {ftm:"Follow the Money", impact:"Impact & sustainability", "design-forward":"Design-forward", "top-eu":"Top EU startups", hungary:"Hungarian companies", "remote-first":"Remote-first", "funding-news":"Found in funding news", discovered:"Found by the radar"},
   src: {ats:"Company job board", board:"Job board", search:"Search engine", gig:"Gig and tender boards"},
+  type: {}, cat: {}, region: {},
   live: {verified:"On company board today", "page live":"Page checked", listed:"Listed on a board", unverified:"Couldn't check", closed:"Closed"},
-  place: {hungary:"Hungary", remote:"Fully remote", probably:"Probably remote", elsewhere:"Elsewhere"},
+  other: {funded:"Recently funded", withjobs:"Has matching openings", noflags:"Hide ones needing another language", closed:"Show closed openings"},
 };
-const DEFAULTS = {q:"", sort:"new", place:["hungary","remote"], kind:["job","gig"], age:"0", tag:[], cat:[], wp:[], emp:[],
-  sen:["senior","lead","staff","principal","head","unspecified"], fam:[], src:[], funded:false, noflags:false, closed:false, newonly:false};
-let F = Object.assign(JSON.parse(JSON.stringify(DEFAULTS)), store.get("ftm-filters", {}));
+// Facets per view. Openings filters also decide which openings a company counts as "matching".
+const FACETS = {
+  open: [["place","Where"],["kind","Kind"],["age","Posted"],["tag","Company list"],["cat","Category"],["wp","Workplace"],["emp","Employment type"],["sen","Seniority"],["fam","Role"],["src","Found on"],["other","Other"]],
+  cos:  [["tag","Company list"],["cat","Category"],["region","Region"],["type","Type"],["other","Other"],["place","Openings: where"],["kind","Openings: kind"],["age","Openings: posted"]],
+};
+const SINGLE = new Set(["age"]);
+const GROUPS = {
+  open: {none:"No grouping", company:"Company", cat:"Category", place:"Where", kind:"Kind", tag:"Company list", week:"Week posted"},
+  cos:  {cat:"Category", region:"Region", type:"Type", tag:"Company list", none:"No grouping"},
+};
+const SORTS = {
+  open: {new:"Newest first", rel:"Most relevant"},
+  cos:  {openings:"Most matching openings", funded:"Recently funded first", name:"Name"},
+};
+const DEFAULTS = {q:"", place:["hungary","remote"], kind:["job","gig"], age:["0"], tag:[], ctag:["ftm","funding-news"], cat:[], region:[], type:[], wp:[], emp:[],
+  sen:["senior","lead","staff","principal","head","unspecified"], fam:[], src:[], other:[], cother:[], newonly:false,
+  sort:{open:"new", cos:"openings"}, group:{open:"none", cos:"cat"}};
+let F = Object.assign(JSON.parse(JSON.stringify(DEFAULTS)), store.get("ftm-filters2", {}));
 let TAB = location.hash === "#companies" ? "cos" : store.get("ftm-tab", "open");
-let JOBS = [], LEADS = [], COS = [], ITEMS = [], META = {}, SHOWN = 40, CSHOWN = 60, OPEN = new Set(), COPEN = new Set();
+let JOBS = [], LEADS = [], COS = [], ITEMS = [], META = {}, SHOWN = 40, OPEN = new Set(), COPEN = new Set(), MOREOPTS = new Set();
 let CHECKED = store.get("radar-checked", {});
+let HIDDEN = new Set(store.get("ftm-hidden", []));
 const impactOnly = () => F.tag.length === 1 && F.tag[0] === "impact";
+// Company list and Other are kept per view: the Companies view starts on your Follow the Money list.
+const key = k => (TAB === "cos" && (k === "tag" || k === "other")) ? "c" + k : k;
+const sel = k => F[key(k)];
 
 /* ---------- one list: jobs and gigs ---------- */
 const GIG_EMP = ["freelance","contract","part-time","tender"];
 const normCo = s => String(s || "").toLowerCase().replace(/&/g, "and").replace(/\b(gmbh|ltd|limited|inc|llc|sas|sa|bv|ag|kft|zrt|nyrt|ab|oy|as|srl|spa|plc|co)\b\.?/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 let CO_BY = new Map();
+const hiddenCo = name => HIDDEN.has(normCo(name));
 
 function placesOf(it){
-  // Hungary = doable from Hungary at a Hungarian office or with Hungary named; Fully remote = remote and open to Hungary;
-  // Probably remote = remote but the country is limited or not stated; Elsewhere = not doable from Hungary.
   if (it.hu === "no") return ["elsewhere"];
   if (it.hu === "maybe") return ["probably"];
   const p = [];
@@ -360,13 +395,15 @@ function fromLead(l){
     hu: l.hu, huw: l.emp === "tender" ? `Public tender${l.where ? " in " + l.where : ""}` : null, wp: l.emp === "tender" ? "unknown" : (remote ? "remote" : "unknown"),
     emp: l.emp ? [l.emp] : [], cats: l.cats || [], tags: [], sources: [{n: l.via, u: l.url, k: "gig"}], srcKinds: ["gig"], snip: l.snip, live: "listed", fam: "other", sen: "unspecified"};
 }
-function coOf(it){ return CO_BY.get(normCo(it.company)) || null; }
+const coOf = it => CO_BY.get(normCo(it.company)) || null;
+const tagsOf = it => { const co = coOf(it); return [...new Set([...(it.tags || []), ...((co && co.tags) || [])])]; };
+const catsOf = it => { const co = coOf(it); return [...new Set([...(it.cats || []), ...((co && co.cats) || [])])]; };
 
 const ageDays = j => { const d = j.posted || (j.undated ? null : j.first); if (!d) return 999; return Math.max(0, Math.round((Date.parse(TODAY) - Date.parse(d)) / 864e5)); };
 const ago = n => n >= 999 ? "" : n === 0 ? "today" : n < 14 ? `${n}d ago` : n < 60 ? `${Math.round(n / 7)}w ago` : `${Math.round(n / 30)}mo ago`;
 const seenAt = j => Date.parse(j.seen || (j.first ? j.first + "T00:00:00Z" : "")) || 0;
 
-/* Relevance: how close a title is to a senior, UX-focused product designer role. Only used for sorting; never shown. */
+/* Relevance: how close a title is to a senior, UX-focused product designer role. Only used for ordering; never shown. */
 function relevance(it){
   const t = " " + String(it.title || "").toLowerCase() + " ";
   let r = {core: 60, leadership: 45, adjacent: 25}[it.fam] ?? 15;
@@ -378,33 +415,66 @@ function relevance(it){
   if (/design system/.test(t)) r += 8;
   if (/graphic|visual|brand|motion|illustrat|marketing|content|presentation|3d|game|artist/.test(t)) r -= 20;
   if (/engineer|developer|researcher|writer/.test(t)) r -= 10;
-  if ((it.tags || []).includes("impact")) r += 5;
+  if (tagsOf(it).includes("impact")) r += 5;
   const p = placesOf(it);
   if (p.includes("hungary") || p.includes("remote")) r += 5;
   return r;
 }
 
-function passItem(it, opts = {}){
-  if (!F.closed && it.live === "closed") return false;
-  if (!opts.ignorePlace && F.place.length && !placesOf(it).some(p => F.place.includes(p))) return false;
-  if (F.kind.length && !F.kind.includes(it.kind)) return false;
+/* Every opening filter as one test, so a facet's counts can leave out its own selection (like a shop). */
+const OPEN_TESTS = {
+  place: (it, v) => placesOf(it).some(p => v.includes(p)),
+  kind: (it, v) => v.includes(it.kind),
+  age: (it, v) => !+v[0] || F.newonly || ageDays(it) <= +v[0],
+  tag: (it, v) => tagsOf(it).some(t => v.includes(t)),
+  cat: (it, v) => catsOf(it).some(c => v.includes(c)),
+  wp: (it, v) => v.includes(it.wp || "unknown"),
+  emp: (it, v) => (it.emp && it.emp.length ? it.emp : ["none"]).some(e => v.includes(e)),
+  sen: (it, v) => it.kind !== "job" || v.includes(it.sen),
+  fam: (it, v) => v.includes(it.fam || "other"),
+  src: (it, v) => (it.srcKinds || []).some(k => v.includes(k)),
+  other: (it, v) => (!v.includes("funded") || !!(coOf(it) || {}).recent) && (!v.includes("noflags") || !(it.flags || []).some(f => /^needs |written in (?!German|Hungarian)/.test(f))),
+};
+function passItem(it, skip, opts = {}){
+  if (hiddenCo(it.company)) return false;
+  if (!F.other.includes("closed") && it.live === "closed") return false;
   if (F.newonly && !opts.countingNew && !isNew(it)) return false;
-  if (+F.age && !F.newonly && !opts.countingNew && ageDays(it) > +F.age) return false;
-  const co = coOf(it);
-  const tags = new Set([...(it.tags || []), ...((co && co.tags) || [])]);
-  if (F.tag.length && !F.tag.some(t => tags.has(t))) return false;
-  if (F.cat.length && !(it.cats || (co && co.cats) || []).concat((co && co.cats) || []).some(c => F.cat.includes(c))) return false;
-  if (F.funded && !(co && co.recent)) return false;
-  if (F.wp.length && !F.wp.includes(it.wp || "unknown")) return false;
-  if (F.emp.length && !(it.emp && it.emp.length ? it.emp : ["none"]).some(e => F.emp.includes(e))) return false;
-  if (it.kind === "job" && F.sen.length && !F.sen.includes(it.sen)) return false;
-  if (F.fam.length && !F.fam.includes(it.fam || "other")) return false;
-  if (F.src.length && !(it.srcKinds || []).some(k => F.src.includes(k))) return false;
-  if (F.noflags && (it.flags || []).some(f => /^needs |written in (?!German|Hungarian)/.test(f))) return false;
+  for (const [k, fn] of Object.entries(OPEN_TESTS)){
+    if (k === skip) continue;
+    const v = F[k];   // openings always use the Openings view's own selections
+    if (v.length && !(k === "age" && v[0] === "0") && !fn(it, v)) return false;
+  }
   if (!opts.ignoreSearch && F.q){
-    const hay = [it.title, it.company, it.loc, (it.tags || []).join(" "), (it.cats || []).join(" "), it.snip, co && co.about].join(" ").toLowerCase();
+    const co = coOf(it);
+    const hay = [it.title, it.company, it.loc, tagsOf(it).join(" "), catsOf(it).join(" "), it.snip, co && co.about].join(" ").toLowerCase();
     if (!F.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false;
   }
+  return true;
+}
+
+/* Companies */
+let MATCH = new Map();
+function computeMatches(){
+  MATCH = new Map();
+  for (const it of ITEMS) if (passItem(it, null, {ignoreSearch: true})){ const k = normCo(it.company); if (!MATCH.has(k)) MATCH.set(k, []); MATCH.get(k).push(it); }
+}
+const matchesOf = c => MATCH.get(normCo(c.n)) || [];
+const CO_TESTS = {
+  tag: (c, v) => (c.tags || []).some(t => v.includes(t)),
+  cat: (c, v) => (c.cats || []).some(x => v.includes(x)),
+  region: (c, v) => v.includes(c.region || "Not stated"),
+  type: (c, v) => v.includes(c.type || "Not stated"),
+  other: (c, v) => (!v.includes("funded") || !!c.recent) && (!v.includes("withjobs") || matchesOf(c).length > 0),
+};
+function passCo(c, skip){
+  if (hiddenCo(c.n)) return false;
+  for (const [k, fn] of Object.entries(CO_TESTS)){
+    if (k === skip) continue;
+    const v = F[(k === "tag" || k === "other") ? "c" + k : k];
+    if (v.length && !fn(c, v)) return false;
+  }
+  if (F.q){ const hay = [c.n, c.loc, c.region, c.about, c.offer, c.type, (c.cats || []).join(" "), c.funding, (c.news || []).map(n => n.t).join(" ")].join(" ").toLowerCase();
+    if (!F.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false; }
   return true;
 }
 
@@ -420,7 +490,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName === "
 document.addEventListener("error", e => { const i = e.target; if (i.tagName === "IMG" && i.parentElement?.classList.contains("logo")) i.remove(); }, true);
 
 
-/* ---------- openings ---------- */
+/* ---------- cards ---------- */
 function when(j){
   const seen = ago(ageDays({first: j.first}));
   if (j.posted) return `Posted ${ago(ageDays({posted: j.posted}))}${j.first && j.first !== j.posted && seen !== ago(ageDays({posted: j.posted})) ? ` <span class="mute">· first seen ${seen}</span>` : ""}`;
@@ -433,7 +503,7 @@ function card(j){
   const chips = [];
   if (isNew(j) && j.live !== "closed") chips.push(`<span class="chip new" title="Found since your last visit">New</span>`);
   if (j.kind === "gig") chips.push(`<span class="chip gig">Gig</span>`);
-  if ((j.tags || []).includes("impact") || (co && (co.tags || []).includes("impact"))) chips.push(`<span class="chip imp" title="${esc(j.imp || "Impact")}">Impact</span>`);
+  if (tagsOf(j).includes("impact")) chips.push(`<span class="chip imp" title="${esc(j.imp || "Impact")}">Impact</span>`);
   if (co && co.recent) chips.push(`<span class="chip funded" title="${esc((co.news || [])[0]?.t || "")}">Recently funded</span>`);
   const pl = placesOf(j)[0];
   chips.push(`<span class="chip ${PLACE_CLS[pl]}" title="${esc(LABELS.place[pl])}">${esc(j.huw || LABELS.place[pl])}</span>`);
@@ -463,44 +533,17 @@ function card(j){
     <div class="co">${esc(j.company || "Company not stated")}${co && co.cats && co.cats.length ? ` · <span class="small">${esc(co.cats.slice(0, 2).join(", "))}</span>` : ""}</div>
     <div class="when small">${when(j)}</div>
     <div class="chips">${chips.join("")}</div>
-    <div class="acts"><button class="btn" type="button" data-act="why" aria-expanded="${open}">${open ? "Less" : "Details"}</button></div>${why}</article>`;
+    <div class="acts"><button class="btn" type="button" data-act="why" aria-expanded="${open}">${open ? "Less" : "Details"}</button>
+      ${j.company ? `<button class="btn nope" type="button" data-hide="${esc(j.company)}" title="Hide this company and all its openings">Not interested in ${esc(j.company.length > 28 ? j.company.slice(0, 26) + "…" : j.company)}</button>` : ""}</div>${why}</article>`;
 }
-function sorted(rows){
-  return rows.sort(F.sort === "rel" ? (a, b) => relevance(b) - relevance(a) || seenAt(b) - seenAt(a)
-                                    : (a, b) => seenAt(b) - seenAt(a) || ageDays(a) - ageDays(b));
-}
-function renderOpenings(){
-  const rows = sorted(ITEMS.filter(it => passItem(it)));
-  const open = ITEMS.filter(it => it.live !== "closed");
-  $("#count").innerHTML = `<b class="num">${rows.length}</b> of <span class="num">${open.length}</span> openings`;
-  $("#list").innerHTML = rows.length ? rows.slice(0, SHOWN).map(card).join("") :
-    `<div class="empty">Nothing matches. Try adding “Probably remote”, a longer time range, or fewer filters.</div>`;
-  $("#b-more").hidden = rows.length <= SHOWN;
-  const nNew = open.filter(it => isNew(it) && passItem(it, {countingNew: true})).length;
-  const nb = $("#b-new"); nb.hidden = !nNew && !F.newonly;
-  nb.setAttribute("aria-pressed", String(!!F.newonly));
-  nb.textContent = F.newonly ? `Showing ${nNew} new · show all` : `${nNew} new since your last visit`;
-  renderHand();
-}
-
-/* ---------- companies ---------- */
-function matchingFor(c){
-  return ITEMS.filter(it => normCo(it.company) === normCo(c.n) && passItem(it, {ignoreSearch: true}));
-}
-function passCo(c){
-  if (F.tag.length && !F.tag.some(t => (c.tags || []).includes(t))) return false;
-  if (F.cat.length && !(c.cats || []).some(x => F.cat.includes(x))) return false;
-  if (F.funded && !c.recent) return false;
-  if (F.q){ const hay = [c.n, c.loc, c.region, c.about, c.offer, c.type, (c.cats || []).join(" "), c.funding, (c.news || []).map(n => n.t).join(" ")].join(" ").toLowerCase();
-    if (!F.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false; }
-  return true;
-}
-function coRow(c, matches){
+function coRow(c){
+  const matches = matchesOf(c);
   const open = COPEN.has(c.n);
-  const jobsCell = matches.length
+  const jobsCell = (matches.length
     ? `<button class="btn" type="button" data-co="${esc(c.n)}" aria-expanded="${open}">${matches.length} ${matches.length === 1 ? "opening" : "openings"}</button>`
     : c.careers ? `<a class="small mute" href="${esc(c.careers)}" target="_blank" rel="noopener">Careers page ↗</a>`
-    : `<span class="small mute">${c.jobs ? "No matching openings" : c.board ? "No design openings" : "No job board found"}</span>`;
+    : `<span class="small mute">${c.jobs ? "No matching openings" : c.board ? "No design openings" : "No job board found"}</span>`)
+    + `<button class="btn nope" type="button" data-hide="${esc(c.n)}" title="Hide this company and all its openings" aria-label="Not interested in ${esc(c.n)}">✕</button>`;
   const chips = (c.recent ? [`<span class="chip funded">Recently funded</span>`] : [])
     .concat((c.tags || []).includes("funding-news") ? [`<span class="chip">Found in funding news</span>`] : [])
     .concat((c.cats || []).map(x => `<span class="chip imp">${esc(x)}</span>`))
@@ -513,42 +556,148 @@ function coRow(c, matches){
     ${c.funding ? `<p><b>Funding:</b> ${esc(c.funding)}</p>` : ""}
     ${c.news ? `<ul class="news">${c.news.slice(0, 3).map(n => `<li><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a> <span class="mute small">${esc(n.d || "")}</span></li>`).join("")}</ul>` : ""}
     <div class="chips">${chips.join("")}</div>
-    ${open && matches.length ? `<div class="open">${sorted(matches.slice()).map(m => `<div><a href="${esc(m.apply || m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a> <span class="small mute">${esc([m.huw || LABELS.place[placesOf(m)[0]], m.loc, ago(ageDays(m))].filter(Boolean).join(" · "))}</span></div>`).join("")}</div>` : ""}
+    ${open && matches.length ? `<div class="open">${sortOpen(matches.slice()).map(m => `<div><a href="${esc(m.apply || m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a> <span class="small mute">${esc([m.huw || LABELS.place[placesOf(m)[0]], m.loc, ago(ageDays(m))].filter(Boolean).join(" · "))}</span></div>`).join("")}</div>` : ""}
   </article>`;
 }
-function renderCos(){
-  const withJobs = $("#c-withjobs").checked;
-  let rows = COS.filter(passCo).map(c => [c, matchingFor(c)]).filter(([c, m]) => !withJobs || m.length);
-  rows.sort((a, b) => (b[1].length > 0) - (a[1].length > 0) || (b[0].recent ? 1 : 0) - (a[0].recent ? 1 : 0) || a[0].n.localeCompare(b[0].n));
-  $("#c-count").innerHTML = `<b class="num">${rows.length}</b> companies · <span class="num">${rows.filter(r => r[1].length).length}</span> with matching openings · <span class="num">${rows.filter(r => r[0].recent).length}</span> recently funded`;
-  $("#c-list").innerHTML = rows.length ? rows.slice(0, CSHOWN).map(([c, m]) => coRow(c, m)).join("") : `<div class="empty">No companies match.</div>`;
-  $("#c-more").hidden = rows.length <= CSHOWN;
+
+/* ---------- grouping and sorting ---------- */
+function sortOpen(rows){
+  return rows.sort(F.sort.open === "rel" ? (a, b) => relevance(b) - relevance(a) || seenAt(b) - seenAt(a)
+                                         : (a, b) => seenAt(b) - seenAt(a) || ageDays(a) - ageDays(b));
+}
+function sortCos(rows){
+  const s = F.sort.cos;
+  return rows.sort((a, b) => s === "name" ? a.n.localeCompare(b.n)
+    : s === "funded" ? (b.recent ? 1 : 0) - (a.recent ? 1 : 0) || matchesOf(b).length - matchesOf(a).length || a.n.localeCompare(b.n)
+    : matchesOf(b).length - matchesOf(a).length || (b.recent ? 1 : 0) - (a.recent ? 1 : 0) || a.n.localeCompare(b.n));
+}
+function weekLabel(it){ const n = ageDays(it); return n >= 999 ? "Date unknown" : n < 7 ? "This week" : n < 14 ? "Last week" : n < 31 ? "This month" : "Older"; }
+function groupOf(x){
+  const g = F.group[TAB];
+  if (TAB === "open"){
+    if (g === "company") return x.company || "Company not stated";
+    if (g === "cat") return catsOf(x)[0] || "Uncategorised";
+    if (g === "place") return LABELS.place[placesOf(x)[0]];
+    if (g === "kind") return x.kind === "gig" ? "Gigs" : "Jobs";
+    if (g === "tag") { const t = tagsOf(x).find(t => LABELS.tag[t]); return t ? LABELS.tag[t] : "Not on a list"; }
+    if (g === "week") return weekLabel(x);
+  } else {
+    if (g === "cat") return (x.cats || [])[0] || "Uncategorised";
+    if (g === "region") return x.region || "Region not stated";
+    if (g === "type") return x.type || "Type not stated";
+    if (g === "tag") { const t = (x.tags || []).find(t => LABELS.tag[t]); return t ? LABELS.tag[t] : "Not on a list"; }
+  }
+  return "";
+}
+const LAST = /^(Uncategorised|Not on a list|Region not stated|Type not stated|Company not stated|Date unknown|Older)$/;
+const ORDER = {place: Object.values(LABELS.place), week: ["This week","Last week","This month","Older","Date unknown"], kind: ["Jobs","Gigs"]};
+function grouped(rows){
+  const g = F.group[TAB];
+  if (g === "none") return [["", rows]];
+  const m = new Map();
+  for (const r of rows){ const k = groupOf(r); if (!m.has(k)) m.set(k, []); m.get(k).push(r); }
+  const fixed = ORDER[g];
+  return [...m.entries()].sort((a, b) => fixed ? fixed.indexOf(a[0]) - fixed.indexOf(b[0])
+    : (LAST.test(a[0]) - LAST.test(b[0])) || (g === "company" ? b[1].length - a[1].length : 0) || a[0].localeCompare(b[0]));
 }
 
-/* ---------- shared ---------- */
-function render(){
-  store.set("ftm-filters", F);
-  document.querySelectorAll("[data-place]").forEach(b => b.setAttribute("aria-pressed", String(F.place.includes(b.dataset.place))));
-  document.querySelectorAll("[data-kind]").forEach(b => b.setAttribute("aria-pressed", String(F.kind.includes(b.dataset.kind))));
-  $("#age").value = F.age; $("#sort").value = F.sort;
-  const nMore = ["tag","cat","wp","emp","fam","src"].reduce((a, k) => a + F[k].length, 0) + (F.funded ? 1 : 0) + (F.closed ? 1 : 0) + (F.noflags ? 1 : 0);
-  $("#more-n").textContent = nMore ? String(nMore) : "";
-  $("#b-more-f").classList.toggle("on", !!nMore);
-  $("#n-open").textContent = ITEMS.filter(it => passItem(it)).length;
-  $("#n-cos").textContent = COS.filter(passCo).length;
-  document.querySelectorAll("[role=tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === TAB)));
-  $("#v-open").hidden = TAB !== "open"; $("#v-cos").hidden = TAB !== "cos";
-  if (TAB === "open") renderOpenings(); else renderCos();
+/* ---------- sidebar ---------- */
+function optionValues(k){
+  if (k === "other") return TAB === "cos" ? ["funded","withjobs"] : ["funded","noflags","closed"];
+  if (k === "cat") return Object.keys(LABELS.cat);
+  if (k === "region") return Object.keys(LABELS.region);
+  if (k === "type") return Object.keys(LABELS.type);
+  return Object.keys(LABELS[k]);
 }
-function buildFilters(){
+function facetCount(k, v){
+  if (TAB === "cos" && CO_TESTS[k] && k !== "other"){
+    return COS.filter(c => passCo(c, k) && CO_TESTS[k](c, [v])).length;
+  }
+  if (TAB === "cos") return null;
+  if (k === "other") return null;
+  const test = OPEN_TESTS[k];
+  return ITEMS.filter(it => passItem(it, k) && test(it, [v])).length;
+}
+function renderSide(){
+  const gsel = $("#groupby");
+  gsel.innerHTML = Object.entries(GROUPS[TAB]).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
+  gsel.value = F.group[TAB];
+  const openState = store.get("ftm-facets-open", {place:1, kind:1, age:1, tag:1, cat:1});
+  let html = "";
+  for (const [k, title] of FACETS[TAB]){
+    const vals = optionValues(k), chosen = sel(k);
+    const lbl = LABELS[k] || {};
+    const counts = vals.map(v => [v, facetCount(k, v)]);
+    const showAll = MOREOPTS.has(k) || vals.length <= 8;
+    const shown = showAll ? counts : counts.slice(0, 7);
+    const isOn = SINGLE.has(k) ? chosen[0] !== "0" : chosen.length > 0;
+    html += `<details class="facet" data-facet="${k}" ${openState[k] || isOn ? "open" : ""}><summary>${esc(title)}${isOn ? `<span class="on">${SINGLE.has(k) ? "●" : chosen.length}</span>` : ""}</summary><div class="opts">`
+      + shown.map(([v, n]) => `<label class="opt ${n === 0 ? "zero" : ""}"><input type="${SINGLE.has(k) ? "radio" : "checkbox"}" name="f-${k}" value="${esc(v)}" ${chosen.includes(v) ? "checked" : ""}><span>${esc(lbl[v] || v)}</span><span class="c">${n == null ? "" : n}</span></label>`).join("")
+      + (showAll ? "" : `<button class="more" type="button" data-moreopts="${k}">Show all ${vals.length}</button>`)
+      + `</div></details>`;
+  }
+  const hid = [...HIDDEN];
+  html += `<details class="facet" ${hid.length && openState.hidden ? "open" : ""} data-facet="hidden"><summary>Hidden companies${hid.length ? `<span class="on">${hid.length}</span>` : ""}</summary><div class="hidden-list">`
+    + (hid.length ? hid.sort().map(n => `<div><span>${esc(n)}</span><button type="button" data-unhide="${esc(n)}">Show again</button></div>`).join("")
+                  : `<p class="small mute" style="margin:0">None. Use “Not interested” on a card to hide a company and all its openings.</p>`)
+    + `</div></details>`;
+  $("#facets").innerHTML = html;
+}
+
+/* ---------- render ---------- */
+function activeChips(){
+  const out = [];
+  for (const [k] of FACETS[TAB]){
+    const chosen = sel(k), def = TAB === "cos" && (k === "tag" || k === "other") ? DEFAULTS["c" + k] : DEFAULTS[k];
+    if (JSON.stringify([...chosen].sort()) === JSON.stringify([...def].sort())) continue;
+    if (SINGLE.has(k)){ if (chosen[0] !== "0") out.push([k, chosen[0], (LABELS[k] || {})[chosen[0]]]); continue; }
+    chosen.forEach(v => out.push([k, v, (LABELS[k] || {})[v] || v]));
+  }
+  if (F.q) out.push(["q", "", `“${F.q}”`]);
+  $("#active").innerHTML = out.map(([k, v, l]) => `<button type="button" data-unset="${k}" data-v="${esc(v)}">${esc(l)}</button>`).join("");
+}
+function render(){
+  store.set("ftm-filters2", F);
+  computeMatches();
+  document.querySelectorAll("[role=tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === TAB)));
+  $("#sort").innerHTML = Object.entries(SORTS[TAB]).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
+  $("#sort").value = F.sort[TAB];
+  const openRows = ITEMS.filter(it => passItem(it));
+  const coRows = COS.filter(c => passCo(c));
+  $("#n-open").textContent = openRows.length; $("#n-cos").textContent = coRows.length;
+  renderSide(); activeChips();
+  const nOn = FACETS[TAB].filter(([k]) => { const c = sel(k); return SINGLE.has(k) ? c[0] !== "0" : c.length; }).length;
+  $("#f-n").textContent = nOn ? String(nOn) : "";
+  let rows, total;
+  if (TAB === "open"){ rows = sortOpen(openRows); total = ITEMS.filter(it => it.live !== "closed").length; }
+  else { rows = sortCos(coRows); total = COS.length; }
+  $("#count").innerHTML = TAB === "open" ? `<b class="num">${rows.length}</b> of <span class="num">${total}</span> openings`
+    : `<b class="num">${rows.length}</b> of <span class="num">${total}</span> companies · <span class="num">${rows.filter(c => matchesOf(c).length).length}</span> with matching openings`;
+  $("#b-done").textContent = `Show ${rows.length} ${TAB === "open" ? "openings" : "companies"}`;
+  // Group, then page through the groups in order.
+  let left = SHOWN, html = "";
+  for (const [g, items] of grouped(rows)){
+    if (left <= 0) break;
+    if (g) html += `<div class="grp"><h2>${esc(g)}</h2><span class="n">${items.length}</span></div>`;
+    html += `<div class="list">${items.slice(0, left).map(TAB === "open" ? card : coRow).join("")}</div>`;
+    left -= items.length;
+  }
+  $("#list").innerHTML = rows.length ? html : `<div class="empty">Nothing matches. Remove a filter above, or add “Probably remote”.</div>`;
+  $("#b-more").hidden = rows.length <= SHOWN;
+  const nNew = TAB === "open" ? ITEMS.filter(it => it.live !== "closed" && isNew(it) && passItem(it, null, {countingNew: true})).length : 0;
+  const nb = $("#b-new"); nb.hidden = TAB !== "open" || (!nNew && !F.newonly);
+  nb.setAttribute("aria-pressed", String(!!F.newonly));
+  nb.textContent = F.newonly ? `Showing ${nNew} new · show all` : `${nNew} new since your last visit`;
+  if (TAB === "open") renderHand(); else $("#b-hand").hidden = true;
+}
+function buildLabels(){
   const cats = [...new Set(COS.flatMap(c => c.cats || []).concat(LEADS.flatMap(l => l.cats || [])))].sort();
   LABELS.cat = Object.fromEntries(cats.map(c => [c, c]));
-  document.querySelectorAll("[data-multi]").forEach(box => {
-    const key = box.dataset.multi;
-    box.innerHTML = Object.entries(LABELS[key] || {}).map(([v, l]) => `<label class="chk"><input type="checkbox" value="${esc(v)}" ${F[key].includes(v) ? "checked" : ""}>${esc(l)}</label>`).join("");
-    box.onchange = () => { F[key] = [...box.querySelectorAll("input:checked")].map(i => i.value); SHOWN = 40; CSHOWN = 60; render(); };
-  });
-  $("#f-closed").checked = F.closed; $("#f-noflags").checked = F.noflags; $("#f-funded").checked = F.funded; $("#q").value = F.q;
+  LABELS.region = Object.fromEntries([...new Set(COS.map(c => c.region || "Not stated"))].sort((a, b) => (a === "Not stated") - (b === "Not stated") || a.localeCompare(b)).map(r => [r, r]));
+  LABELS.type = Object.fromEntries([...new Set(COS.map(c => c.type || "Not stated"))].sort((a, b) => (a === "Not stated") - (b === "Not stated") || a.localeCompare(b)).map(r => [r, r]));
+  const present = new Set(COS.flatMap(c => c.tags || []));
+  for (const t of Object.keys(LABELS.tag)) if (!present.has(t)) delete LABELS.tag[t];
+  $("#q").value = F.q;
 }
 
 /* "New" = found since your last visit (in this browser). The cut-off holds for the whole visit. */
@@ -564,13 +713,40 @@ function setBase(updated){
   if (updated) store.set("radar-seen-upto", updated);
 }
 const isNew = j => seenAt(j) > BASE;
-
 function subline(){
   const up = META.updated ? new Date(META.updated) : null;
   const t = META.tidy || {};
   $("#sub").textContent = [up ? `Updated ${up.toLocaleString([], {weekday:"short", hour:"2-digit", minute:"2-digit"})}` : "",
-    `${ITEMS.filter(it => it.live !== "closed").length} openings`, `${COS.length} companies`,
     t.stale || t.merged ? `last run closed ${t.stale || 0} stale copies and merged ${t.merged || 0} repeats` : ""].filter(Boolean).join(" · ");
+}
+
+/* ---------- hiding companies ("Not interested") ---------- */
+async function syncHidden(name, add){
+  const {tok} = gh();
+  if (!tok) return false;
+  for (let attempt = 1; attempt <= 4; attempt++){
+    const f = await api(`/contents/config/filters.json?ts=${Date.now()}`);
+    const doc = JSON.parse(unb64(f.content));
+    const list = doc.hidden_companies || [];
+    const has = list.some(n => normCo(n) === normCo(name));
+    if (add === has) return true;
+    doc.hidden_companies = add ? list.concat(name) : list.filter(n => normCo(n) !== normCo(name));
+    try {
+      await api(`/contents/config/filters.json`, {method:"PUT", body: JSON.stringify({message: `${add ? "Hide" : "Show"} company: ${name}`, content: b64(JSON.stringify(doc, null, 2) + "\n"), sha: f.sha})});
+      return true;
+    } catch(err){ if (attempt >= 4 || !/^(409|422)/.test(err.message)) throw err; await new Promise(r => setTimeout(r, 2000 * attempt)); }
+  }
+}
+async function setHidden(name, add){
+  const k = normCo(name);
+  add ? HIDDEN.add(k) : HIDDEN.delete(k);
+  const names = store.get("ftm-hidden-names", {}); if (add) names[k] = name; else delete names[k]; store.set("ftm-hidden-names", names);
+  store.set("ftm-hidden", [...HIDDEN]); render();
+  try {
+    const saved = await syncHidden(names[k] || name, add);
+    toast(add ? (saved ? `Hidden ${name} everywhere. Its jobs stop being collected from the next run.` : `Hidden ${name} in this browser. Save a GitHub token under Sources to hide it everywhere.`)
+              : `${name} is back.`);
+  } catch(e){ toast(`Hidden in this browser only: couldn't save to GitHub (${e.message.slice(0, 60)}).`, 7000); }
 }
 
 /* ---------- boards to check by hand ---------- */
@@ -676,35 +852,58 @@ function openSources(){ renderSources(); const d = $("#p-sources"); if (!d.open)
 
 
 /* ---------- events ---------- */
-$("#q").addEventListener("input", (() => { let t; return e => { clearTimeout(t); t = setTimeout(() => { F.q = e.target.value.trim(); SHOWN = 40; CSHOWN = 60; render(); }, 180); }; })());
-$("#sort").addEventListener("change", e => { F.sort = e.target.value; render(); });
-$("#age").addEventListener("change", e => { F.age = e.target.value; SHOWN = 40; render(); });
-document.querySelectorAll("[data-place]").forEach(b => b.addEventListener("click", () => {
-  const p = b.dataset.place; F.place = F.place.includes(p) ? F.place.filter(x => x !== p) : F.place.concat(p); SHOWN = 40; render(); }));
-document.querySelectorAll("[data-kind]").forEach(b => b.addEventListener("click", () => {
-  const k = b.dataset.kind; F.kind = F.kind.includes(k) ? F.kind.filter(x => x !== k) : F.kind.concat(k); SHOWN = 40; render(); }));
-$("#b-more-f").addEventListener("click", e => { const open = $("#more").hidden; $("#more").hidden = !open; e.currentTarget.setAttribute("aria-expanded", String(open)); });
-$("#f-closed").addEventListener("change", e => { F.closed = e.target.checked; render(); });
-$("#f-noflags").addEventListener("change", e => { F.noflags = e.target.checked; render(); });
-$("#f-funded").addEventListener("change", e => { F.funded = e.target.checked; render(); });
-$("#f-reset").addEventListener("click", () => { F = JSON.parse(JSON.stringify(DEFAULTS)); buildFilters(); render(); });
-$("#c-withjobs").addEventListener("change", () => { CSHOWN = 60; render(); });
+$("#q").addEventListener("input", (() => { let t; return e => { clearTimeout(t); t = setTimeout(() => { F.q = e.target.value.trim(); SHOWN = 40; render(); }, 180); }; })());
+$("#sort").addEventListener("change", e => { F.sort[TAB] = e.target.value; render(); });
+$("#groupby").addEventListener("change", e => { F.group[TAB] = e.target.value; SHOWN = 40; render(); });
+$("#facets").addEventListener("change", e => {
+  const i = e.target; if (!i.name || !i.name.startsWith("f-")) return;
+  const k = i.name.slice(2), kk = key(k);
+  if (SINGLE.has(k)) F[kk] = [i.value];
+  else F[kk] = i.checked ? F[kk].concat(i.value) : F[kk].filter(x => x !== i.value);
+  SHOWN = 40; render();
+});
+$("#facets").addEventListener("click", e => {
+  const m = e.target.closest("[data-moreopts]"); if (m){ MOREOPTS.add(m.dataset.moreopts); render(); return; }
+  const u = e.target.closest("[data-unhide]"); if (u){ const names = store.get("ftm-hidden-names", {}); setHidden(names[u.dataset.unhide] || u.dataset.unhide, false); }
+});
+$("#facets").addEventListener("toggle", e => {
+  const d = e.target.closest("details.facet"); if (!d) return;
+  const s = store.get("ftm-facets-open", {place:1, kind:1, age:1, tag:1, cat:1}); s[d.dataset.facet] = d.open ? 1 : 0; store.set("ftm-facets-open", s);
+}, true);
+$("#active").addEventListener("click", e => {
+  const b = e.target.closest("[data-unset]"); if (!b) return;
+  const k = b.dataset.unset, v = b.dataset.v;
+  if (k === "q"){ F.q = ""; $("#q").value = ""; }
+  else if (SINGLE.has(k)) F[key(k)] = ["0"];
+  else F[key(k)] = F[key(k)].filter(x => x !== v);
+  render();
+});
+$("#f-reset").addEventListener("click", () => {
+  const keep = {sort: F.sort, group: F.group};
+  F = Object.assign(JSON.parse(JSON.stringify(DEFAULTS)), keep); $("#q").value = ""; SHOWN = 40; render();
+});
 $("#b-more").addEventListener("click", () => { SHOWN += 40; render(); });
-$("#c-more").addEventListener("click", () => { CSHOWN += 60; render(); });
 $("#b-new").addEventListener("click", () => { F.newonly = !F.newonly; SHOWN = 40; render(); });
-document.querySelectorAll("[role=tab]").forEach(b => b.addEventListener("click", () => { TAB = b.dataset.tab; store.set("ftm-tab", TAB); history.replaceState(null, "", TAB === "cos" ? "#companies" : "#"); render(); }));
+document.querySelectorAll("[role=tab]").forEach(b => b.addEventListener("click", () => { TAB = b.dataset.tab; store.set("ftm-tab", TAB); history.replaceState(null, "", TAB === "cos" ? "#companies" : "#"); SHOWN = 40; render(); }));
 $(".tabbar").addEventListener("keydown", e => {
   if (!["ArrowLeft","ArrowRight"].includes(e.key)) return;
   TAB = TAB === "open" ? "cos" : "open"; store.set("ftm-tab", TAB); render(); $(`[data-tab=${TAB}]`).focus();
 });
 $("#list").addEventListener("click", e => {
-  const b = e.target.closest("[data-act=why]"); if (!b) return;
-  const k = b.closest(".job").dataset.key; OPEN.has(k) ? OPEN.delete(k) : OPEN.add(k); render();
+  const h = e.target.closest("[data-hide]"); if (h){ setHidden(h.dataset.hide, true); return; }
+  const b = e.target.closest("[data-act=why]");
+  if (b){ const k = b.closest(".job").dataset.key; OPEN.has(k) ? OPEN.delete(k) : OPEN.add(k); render(); return; }
+  const c = e.target.closest("[data-co]");
+  if (c){ const n = c.dataset.co; COPEN.has(n) ? COPEN.delete(n) : COPEN.add(n); render(); }
 });
-$("#c-list").addEventListener("click", e => {
-  const b = e.target.closest("[data-co]"); if (!b) return;
-  const n = b.dataset.co; COPEN.has(n) ? COPEN.delete(n) : COPEN.add(n); render();
-});
+function sideOpen(open){
+  $("#side").classList.toggle("open", open); $("#scrim").hidden = !open; $("#b-filters").setAttribute("aria-expanded", String(open));
+  document.body.style.overflow = open ? "hidden" : "";
+}
+$("#b-filters").addEventListener("click", () => sideOpen(true));
+$("#scrim").addEventListener("click", () => sideOpen(false));
+$("#b-done").addEventListener("click", () => sideOpen(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#side").classList.contains("open")) sideOpen(false); });
 document.querySelectorAll("dialog.sheet").forEach(d => d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); }));
 $("#b-hand").addEventListener("click", () => { renderHand(); $("#d-hand").showModal(); });
 $("#b-refresh").addEventListener("click", refresh);
@@ -736,9 +935,11 @@ async function load(bust){
     COS = cr.ok ? ((await cr.json()).companies || []) : [];
     setBase(jd.updated);
   } catch(e){ $("#sub").textContent = "No data yet. The first run hasn't finished: start it with Refresh now, or from GitHub Actions."; return; }
+  // Companies hidden on any device (saved in the repo) are hidden here too.
+  for (const n of META.hidden || []) HIDDEN.add(normCo(n));
   CO_BY = new Map(COS.map(c => [normCo(c.n), c]));
   ITEMS = JOBS.map(fromJob).concat(LEADS.filter(l => l.type === "gig").map(fromLead));
-  buildFilters(); subline(); render();
+  buildLabels(); subline(); render();
   if ($("#p-sources").open) renderSources();
 }
 $("#t-repo").value = gh().repo;
