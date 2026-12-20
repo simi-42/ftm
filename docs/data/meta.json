@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-20T08:15:59+00:00",
- "duration_s": 120,
+ "updated": "2026-12-20T08:31:43+00:00",
+ "duration_s": 92,
  "full": false,
  "counts": {
-  "open": 4610,
+  "open": 4609,
   "new_today": 4,
   "hu_yes": 126,
   "alerts": 0,
-  "closed_recent": 1983
+  "closed_recent": 1984
  },
  "sources": [
   {
@@ -2149,8 +2149,9 @@
   }
  },
  "tidy": {
-  "merged": 176,
-  "stale": 4,
-  "nameless": 36
- }
+  "merged": 30,
+  "stale": 2,
+  "nameless": 3
+ },
+ "hidden": []
 }
