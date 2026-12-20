@@ -232,7 +232,7 @@
    "origin": "Grassroots & Grace",
    "enabled": false,
    "search": false,
-   "note": "API v1 retired (410); v2 needs an approved app name",
+   "note": "API v1 retired (410); v2 needs an approved app name. Its RSS is read in the Gigs tab instead.",
    "impact": true,
    "direct": "https://reliefweb.int/jobs?search=product%20designer"
   },

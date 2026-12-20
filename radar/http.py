@@ -11,7 +11,7 @@ import zlib
 from urllib.parse import urlparse
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) "
-      "Chrome/128.0 Safari/537.36 job-radar/1.0 (personal job tracker)")
+      "Chrome/128.0 Safari/537.36 ftm-radar/1.0 (personal opportunity tracker)")
 
 _lock = threading.Lock()
 _host_sem = {}

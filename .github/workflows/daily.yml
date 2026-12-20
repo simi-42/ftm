@@ -67,14 +67,12 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          CV_TEXT: ${{ secrets.CV_TEXT }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python -m radar.run ${{ inputs.full && '--full' || '' }}
       - name: Save results
         run: |
-          git config user.name "job-radar"
-          git config user.email "job-radar@users.noreply.github.com"
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
           git add docs/data data
           git diff --cached --quiet || git commit -q -m "Radar run $(date -u +%F)"
           # If another run saved results meanwhile, keep this (newer) run's files
