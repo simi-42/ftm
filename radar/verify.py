@@ -13,7 +13,9 @@ CLOSED = re.compile(
     r"no longer accepting applications|no longer available|position has been filled|job has expired|this job (?:has )?(?:been )?closed|"
     r"position is closed|posting (?:has )?closed|applications? (?:are|is) (?:now )?closed|job not found|vacancy has been filled|"
     r"this job is no longer|role has been filled|nicht mehr verfügbar|stelle ist (?:bereits )?besetzt|job you are looking for (?:is|was) not found|"
-    r"this posting is no longer|page you(?:'re| are) looking for (?:doesn't|does not) exist", re.I)
+    r"this posting is no longer|page you(?:'re| are) looking for (?:doesn't|does not) exist|"
+    r"(?:job|position|vacancy|role|posting) is (?:now )?closed|(?:job|vacancy|position|posting) (?:has )?expired|deadline (?:has )?passed|"
+    r"no longer open|closed for applications|not accepting applications", re.I)
 
 _NOISE_BLOCK = re.compile(r"<(script|style|noscript|svg|nav|header|footer|aside|template)\b[^>]*>.*?</\1>", re.I | re.S)
 _MAIN_BLOCK = re.compile(r"<(main|article)\b[^>]*>(.*?)</\1>", re.I | re.S)

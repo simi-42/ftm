@@ -72,7 +72,7 @@ def clean_title(t):
 _BAD_COMPANY = re.compile(
     r"^(?:[🌍🌎🌏📍🏢💼🌐\U0001F1E6-\U0001F1FF]|"
     r"(?:unknown|multiple|multiple locations|various locations|location not specified|not specified|n/a|"
-    r"posted:?|job not on linkedin|estimated|\.\.\.\s*and many more|"
+    r"posted:?|job not on linkedin|estimated|\.\.\.\s*and many more|job is closed|position closed|expired|apply now|apply|"
     r"remote|hybrid|on[- ]?site|in[- ]?office|worldwide|anywhere|full[- ]?time|part[- ]?time|contract|freelance|"
     r"greenhouse|lever|ashby|teamtailor|workable|personio|recruitee|smartrecruiters|workday|bamboohr|breezy|pinpoint|"
     r"(?:senior |sr\.? |lead |staff |principal |junior |mid |entry[- ]?level & junior )?"

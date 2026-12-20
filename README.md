@@ -4,12 +4,28 @@ A personal opportunity board for product design work: jobs, freelance gigs, fund
 
 It runs twice a day (05:17 and 17:17 Budapest time) on GitHub Actions, which is free for public repositories. Nothing is scored and no AI is used: every list is sorted by date, and you judge each lead on its own page. The site is a single page on GitHub Pages, hidden from search engines (`noindex`).
 
-## The four tabs
+## The page
 
-- **Jobs**: design roles from company boards, job boards and search, labelled "From Hungary: yes / maybe / no".
-- **Gigs**: freelance, contract and part-time work. ReliefWeb (NGO and UN consultancies), Design Gigs for Good, EU public tenders for website and graphic design (TED), plus contract and part-time roles from the job list.
-- **Funding news**: who just raised money in the Follow the Money categories. One Google News search per category, startup news feeds (EU-Startups, Tech.eu, Sifted, Silicon Canals, ESG Today, Green Queen) and Hungarian business feeds (BBJ, Portfolio.hu). Stories that name a company or funder you follow are labelled.
-- **Companies**: every followed company, with its categories, region, what it does, last known funding and how many design jobs it has open now.
+Search, sort and filters sit at the top and apply to both views:
+
+- **Where**: Hungary, Fully remote, Probably remote (remote, but the country is limited or not stated), Elsewhere. Hungary and Fully remote are on by default.
+- **Kind**: Jobs and Gigs (freelance, contract, part-time and EU tenders) in one list; turn either off.
+- **Sort**: newest first, or most relevant (closest to a senior, UX-focused product designer role; used only for ordering, never shown).
+- **More filters**: company lists (Follow the Money, impact, top EU, Hungarian…), categories, workplace, employment type, seniority, role, source, recently funded companies.
+
+Two tabs:
+
+- **Openings**: jobs from company boards, job boards and search, plus gigs from ReliefWeb, Design Gigs for Good and EU tenders (TED).
+- **Companies**: every followed company with what it does, its funding news and its openings that match your filters (click to list them). Funding news feeds this list: a story about a followed company is attached and marks it "Recently funded" for 90 days; a newly funded company that isn't followed yet is added as "Found in funding news".
+
+## Checks on every run
+
+Before publishing, each run:
+
+1. Opens board and search listings on their real page and apply form, and re-reads the place rules on the full text ("US remote only", "must be based in Germany", apply-form residency questions).
+2. Closes a board or search copy when the company's own job board was read fine that run and no longer lists it, or when the page says the job is closed.
+3. Merges repeats: the same company with the same title (other regions, other boards) becomes one card listing every source.
+4. Drops board and search listings that still have no company name after the page check.
 
 ## Where jobs come from
 
