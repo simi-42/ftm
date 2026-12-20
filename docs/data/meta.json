@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-20T05:00:02+00:00",
- "duration_s": 348,
+ "updated": "2026-12-20T07:52:16+00:00",
+ "duration_s": 160,
  "full": false,
  "counts": {
-  "open": 4821,
-  "new_today": 13,
+  "open": 4822,
+  "new_today": 14,
   "hu_yes": 132,
   "alerts": 0,
-  "closed_recent": 1984
+  "closed_recent": 1983
  },
  "sources": [
   {
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 31,
+   "count": 30,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 12,
+   "count": 13,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 10,
+   "count": 8,
    "error": null,
    "note": null,
    "impact": false,
@@ -399,7 +399,7 @@
    "ok": null,
    "count": 0,
    "error": null,
-   "note": "API v1 retired (410); v2 needs an approved app name",
+   "note": "API v1 retired (410); v2 needs an approved app name. Its RSS is read in the Gigs tab instead.",
    "impact": true,
    "direct": "https://reliefweb.int/jobs?search=product%20designer",
    "closed": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2147 pages, 8 design, 8 opened"
+   "via": "sitemap: 2090 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -883,7 +883,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 2,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": true,
@@ -1404,15 +1404,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: URLError https://www.hacesfalta.org/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://www.hacesfalta.org/",
    "closed": false,
-   "why": "error",
-   "via": null
+   "why": "no_match",
+   "via": "js:page"
   },
   {
    "id": "nachhaltigejobs",
@@ -1747,7 +1747,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 8,
+   "count": 6,
    "error": null,
    "note": null,
    "impact": false,
@@ -1940,17 +1940,82 @@
    "gem": 40
   },
   "covered_boards": 70067,
-  "skipped_boards": 217,
+  "skipped_boards": 219,
   "on": true
  },
  "boards": {
-  "tracked": 262,
-  "ok": 247,
+  "tracked": 271,
+  "ok": 219,
   "failed": [
+   {
+    "key": "workable:trustrace",
+    "company": "TrusTrace",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/trustrace?details=true"
+   },
+   {
+    "key": "workable:teemill",
+    "company": "Teemill",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/teemill?details=true"
+   },
+   {
+    "key": "workable:andwider",
+    "company": "&Wider",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/andwider?details=true"
+   },
+   {
+    "key": "workable:circularise",
+    "company": "Circularise",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/circularise?details=true"
+   },
+   {
+    "key": "workable:provenance",
+    "company": "Provenance",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/provenance?details=true"
+   },
+   {
+    "key": "workable:meridia",
+    "company": "Meridia",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/meridia?details=true"
+   },
+   {
+    "key": "workable:material-exchange",
+    "company": "Material Exchange",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/material-exchange?details=true"
+   },
+   {
+    "key": "workable:munch",
+    "company": "Munch",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/munch?details=true"
+   },
+   {
+    "key": "workable:saveyourwardrobe",
+    "company": "Save Your Wardrobe",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/saveyourwardrobe?details=true"
+   },
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
     "company": "Vinted",
     "error": "FetchError: 403 Forbidden https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web"
+   },
+   {
+    "key": "workable:sojo",
+    "company": "Sojo",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/sojo?details=true"
+   },
+   {
+    "key": "workable:seam",
+    "company": "The Seam",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/seam?details=true"
+   },
+   {
+    "key": "workable:flyp",
+    "company": "Flyp",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/flyp?details=true"
+   },
+   {
+    "key": "workable:loop",
+    "company": "Loop",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/loop?details=true"
    },
    {
     "key": "generic:https://zerowasteeurope.eu/join-us/donate/",
@@ -1993,9 +2058,24 @@
     "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/grammarly/jobs"
    },
    {
-    "key": "generic:https://whimsical.com/company/careers",
-    "company": "Whimsical",
-    "error": "FetchError: 403 Forbidden https://whimsical.com/company/careers"
+    "key": "workable:element",
+    "company": "Element",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/element?details=true"
+   },
+   {
+    "key": "workable:cal",
+    "company": "Cal.com",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/cal?details=true"
+   },
+   {
+    "key": "workable:canva",
+    "company": "Canva",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/canva?details=true"
+   },
+   {
+    "key": "workable:personio",
+    "company": "Personio",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/personio?details=true"
    },
    {
     "key": "recruitee:livestorm",
@@ -2013,33 +2093,274 @@
     "error": "FetchError: 403 Forbidden https://careers-analytics.recruitee.com/api/offers/"
    },
    {
+    "key": "workable:picnic",
+    "company": "Picnic",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/picnic?details=true"
+   },
+   {
     "key": "teamtailor:tt",
     "company": "Oda",
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
    },
    {
+    "key": "workable:manomano",
+    "company": "ManoMano",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/manomano?details=true"
+   },
+   {
+    "key": "workable:bloomandwild",
+    "company": "Bloom & Wild",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/bloomandwild?details=true"
+   },
+   {
+    "key": "workable:memrise",
+    "company": "Memrise",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/memrise?details=true"
+   },
+   {
     "key": "generic:https://jobs.lifesum.com/",
     "company": "Lifesum",
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
+   },
+   {
+    "key": "workable:the-freedom-fund",
+    "company": "The Freedom Fund",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/the-freedom-fund?details=true"
+   },
+   {
+    "key": "workable:trybe-2",
+    "company": "Trybe",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/trybe-2?details=true"
+   },
+   {
+    "key": "workable:epignosis",
+    "company": "Epignosis",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/epignosis?details=true"
+   },
+   {
+    "key": "workable:valis",
+    "company": "Valis",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/valis?details=true"
+   },
+   {
+    "key": "workable:critical-manufacturing",
+    "company": "Critical Manufacturing",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/critical-manufacturing?details=true"
+   },
+   {
+    "key": "workable:raydar",
+    "company": "Raydar",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/raydar?details=true"
+   },
+   {
+    "key": "workable:multiplicaa",
+    "company": "Multiplicaa",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/multiplicaa?details=true"
+   },
+   {
+    "key": "workable:friends-from-the-city",
+    "company": "Friends From The City",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/friends-from-the-city?details=true"
+   },
+   {
+    "key": "workable:stride-health-1",
+    "company": "Stride Health",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/stride-health-1?details=true"
+   },
+   {
+    "key": "workable:mindwave-1",
+    "company": "MindWave",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/mindwave-1?details=true"
+   },
+   {
+    "key": "workable:amplus",
+    "company": "AMPLUS Technologies",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/amplus?details=true"
+   },
+   {
+    "key": "workable:quantumloopai",
+    "company": "QuantumLoopAI",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/quantumloopai?details=true"
+   },
+   {
+    "key": "workable:little-journey",
+    "company": "Little Journey",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/little-journey?details=true"
+   },
+   {
+    "key": "workable:propeller",
+    "company": "Propeller",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/propeller?details=true"
+   },
+   {
+    "key": "workable:biglight",
+    "company": "Biglight",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/biglight?details=true"
+   },
+   {
+    "key": "workable:vaesconsultancy",
+    "company": "Vaes Consultancy",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/vaesconsultancy?details=true"
+   },
+   {
+    "key": "workable:titanom-technologies",
+    "company": "Titanom Technologies",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/titanom-technologies?details=true"
    }
   ],
   "discovered": 97
  },
  "companies": {
-  "total": 480,
-  "with_board": 391
+  "total": 529,
+  "with_board": 402
  },
  "search": {
   "provider": "serper",
-  "queries": 57,
-  "results": 253,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 35,
+  "jobs": 0,
   "errors": 0
  },
- "llm": {
-  "on": false,
-  "scored": 0,
-  "tokens": 0
+ "leads": {
+  "funding": 15,
+  "gigs": 30,
+  "sources": {
+   "Google News (en): Supply-chain transparency": {
+    "ok": true,
+    "count": 2,
+    "error": null
+   },
+   "Google News (en): Worker rights": {
+    "ok": true,
+    "count": 0,
+    "error": null
+   },
+   "Google News (en): Fashion & textiles": {
+    "ok": true,
+    "count": 4,
+    "error": null
+   },
+   "Google News (en): Fair trade & sourcing": {
+    "ok": true,
+    "count": 0,
+    "error": null
+   },
+   "Google News (en): Repair, resale & rental": {
+    "ok": true,
+    "count": 5,
+    "error": null
+   },
+   "Google News (en): Recycling & waste": {
+    "ok": true,
+    "count": 8,
+    "error": null
+   },
+   "Google News (en): Digital minimalism": {
+    "ok": true,
+    "count": 6,
+    "error": null
+   },
+   "Google News (en): Mobility": {
+    "ok": true,
+    "count": 4,
+    "error": null
+   },
+   "Google News (en): NGO & civic platforms": {
+    "ok": true,
+    "count": 12,
+    "error": null
+   },
+   "Google News (en): Food & alt protein": {
+    "ok": true,
+    "count": 3,
+    "error": null
+   },
+   "Google News (en): Climate & nature": {
+    "ok": true,
+    "count": 22,
+    "error": null
+   },
+   "Google News (en): Impact & social": {
+    "ok": true,
+    "count": 1,
+    "error": null
+   },
+   "Google News (en): (Hungarian OR Budapest) startup (raises ": {
+    "ok": true,
+    "count": 5,
+    "error": null
+   },
+   "Google News (en): (CEE OR \"Central Europe\" OR Poland OR Cz": {
+    "ok": true,
+    "count": 7,
+    "error": null
+   },
+   "Google News (hu): startup (befektetés OR tőkebevonás OR mi": {
+    "ok": true,
+    "count": 37,
+    "error": null
+   },
+   "Google News (hu): Climate & nature": {
+    "ok": true,
+    "count": 4,
+    "error": null
+   },
+   "EU-Startups funding": {
+    "ok": true,
+    "count": 10,
+    "error": null
+   },
+   "Tech.eu": {
+    "ok": true,
+    "count": 20,
+    "error": null
+   },
+   "Sifted": {
+    "ok": true,
+    "count": 24,
+    "error": null
+   },
+   "Silicon Canals": {
+    "ok": true,
+    "count": 10,
+    "error": null
+   },
+   "ESG Today": {
+    "ok": true,
+    "count": 10,
+    "error": null
+   },
+   "Green Queen": {
+    "ok": true,
+    "count": 20,
+    "error": null
+   },
+   "BBJ": {
+    "ok": true,
+    "count": 10,
+    "error": null
+   },
+   "Portfolio.hu": {
+    "ok": true,
+    "count": 20,
+    "error": null
+   },
+   "ReliefWeb": {
+    "ok": false,
+    "count": 0,
+    "error": "ParseError: no element found: line 1, column 0"
+   },
+   "Design Gigs for Good": {
+    "ok": true,
+    "count": 20,
+    "error": null
+   },
+   "EU tenders (TED)": {
+    "ok": true,
+    "count": 11,
+    "error": null
+   }
+  }
  }
 }

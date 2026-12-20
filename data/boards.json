@@ -2399,6 +2399,251 @@
    "board": "oracle:ejst.fa.em3.oraclecloud.com|CX_1",
    "method": "hint",
    "checked": "2026-11-25"
+  },
+  "Impactt": {
+   "board": "bamboohr:impactt",
+   "method": "page",
+   "checked": "2026-12-20"
+  },
+  "The Freedom Fund": {
+   "board": "workable:the-freedom-fund",
+   "method": "probe",
+   "checked": "2026-12-20"
+  },
+  "Arrive Recommerce": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "TexCycle": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Mended": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Mill": {
+   "board": "greenhouse:Mill",
+   "method": "page",
+   "checked": "2026-12-20"
+  },
+  "MannyAI": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Közjóért és Közbizalomért Egyesület": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "WOVO (Labor Solutions)": {
+   "board": "generic:https://www.laborsolutions.tech/join-our-team",
+   "method": "careers page",
+   "checked": "2026-12-20"
+  },
+  "Global Textile Scheme": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Fashion Producer Collective": {
+   "board": "generic:https://www.laudesfoundation.org/who-we-are/people-and-careers/",
+   "method": "careers page",
+   "checked": "2026-12-20"
+  },
+  "Lendis": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Cress": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "VNYX": {
+   "board": "generic:https://www.eu-startups.com/startup-jobs/",
+   "method": "careers page",
+   "checked": "2026-12-20"
+  },
+  "Erion Textiles": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "WattsON": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Fairtrade Czech Republic & Slovakia": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Work for Impact": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Solidar Suisse": {
+   "board": "generic:https://solidar.ch/de/ueber-uns/jobs/",
+   "method": "careers page",
+   "checked": "2026-12-20"
+  },
+  "Nox Mobility": {
+   "board": "generic:https://www.arbeitnow.com/jobs/companies/nox-mobility",
+   "method": "careers page",
+   "checked": "2026-12-20"
+  },
+  "VIR Zrt.": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Zerow": {
+   "board": "generic:https://www.vestbee.com/careers",
+   "method": "careers page",
+   "checked": "2026-12-20"
+  },
+  "Meterise": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Carbon Controlling (OurOffset)": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "scoutlabs (Smapp Labs)": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Illuminem": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "FeketeLáb": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Smart Charging Kft.": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Proofminder": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Soler (iOkos)": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Futurenergy (Smart Energy Vision)": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "MTVSZ (Friends of the Earth Hungary)": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Sharee": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Smart Monitoring": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "EV.analytica (EV.app)": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "MOL Limo": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Magyar Élelmiszerbank Egyesület": {
+   "board": "generic:https://www.elelmiszerbank.hu/karrier/",
+   "method": "careers page",
+   "checked": "2026-12-20"
+  },
+  "Wenerate": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Green Brother": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "MET Group": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Carbon.Crane": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "MyBusDirect": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Vibrocomp": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Green Cloud": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "NECS Environmental Consulting": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "CleenUp": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "denkstatt Hungary": {
+   "board": "generic:https://www.ey.com/hu_hu/careers",
+   "method": "careers page",
+   "checked": "2026-12-20"
+  },
+  "Candam Technologies": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
+  },
+  "Compocity": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-20"
   }
  },
  "discovered": {
@@ -2462,7 +2707,7 @@
    "company": "Trybe",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-11-25",
    "last_ok": "2026-12-20"
@@ -2489,7 +2734,7 @@
    "company": "Epignosis",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-11-25",
    "last_ok": "2026-12-20"
@@ -2507,7 +2752,7 @@
    "company": "Valis",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-11-25",
    "last_ok": "2026-12-20"
@@ -2555,7 +2800,7 @@
    "company": "Critical Manufacturing",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "criticalmanufacturing.com",
@@ -2574,7 +2819,7 @@
    "company": "Raydar",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-11-25",
    "last_ok": "2026-12-20"
@@ -2704,7 +2949,7 @@
    "company": "Multiplicaa",
    "origin": "via UX Jobs",
    "added": "2026-11-27",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-11-27",
    "last_ok": "2026-12-20"
@@ -2732,7 +2977,7 @@
    "company": "Friends From The City",
    "origin": "search",
    "added": "2026-11-29",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-11-29",
    "last_ok": "2026-12-20"
@@ -2813,7 +3058,7 @@
    "company": "Stride Health",
    "origin": "via Hidden Jobs",
    "added": "2026-12-02",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-02",
    "last_ok": "2026-12-20"
@@ -2830,7 +3075,7 @@
    "company": "MindWave",
    "origin": "via Hidden Jobs",
    "added": "2026-12-03",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-03",
    "last_ok": "2026-12-20"
@@ -2905,7 +3150,7 @@
    "company": "AMPLUS Technologies",
    "origin": "via Hidden Jobs",
    "added": "2026-12-04",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-04",
    "last_ok": "2026-12-20"
@@ -2914,7 +3159,7 @@
    "company": "QuantumLoopAI",
    "origin": "via Hidden Jobs",
    "added": "2026-12-04",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-04",
    "last_ok": "2026-12-20"
@@ -2923,7 +3168,7 @@
    "company": "Little Journey",
    "origin": "search",
    "added": "2026-12-05",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-05",
    "last_ok": "2026-12-20"
@@ -2986,7 +3231,7 @@
    "company": "Propeller",
    "origin": "via UX Jobs",
    "added": "2026-12-07",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-07",
    "last_ok": "2026-12-20"
@@ -3053,7 +3298,7 @@
    "company": "Biglight",
    "origin": "via Hidden Jobs",
    "added": "2026-12-11",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-11",
    "last_ok": "2026-12-20"
@@ -3257,7 +3502,7 @@
    "company": "Vaes Consultancy",
    "origin": "via UX Jobs",
    "added": "2026-12-16",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-16",
    "last_ok": "2026-12-20"
@@ -3266,7 +3511,7 @@
    "company": "Titanom Technologies",
    "origin": "via Hidden Jobs",
    "added": "2026-12-17",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-17",
    "last_ok": "2026-12-20"
