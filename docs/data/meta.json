@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-19T16:54:21+00:00",
- "duration_s": 178,
+ "updated": "2026-12-20T05:00:02+00:00",
+ "duration_s": 348,
  "full": false,
  "counts": {
-  "open": 4864,
-  "new_today": 72,
-  "hu_yes": 139,
+  "open": 4821,
+  "new_today": 13,
+  "hu_yes": 132,
   "alerts": 0,
-  "closed_recent": 2113
+  "closed_recent": 1984
  },
  "sources": [
   {
@@ -253,7 +253,7 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 2,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 13,
+   "count": 12,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 9,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 171,
+   "count": 170,
    "error": null,
    "note": null,
    "impact": true,
@@ -727,8 +727,8 @@
    "impact": true,
    "direct": "https://veganjobs.com/remote-vegan-jobs/",
    "closed": false,
-   "why": "no_match",
-   "via": "feed"
+   "why": "blocked",
+   "via": "page"
   },
   {
    "id": "4dayweek",
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 38,
+   "count": 39,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2212 pages, 8 design, 8 opened"
+   "via": "sitemap: 2147 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -864,15 +864,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 403 Forbidden https://pcdn.global/",
    "note": null,
    "impact": true,
    "direct": "https://pcdn.global/",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "impactpool",
@@ -990,15 +990,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 403 Forbidden https://climate.jobs/",
    "note": null,
    "impact": true,
    "direct": "https://climate.jobs/",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "conservationcareers",
@@ -1062,15 +1062,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 403 Forbidden https://nextbillion.net/jobs/",
    "note": null,
    "impact": true,
    "direct": "https://nextbillion.net/jobs/",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "impactinvestingcareers",
@@ -1340,7 +1340,7 @@
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8662 pages, 27 design, 27 opened"
+   "via": "sitemap: 8684 pages, 27 design, 27 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1404,15 +1404,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: URLError https://www.hacesfalta.org/",
    "note": null,
    "impact": true,
    "direct": "https://www.hacesfalta.org/",
    "closed": false,
-   "why": "no_match",
-   "via": "js:page"
+   "why": "error",
+   "via": null
   },
   {
    "id": "nachhaltigejobs",
@@ -1494,15 +1494,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 403 Forbidden https://greenjobs.net/",
    "note": null,
    "impact": true,
    "direct": "https://greenjobs.net/",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "impactopportunity",
@@ -1945,7 +1945,7 @@
  },
  "boards": {
   "tracked": 262,
-  "ok": 255,
+  "ok": 247,
   "failed": [
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
@@ -1953,9 +1953,34 @@
     "error": "FetchError: 403 Forbidden https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web"
    },
    {
+    "key": "generic:https://zerowasteeurope.eu/join-us/donate/",
+    "company": "Zero Waste Europe",
+    "error": "FetchError: 403 Forbidden https://zerowasteeurope.eu/join-us/donate/"
+   },
+   {
+    "key": "generic:https://niok.hu/karrier/",
+    "company": "NIOK",
+    "error": "FetchError: 403 Forbidden https://niok.hu/karrier/"
+   },
+   {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/orbisk/jobs"
+   },
+   {
+    "key": "generic:https://cascale.org/about-us/careers/",
+    "company": "Better Buying Institute",
+    "error": "FetchError: RemoteDisconnected https://cascale.org/about-us/careers/"
+   },
+   {
+    "key": "generic:https://wwf.hu/karrier/",
+    "company": "WWF Hungary",
+    "error": "FetchError: 403 Forbidden https://wwf.hu/karrier/"
+   },
+   {
+    "key": "generic:https://ultinous.com/careers/",
+    "company": "Ultinous",
+    "error": "FetchError: 403 Forbidden https://ultinous.com/careers/"
    },
    {
     "key": "ashby:toggl",
@@ -1966,6 +1991,16 @@
     "key": "greenhouse:grammarly",
     "company": "Grammarly",
     "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/grammarly/jobs"
+   },
+   {
+    "key": "generic:https://whimsical.com/company/careers",
+    "company": "Whimsical",
+    "error": "FetchError: 403 Forbidden https://whimsical.com/company/careers"
+   },
+   {
+    "key": "recruitee:livestorm",
+    "company": "Livestorm",
+    "error": "FetchError: 404 Not Found https://livestorm.recruitee.com/api/offers/"
    },
    {
     "key": "ashby:sana-roles",
@@ -1996,10 +2031,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 57,
+  "results": 253,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 35,
   "errors": 0
  },
  "llm": {
