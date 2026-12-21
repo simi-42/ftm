@@ -2903,7 +2903,7 @@
    "company": "alpaca research",
    "origin": "via Hidden Jobs",
    "added": "2026-11-26",
-   "fails": 14,
+   "fails": 15,
    "tags": [],
    "site_checked": "2026-11-26"
   },
@@ -2986,7 +2986,7 @@
    "company": "Hybrid",
    "origin": "via UX Jobs",
    "added": "2026-11-29",
-   "fails": 11,
+   "fails": 12,
    "tags": [],
    "site_checked": "2026-11-29"
   },
@@ -3049,7 +3049,7 @@
    "company": "Finom",
    "origin": "via Hidden Jobs",
    "added": "2026-12-02",
-   "fails": 11,
+   "fails": 12,
    "tags": [],
    "site_checked": "2026-12-02",
    "site": "finom.co"
@@ -3067,7 +3067,7 @@
    "company": "Larkin Lane Films Budapest Kft.",
    "origin": "via Hidden Jobs",
    "added": "2026-12-02",
-   "fails": 11,
+   "fails": 12,
    "tags": [],
    "site_checked": "2026-12-02"
   },
@@ -3084,7 +3084,7 @@
    "company": "Skdse",
    "origin": "via Hidden Jobs",
    "added": "2026-12-03",
-   "fails": 11,
+   "fails": 12,
    "tags": [],
    "site_checked": "2026-12-03"
   },
@@ -3186,7 +3186,7 @@
    "company": "Mastodon",
    "origin": "via Digital Rights Community",
    "added": "2026-12-06",
-   "fails": 9,
+   "fails": 10,
    "tags": [
     "impact"
    ],
@@ -3205,7 +3205,7 @@
    "company": "Alpaca",
    "origin": "search",
    "added": "2026-12-07",
-   "fails": 9,
+   "fails": 10,
    "tags": [],
    "site_checked": "2026-12-07"
   },
@@ -3415,7 +3415,7 @@
    "company": "Sahaj Software",
    "origin": "via Hidden Jobs",
    "added": "2026-12-13",
-   "fails": 7,
+   "fails": 8,
    "tags": [],
    "site_checked": "2026-12-13",
    "site": "sahaj.ai"
@@ -3602,6 +3602,15 @@
   },
   "workable:arcsen": {
    "company": "Arcsen",
+   "origin": "via UX Jobs",
+   "added": "2026-12-21",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-21",
+   "last_ok": "2026-12-21"
+  },
+  "workday:bayer|wd103|Bayer_External_Career_Site": {
+   "company": "Bayer",
    "origin": "via UX Jobs",
    "added": "2026-12-21",
    "fails": 0,

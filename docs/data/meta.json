@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-21T05:21:04+00:00",
- "duration_s": 402,
+ "updated": "2026-12-21T17:05:12+00:00",
+ "duration_s": 331,
  "full": true,
  "counts": {
-  "open": 4473,
-  "new_today": 4,
-  "hu_yes": 124,
+  "open": 4524,
+  "new_today": 64,
+  "hu_yes": 127,
   "alerts": 0,
-  "closed_recent": 1991
+  "closed_recent": 2006
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 294,
+   "count": 302,
    "error": null,
    "note": null,
    "impact": false,
@@ -253,7 +253,7 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 1,
+   "count": 2,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 29,
+   "count": 26,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 13,
+   "count": 14,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 7,
+   "count": 5,
    "error": null,
    "note": null,
    "impact": false,
@@ -487,7 +487,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 18,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": true,
@@ -577,7 +577,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 26,
+   "count": 28,
    "error": null,
    "note": "Moved to talent.seedcamp.com",
    "impact": false,
@@ -613,7 +613,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 22,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": false,
@@ -649,7 +649,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 3,
+   "count": 4,
    "error": null,
    "note": null,
    "impact": true,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 167,
+   "count": 169,
    "error": null,
    "note": null,
    "impact": true,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 1999 pages, 8 design, 8 opened"
+   "via": "sitemap: 2028 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -883,7 +883,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 2,
    "error": null,
    "note": null,
    "impact": true,
@@ -1231,7 +1231,7 @@
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "no_match",
+   "why": "unclear",
    "via": "feed"
   },
   {
@@ -1902,40 +1902,40 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-20T14:30:02.169392+00:00",
+  "generated_at": "2026-12-21T14:30:02.081861+00:00",
   "ok": true,
   "read": "2026-12-21",
-  "jobs": 5513,
-  "rows": 69510,
-  "seconds": 38,
+  "jobs": 5581,
+  "rows": 71137,
+  "seconds": 36,
   "sources": [
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "eures": 625,
-   "workday": 546,
-   "builtin": 526,
-   "ashby": 523,
+   "eures": 638,
+   "workday": 555,
+   "builtin": 531,
+   "ashby": 527,
    "smartrecruiters": 422,
-   "successfactors": 350,
-   "greenhouse": 312,
+   "successfactors": 348,
+   "greenhouse": 315,
    "teamtailor": 256,
-   "workable": 236,
+   "workable": 238,
    "oracle": 177,
-   "wellfound": 140,
+   "wellfound": 145,
    "zoho_recruit": 109,
+   "phenom": 101,
    "lever": 100,
-   "phenom": 100,
-   "recruitee": 93,
-   "personio": 84,
-   "bamboohr": 84,
-   "breezy": 73,
+   "recruitee": 95,
+   "bamboohr": 85,
+   "personio": 81,
+   "breezy": 72,
    "manatal": 63,
    "eightfold": 58,
    "jazzhr": 49,
    "join_com": 47,
-   "pinpoint": 43,
+   "pinpoint": 44,
    "avature": 40,
    "gem": 40
   },
@@ -1944,58 +1944,18 @@
   "on": true
  },
  "boards": {
-  "tracked": 291,
-  "ok": 265,
+  "tracked": 292,
+  "ok": 274,
   "failed": [
-   {
-    "key": "workable:trustrace",
-    "company": "TrusTrace",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/trustrace?details=true"
-   },
-   {
-    "key": "workable:teemill",
-    "company": "Teemill",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/teemill?details=true"
-   },
-   {
-    "key": "workable:andwider",
-    "company": "&Wider",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/andwider?details=true"
-   },
-   {
-    "key": "workable:circularise",
-    "company": "Circularise",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/circularise?details=true"
-   },
-   {
-    "key": "workable:meridia",
-    "company": "Meridia",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/meridia?details=true"
-   },
-   {
-    "key": "workable:munch",
-    "company": "Munch",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/munch?details=true"
-   },
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
     "company": "Vinted",
     "error": "FetchError: 403 Forbidden https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web"
    },
    {
-    "key": "workable:sojo",
-    "company": "Sojo",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/sojo?details=true"
-   },
-   {
-    "key": "workable:seam",
-    "company": "The Seam",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/seam?details=true"
-   },
-   {
-    "key": "workable:loop",
-    "company": "Loop",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/loop?details=true"
+    "key": "generic:https://www.meska.hu/Karrier",
+    "company": "Meska",
+    "error": "FetchError: URLError https://www.meska.hu/Karrier"
    },
    {
     "key": "greenhouse-eu:orbisk",
@@ -2003,9 +1963,9 @@
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/orbisk/jobs"
    },
    {
-    "key": "workable:docler-holding",
-    "company": "Docler Holding",
-    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/docler-holding?details=true"
+    "key": "generic:https://join.nothing.tech/careers/",
+    "company": "Nothing",
+    "error": "FetchError: URLError https://join.nothing.tech/careers/"
    },
    {
     "key": "ashby:toggl",
@@ -2083,7 +2043,7 @@
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/sahajsoftware/jobs"
    }
   ],
-  "discovered": 103
+  "discovered": 104
  },
  "companies": {
   "total": 529,
@@ -2094,12 +2054,12 @@
   "queries": 57,
   "results": 241,
   "boards_found": 0,
-  "jobs": 25,
+  "jobs": 29,
   "errors": 0
  },
  "leads": {
-  "funding": 16,
-  "gigs": 32,
+  "funding": 17,
+  "gigs": 33,
   "sources": {
    "Google News (en): Supply-chain transparency": {
     "ok": true,
@@ -2123,12 +2083,12 @@
    },
    "Google News (en): Repair, resale & rental": {
     "ok": true,
-    "count": 6,
+    "count": 5,
     "error": null
    },
    "Google News (en): Recycling & waste": {
     "ok": true,
-    "count": 10,
+    "count": 12,
     "error": null
    },
    "Google News (en): Digital minimalism": {
@@ -2142,9 +2102,9 @@
     "error": null
    },
    "Google News (en): NGO & civic platforms": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 429 Too Many Requests https://news.google.com/rss/search?q=%28nonprofit+OR+civic+OR+fundraising+OR+volunteering%29+platf"
+    "ok": true,
+    "count": 5,
+    "error": null
    },
    "Google News (en): Food & alt protein": {
     "ok": true,
@@ -2153,7 +2113,7 @@
    },
    "Google News (en): Climate & nature": {
     "ok": true,
-    "count": 20,
+    "count": 25,
     "error": null
    },
    "Google News (en): Impact & social": {
@@ -2163,12 +2123,12 @@
    },
    "Google News (en): (Hungarian OR Budapest) startup (raises ": {
     "ok": true,
-    "count": 4,
+    "count": 3,
     "error": null
    },
    "Google News (en): (CEE OR \"Central Europe\" OR Poland OR Cz": {
     "ok": true,
-    "count": 7,
+    "count": 10,
     "error": null
    },
    "Google News (hu): startup (befektetés OR tőkebevonás OR mi": {
@@ -2178,7 +2138,7 @@
    },
    "Google News (hu): Climate & nature": {
     "ok": true,
-    "count": 4,
+    "count": 6,
     "error": null
    },
    "EU-Startups funding": {
@@ -2221,14 +2181,14 @@
     "count": 20,
     "error": null
    },
-   "ReliefWeb": {
-    "ok": true,
-    "count": 2,
-    "error": null
-   },
    "Design Gigs for Good": {
     "ok": true,
     "count": 20,
+    "error": null
+   },
+   "ReliefWeb": {
+    "ok": true,
+    "count": 2,
     "error": null
    },
    "EU tenders (TED)": {
@@ -2239,9 +2199,9 @@
   }
  },
  "tidy": {
-  "merged": 166,
-  "stale": 48,
-  "nameless": 13
+  "merged": 169,
+  "stale": 52,
+  "nameless": 11
  },
  "hidden": [],
  "hidden_jobs": []
