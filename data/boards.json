@@ -58,7 +58,7 @@
   "Greenstory": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Made2Flow": {
    "board": "generic:https://www.made2flow.com/work-with-us",
@@ -83,12 +83,12 @@
   "Manufy": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Ulula": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "OpenSC": {
    "board": "personio:opensc|com",
@@ -123,7 +123,7 @@
   "tip me": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "TrusTrace": {
    "board": "workable:trustrace",
@@ -133,7 +133,7 @@
   "Renoon": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Circularise": {
    "board": "workable:circularise",
@@ -158,7 +158,7 @@
   "Scantrust": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Fair Wear Foundation": {
    "board": "generic:https://www.fairwear.org/story/joint-statement-2026-mwr-bangladesh",
@@ -208,7 +208,7 @@
   "Lizee": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "United Repair Centre": {
    "board": "generic:https://www.unitedrepaircentre.com/careers",
@@ -223,12 +223,12 @@
   "Tingit": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Fashion Revolution": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Fleek": {
    "board": "ashby:fleek",
@@ -258,7 +258,7 @@
   "Treet": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Sojo": {
    "board": "workable:sojo",
@@ -278,7 +278,7 @@
   "Queen of Raw": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "RREUSE": {
    "board": "generic:https://www.rreuse.org/vacancies",
@@ -303,7 +303,7 @@
   "Unpluq": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "IDH Sustainable Trade Initiative": {
    "board": "generic:https://idh.org/careers",
@@ -318,12 +318,12 @@
   "Humusz Szövetség": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Reverse Resources": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "European Sleeper": {
    "board": "generic:https://www.europeansleeper.eu/careers",
@@ -333,7 +333,7 @@
   "Magyar Kerékpárosklub": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "FAIRTIQ": {
    "board": "generic:https://fairtiq.applytojob.com/",
@@ -348,7 +348,7 @@
   "beeco": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Winnow": {
    "board": "workable:winnow",
@@ -363,7 +363,7 @@
   "openPetition": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Tech To The Rescue": {
    "board": "generic:https://techtotherescue.traffit.com/career/",
@@ -388,7 +388,7 @@
   "K-Monitor": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Wholegrain Digital": {
    "board": "bamboohr:wholegraindigital",
@@ -398,12 +398,12 @@
   "Draftlab": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "The Next Closet": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Tudatos Vásárlók Egyesülete": {
    "board": "generic:https://tudatosvasarlo.hu/karrier-dolgozz-velunk/",
@@ -413,7 +413,7 @@
   "Outlandish": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Dark Matter Labs": {
    "board": "generic:https://darkmatterlabs.org/jobs",
@@ -426,14 +426,14 @@
    "checked": "2026-11-23"
   },
   "Superbloom": {
-   "board": null,
-   "method": "none",
-   "checked": "2026-12-14"
+   "board": "generic:https://superbloom.design/jobs/",
+   "method": "careers page",
+   "checked": "2026-12-21"
   },
   "Common Knowledge": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "dxw": {
    "board": "generic:https://www.dxw.com/careers/",
@@ -453,12 +453,12 @@
   "FEMNET": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Matsmart / Motatos": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Better Buying Institute": {
    "board": "generic:https://cascale.org/about-us/careers/",
@@ -493,17 +493,17 @@
   "Avelero": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Remix": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Reuse": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Public Eye": {
    "board": "generic:https://www.publiceye.ch/en/about-us/organisation/jobs",
@@ -513,7 +513,7 @@
   "Supply Trace": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "The Engine Room": {
    "board": "generic:https://www.theengineroom.org/jobs/",
@@ -523,17 +523,17 @@
   "Fair Action": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "CarbonFarm": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Resrcle": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "OpenCorporates": {
    "board": "recruitee:opencorporates",
@@ -558,22 +558,22 @@
   "Reskinned": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Weturn": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Thrift+": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "reverse.fashion": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "HURR": {
    "board": "generic:https://www.hurrcollective.com/careers",
@@ -583,7 +583,7 @@
   "Wolf & Badger": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Vestiaire Collective": {
    "board": "lever:vestiairecollective",
@@ -603,12 +603,12 @@
   "Inclusive Trade": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Trove": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "denxpert": {
    "board": "generic:https://www.denxpert.com/about-us/career",
@@ -618,7 +618,7 @@
   "OPTEN": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Olio": {
    "board": "generic:https://olioapp.com/en/careers/",
@@ -628,7 +628,7 @@
   "Panda Energia": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Significa": {
    "board": "generic:https://significa.co/careers",
@@ -638,17 +638,17 @@
   "SpaceCrop": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "GreenHESS": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Scale Impact": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "greehill": {
    "board": "generic:https://career.greehill.com",
@@ -658,7 +658,7 @@
   "Kingfisher (Proworx Digital)": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Energiaklub": {
    "board": "generic:https://hvg.hu/360/20261209_schell-judit-interju-shirley-maclaine-central-szinhaz-kieges-karrier-hvg",
@@ -668,27 +668,27 @@
   "givestar": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Volteum": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "MOHU": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Parkl": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Oszkár": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Prezi": {
    "board": "bamboohr:prezi",
@@ -723,7 +723,7 @@
   "Geonardo": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "BKK": {
    "board": "generic:https://bkk.karrierportal.hu/allasok",
@@ -733,12 +733,12 @@
   "Jófogás": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Gremon Systems": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "UX studio": {
    "board": "recruitee:uxstudio",
@@ -763,7 +763,7 @@
   "Bonapp.eco": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "MÁV Group": {
    "board": "generic:https://karrier.mavcsoport.hu/",
@@ -773,7 +773,7 @@
   "Starschema": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Tresorit": {
    "board": "generic:https://tresorit.com/careers",
@@ -788,7 +788,7 @@
   "NNG": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Intuitech": {
    "board": "bamboohr:intuitech",
@@ -803,7 +803,7 @@
   "GoTo (LogMeIn)": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Craft": {
    "board": "generic:https://www.craft.do/careers",
@@ -823,17 +823,17 @@
   "Synetiq": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Turbine AI": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Emarsys (SAP)": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Barion": {
    "board": "generic:https://www.barion.com/en/careers/",
@@ -848,17 +848,17 @@
   "Szallas Group": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Codecool": {
-   "board": null,
-   "method": "none",
-   "checked": "2026-12-14"
+   "board": "workable:codecool",
+   "method": "probe",
+   "checked": "2026-12-21"
   },
   "ingatlan.com": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Linear": {
    "board": "ashby:linear",
@@ -873,12 +873,12 @@
   "Lensa": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Transcend": {
-   "board": null,
-   "method": "none",
-   "checked": "2026-12-14"
+   "board": "workable:transcend",
+   "method": "probe",
+   "checked": "2026-12-21"
   },
   "Commsignia": {
    "board": "generic:https://commsignia.com/careers",
@@ -888,7 +888,7 @@
   "Cursor Insight": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Ultinous": {
    "board": "generic:https://ultinous.com/careers/",
@@ -943,12 +943,12 @@
   "WeTransfer": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Docler Holding": {
-   "board": null,
-   "method": "none",
-   "checked": "2026-12-14"
+   "board": "workable:docler-holding",
+   "method": "probe",
+   "checked": "2026-12-21"
   },
   "BlackBelt Technology": {
    "board": "recruitee:blackbelt",
@@ -1028,7 +1028,7 @@
   "Profession.hu (Ringier)": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Ableton": {
    "board": "generic:https://www.ableton.com/en/jobs/",
@@ -1073,7 +1073,7 @@
   "Teenage Engineering": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Penpot (Kaleidos)": {
    "board": "personio:kaleidos|com",
@@ -1148,7 +1148,7 @@
   "Tally": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Mozilla": {
    "board": "greenhouse:mozilla",
@@ -1178,7 +1178,7 @@
   "Plausible": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Duolingo": {
    "board": "greenhouse:duolingo",
@@ -1286,9 +1286,9 @@
    "checked": "2026-11-23"
   },
   "Revolut": {
-   "board": null,
-   "method": "none",
-   "checked": "2026-12-14"
+   "board": "workable:revolut",
+   "method": "probe",
+   "checked": "2026-12-21"
   },
   "Trade Republic": {
    "board": "greenhouse:traderepublic",
@@ -1318,7 +1318,7 @@
   "Klarna": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "bunq": {
    "board": "recruitee:bunq",
@@ -1338,7 +1338,7 @@
   "Electricity Maps": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Mollie": {
    "board": "ashby:mollie",
@@ -1608,7 +1608,7 @@
   "Onfido": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Legora": {
    "board": "ashby:legora",
@@ -1898,7 +1898,7 @@
   "Glovo": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Deliveroo": {
    "board": "ashby:deliveroo",
@@ -1908,17 +1908,17 @@
   "Delivery Hero": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Zalando": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Depop": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Fever": {
    "board": "greenhouse:feverup",
@@ -1928,7 +1928,7 @@
   "Swappie": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Brainly": {
    "board": "ashby:brainly",
@@ -1988,7 +1988,7 @@
   "Booking.com": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Bloom & Wild": {
    "board": "workable:bloomandwild",
@@ -2048,7 +2048,7 @@
   "Blinkist": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Withings": {
    "board": "workable:withings",
@@ -2133,7 +2133,7 @@
   "Studocu": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "tado°": {
    "board": "personio:tado|de",
@@ -2153,7 +2153,7 @@
   "Freeletics": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Lifesum": {
    "board": "generic:https://jobs.lifesum.com/",
@@ -2168,7 +2168,7 @@
   "Headspace": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Kaia Health": {
    "board": "generic:https://kaiahealth.com/newsroom/press-releases/kaia-health-joins-sword-health/",
@@ -2208,7 +2208,7 @@
   "CHOOOSE": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "Normative": {
    "board": "generic:https://careers.greenly.earth/",
@@ -2216,9 +2216,9 @@
    "checked": "2026-11-23"
   },
   "Cogo": {
-   "board": null,
-   "method": "none",
-   "checked": "2026-12-14"
+   "board": "workable:cogo",
+   "method": "probe",
+   "checked": "2026-12-21"
   },
   "Clue": {
    "board": "generic:https://helloclue.com/careers",
@@ -2238,7 +2238,7 @@
   "Treedom": {
    "board": null,
    "method": "none",
-   "checked": "2026-12-14"
+   "checked": "2026-12-21"
   },
   "GiveDirectly": {
    "board": "greenhouse:givedirectly",
@@ -2652,7 +2652,7 @@
    "origin": "via Hidden Jobs",
    "added": "2026-11-23",
    "fails": 0,
-   "last_ok": "2026-12-20",
+   "last_ok": "2026-12-21",
    "site_checked": "2026-11-23",
    "site": "vesoma.com"
   },
@@ -2661,7 +2661,7 @@
    "origin": "via Hidden Jobs",
    "added": "2026-11-23",
    "fails": 0,
-   "last_ok": "2026-12-20",
+   "last_ok": "2026-12-21",
    "site_checked": "2026-11-23",
    "site": "letly.ai"
   },
@@ -2670,7 +2670,7 @@
    "origin": "via Hidden Jobs",
    "added": "2026-11-23",
    "fails": 0,
-   "last_ok": "2026-12-20",
+   "last_ok": "2026-12-21",
    "site_checked": "2026-11-23",
    "site": "jackandjill.ai"
   },
@@ -2679,7 +2679,7 @@
    "origin": "via Earlybird portfolio jobs",
    "added": "2026-11-23",
    "fails": 0,
-   "last_ok": "2026-12-20",
+   "last_ok": "2026-12-21",
    "site_checked": "2026-11-23",
    "site": "qd-st.com"
   },
@@ -2691,7 +2691,7 @@
    "tags": [],
    "site_checked": "2026-11-24",
    "site": "pensionbee.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "personio:headsquare-gmbh|com": {
    "company": "Headsquare",
@@ -2701,7 +2701,7 @@
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "headsquare.group",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workable:trybe-2": {
    "company": "Trybe",
@@ -2710,7 +2710,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "recruitee:easypost": {
    "company": "EasyPost",
@@ -2719,7 +2719,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "recruitee:wellis1": {
    "company": "Wellis",
@@ -2728,7 +2728,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workable:epignosis": {
    "company": "Epignosis",
@@ -2737,7 +2737,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workday:heinz|wd1|KraftHeinz_Careers_UR": {
    "company": "Kraft Heinz UR",
@@ -2746,7 +2746,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workable:valis": {
    "company": "Valis",
@@ -2755,7 +2755,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "teamtailor:hyphen": {
    "company": "Hyphen",
@@ -2765,7 +2765,7 @@
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "hyphenteam.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "personio:yatta|com": {
    "company": "Yatta",
@@ -2775,7 +2775,7 @@
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "yatta.de",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workday:onepoint|wd3|WepointCA": {
    "company": "Onepoint",
@@ -2784,7 +2784,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:bsteuern": {
    "company": "b'steuern",
@@ -2794,7 +2794,7 @@
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "bsteuern.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workable:critical-manufacturing": {
    "company": "Critical Manufacturing",
@@ -2804,7 +2804,7 @@
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "criticalmanufacturing.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workday:zrg|wd3|jobs": {
    "company": "ZRG Partners",
@@ -2813,7 +2813,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workable:raydar": {
    "company": "Raydar",
@@ -2822,7 +2822,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "recruitee:picqer": {
    "company": "Picqer",
@@ -2831,7 +2831,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:3ive": {
    "company": "3ive",
@@ -2841,7 +2841,7 @@
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "3ive.ai",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "teamtailor:homeexchange": {
    "company": "HomeExchange",
@@ -2851,7 +2851,7 @@
    "tags": [],
    "site_checked": "2026-11-25",
    "site": "homeexchange.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "oracle:fa-ewdg-saasfaprod1.fa.ocs.oraclecloud.com|CX": {
    "company": "Cyncly",
@@ -2860,7 +2860,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "oracle:fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001": {
    "company": "Atruvia",
@@ -2869,7 +2869,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "oracle:fa-exhj-saasfaprod1.fa.ocs.oraclecloud.com|CX": {
    "company": "Virtuos",
@@ -2878,7 +2878,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "oracle:ebet.fa.em3.oraclecloud.com|CX": {
    "company": "Compare the Market",
@@ -2887,7 +2887,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:Zable": {
    "company": "Lendable",
@@ -2897,13 +2897,13 @@
    "tags": [],
    "site_checked": "2026-11-26",
    "site": "zable.co.uk",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:alpaca": {
    "company": "alpaca research",
    "origin": "via Hidden Jobs",
    "added": "2026-11-26",
-   "fails": 13,
+   "fails": 14,
    "tags": [],
    "site_checked": "2026-11-26"
   },
@@ -2915,7 +2915,7 @@
    "tags": [],
    "site_checked": "2026-11-26",
    "site": "zable.co.uk",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workday:quickbase|wd504|External": {
    "company": "Quickbase",
@@ -2924,7 +2924,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-27",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "teamtailor:unleash-amby": {
    "company": "Unleash",
@@ -2934,7 +2934,7 @@
    "tags": [],
    "site_checked": "2026-11-27",
    "site": "getunleash.io",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "recruitee:invisix": {
    "company": "Invisix",
@@ -2943,7 +2943,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-27",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workable:multiplicaa": {
    "company": "Multiplicaa",
@@ -2952,7 +2952,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-27",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:quo": {
    "company": "Quo",
@@ -2962,7 +2962,7 @@
    "tags": [],
    "site_checked": "2026-11-27",
    "site": "quo.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workday:havas|wd3|GroupExternalCareerSite": {
    "company": "Havas",
@@ -2971,7 +2971,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-28",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workable:friends-from-the-city": {
    "company": "Friends From The City",
@@ -2980,13 +2980,13 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-29",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "teamtailor:na": {
    "company": "Hybrid",
    "origin": "via UX Jobs",
    "added": "2026-11-29",
-   "fails": 10,
+   "fails": 11,
    "tags": [],
    "site_checked": "2026-11-29"
   },
@@ -2997,7 +2997,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-30",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "personio:jtl-software-gmbh|com": {
    "company": "Mobil",
@@ -3006,7 +3006,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-30",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:re-cap": {
    "company": "Remote",
@@ -3016,7 +3016,7 @@
    "tags": [],
    "site_checked": "2026-11-30",
    "site": "re-cap.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "greenhouse:mapprojectoffice": {
    "company": "Map Project Office",
@@ -3025,7 +3025,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-01",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "personio:personio|com": {
    "company": "Personio",
@@ -3034,7 +3034,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-01",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workday:expedia|wd108|private": {
    "company": "Workday",
@@ -3043,13 +3043,13 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-01",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "greenhouse-eu:finom": {
    "company": "Finom",
    "origin": "via Hidden Jobs",
    "added": "2026-12-02",
-   "fails": 10,
+   "fails": 11,
    "tags": [],
    "site_checked": "2026-12-02",
    "site": "finom.co"
@@ -3061,13 +3061,13 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-02",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "greenhouse-eu:larkinlanefilmsbudapest": {
    "company": "Larkin Lane Films Budapest Kft.",
    "origin": "via Hidden Jobs",
    "added": "2026-12-02",
-   "fails": 10,
+   "fails": 11,
    "tags": [],
    "site_checked": "2026-12-02"
   },
@@ -3078,13 +3078,13 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-03",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "greenhouse-eu:skdse": {
    "company": "Skdse",
    "origin": "via Hidden Jobs",
    "added": "2026-12-03",
-   "fails": 10,
+   "fails": 11,
    "tags": [],
    "site_checked": "2026-12-03"
   },
@@ -3096,7 +3096,7 @@
    "tags": [],
    "site_checked": "2026-12-03",
    "site": "payward.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:refractal": {
    "company": "Refractal",
@@ -3106,7 +3106,7 @@
    "tags": [],
    "site_checked": "2026-12-03",
    "site": "refractal-ai.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:cypress-labs": {
    "company": "Cypress Labs",
@@ -3116,7 +3116,7 @@
    "tags": [],
    "site_checked": "2026-12-03",
    "site": "workwithcypress.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "oracle:eeho.fa.us2.oraclecloud.com|jobearch": {
    "company": "OPOWER",
@@ -3125,7 +3125,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-03",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "teamtailor:sdg": {
    "company": "Sdg",
@@ -3134,7 +3134,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-04",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "teamtailor:stim": {
    "company": "Teamtailor",
@@ -3144,7 +3144,7 @@
    "tags": [],
    "site_checked": "2026-12-04",
    "site": "teamtailor-cdn.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workable:amplus": {
    "company": "AMPLUS Technologies",
@@ -3153,7 +3153,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-04",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workable:quantumloopai": {
    "company": "QuantumLoopAI",
@@ -3162,7 +3162,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-04",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workable:little-journey": {
    "company": "Little Journey",
@@ -3171,7 +3171,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-05",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:verda": {
    "company": "Verda",
@@ -3180,13 +3180,13 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-05",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:mastodon": {
    "company": "Mastodon",
    "origin": "via Digital Rights Community",
    "added": "2026-12-06",
-   "fails": 8,
+   "fails": 9,
    "tags": [
     "impact"
    ],
@@ -3199,13 +3199,13 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-07",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:Alpaca": {
    "company": "Alpaca",
    "origin": "search",
    "added": "2026-12-07",
-   "fails": 8,
+   "fails": 9,
    "tags": [],
    "site_checked": "2026-12-07"
   },
@@ -3216,7 +3216,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-07",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "smartrecruiters:SWIGGY": {
    "company": "Swiggy",
@@ -3225,7 +3225,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-07",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workable:propeller": {
    "company": "Propeller",
@@ -3234,7 +3234,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-07",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "lever:surglogs": {
    "company": "Surglogs",
@@ -3244,7 +3244,7 @@
    "tags": [],
    "site_checked": "2026-12-08",
    "site": "surglogs.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "greenhouse:madethought": {
    "company": "Made Thought $60k–$140k 💎 Hidden gem",
@@ -3253,7 +3253,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-08",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:actcareers": {
    "company": "Act",
@@ -3263,7 +3263,7 @@
    "tags": [],
    "site_checked": "2026-12-09",
    "site": "act.info",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "oracle:fa-evxn-saasfaukgovprod1.fa.ocs.oraclecloud.com|CX": {
    "company": "Scottish Government",
@@ -3272,7 +3272,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-10",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:boltz": {
    "company": "Boltz",
@@ -3282,7 +3282,7 @@
    "tags": [],
    "site_checked": "2026-12-10",
    "site": "boltz.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "teamtailor:koinz": {
    "company": "Koinz",
@@ -3292,7 +3292,7 @@
    "tags": [],
    "site_checked": "2026-12-10",
    "site": "koinz.app",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workable:biglight": {
    "company": "Biglight",
@@ -3301,7 +3301,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-11",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "teamtailor:txgroupag-demo": {
    "company": "Tamedia",
@@ -3311,7 +3311,7 @@
    "tags": [],
    "site_checked": "2026-12-11",
    "site": "tamedia.ch",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "personio:42watt|com": {
    "company": "42watt",
@@ -3321,7 +3321,7 @@
    "tags": [],
    "site_checked": "2026-12-11",
    "site": "42watt.de",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:javvy-coffee-company": {
    "company": "Javvy Coffee Company",
@@ -3331,7 +3331,7 @@
    "tags": [],
    "site_checked": "2026-12-11",
    "site": "javvycoffee.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "recruitee:counseluniverse": {
    "company": "Manila - LawAdvisor Ventures",
@@ -3341,7 +3341,7 @@
    "tags": [],
    "site_checked": "2026-12-11",
    "site": "lawadvisor.ventures",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "teamtailor:codefirstgirls": {
    "company": "Code First Girls",
@@ -3351,7 +3351,7 @@
    "tags": [],
    "site_checked": "2026-12-12",
    "site": "codefirstgirls.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "pinpoint:luminwealth": {
    "company": "Luminwealth",
@@ -3361,7 +3361,7 @@
    "tags": [],
    "site_checked": "2026-12-12",
    "site": "luminwealth.co.uk",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:doit": {
    "company": "Doit",
@@ -3371,7 +3371,7 @@
    "tags": [],
    "site_checked": "2026-12-12",
    "site": "doit.app",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:sanovio": {
    "company": "Sanovio",
@@ -3381,7 +3381,7 @@
    "tags": [],
    "site_checked": "2026-12-12",
    "site": "sanovio.de",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:airspeed": {
    "company": "Airspeed",
@@ -3391,7 +3391,7 @@
    "tags": [],
    "site_checked": "2026-12-12",
    "site": "goairspeed.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "bamboohr:quadmark": {
    "company": "Quadmark",
@@ -3400,7 +3400,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-12",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "teamtailor:fyghr": {
    "company": "For Your Growth",
@@ -3409,13 +3409,13 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-12",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "greenhouse-eu:sahajsoftware": {
    "company": "Sahaj Software",
    "origin": "via Hidden Jobs",
    "added": "2026-12-13",
-   "fails": 6,
+   "fails": 7,
    "tags": [],
    "site_checked": "2026-12-13",
    "site": "sahaj.ai"
@@ -3428,7 +3428,7 @@
    "tags": [],
    "site_checked": "2026-12-14",
    "site": "42watt.de",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "recruitee:lg2grp": {
    "company": "LG2 GRP",
@@ -3438,7 +3438,7 @@
    "tags": [],
    "site_checked": "2026-12-14",
    "site": "lg2.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "oracle:fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com|CX": {
    "company": "Oracle Cloud",
@@ -3447,7 +3447,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-14",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "oracle:fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com|CX_2001": {
    "company": "Entry-level",
@@ -3456,7 +3456,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-14",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "smartrecruiters:INDEGENELIMITED": {
    "company": "INDEGENE",
@@ -3466,7 +3466,7 @@
    "tags": [],
    "site_checked": "2026-12-15",
    "site": "indegene.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:stilta": {
    "company": "Stilta",
@@ -3476,7 +3476,7 @@
    "tags": [],
    "site_checked": "2026-12-16",
    "site": "stilta.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:geniusai": {
    "company": "Genius AI",
@@ -3486,7 +3486,7 @@
    "tags": [],
    "site_checked": "2026-12-16",
    "site": "genius.ai",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:seloger": {
    "company": "SeLoger",
@@ -3496,7 +3496,7 @@
    "tags": [],
    "site_checked": "2026-12-16",
    "site": "seloger.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workable:vaesconsultancy": {
    "company": "Vaes Consultancy",
@@ -3505,7 +3505,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-16",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workable:titanom-technologies": {
    "company": "Titanom Technologies",
@@ -3514,7 +3514,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-17",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "greenhouse:ogilvyuk": {
    "company": "Ogilvy UK",
@@ -3523,7 +3523,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-17",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "smartrecruiters:PHONEPELIMITED": {
    "company": "Entry-level",
@@ -3532,7 +3532,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-17",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "oracle:ialmme.fa.ocs.oraclecloud.com|CX": {
    "company": "Ciklum",
@@ -3541,7 +3541,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-18",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "workday:morningstar|wd5|morningstar": {
    "company": "Morningstar",
@@ -3550,7 +3550,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-18",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:true-talent-solutions-partners": {
    "company": "True Talent Solutions Partners",
@@ -3560,7 +3560,7 @@
    "tags": [],
    "site_checked": "2026-12-20",
    "site": "truetalentsolutionspartners.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:loop-earplugs": {
    "company": "Loop Earplugs",
@@ -3570,7 +3570,7 @@
    "tags": [],
    "site_checked": "2026-12-20",
    "site": "loopearplugs.com",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "ashby:noeri": {
    "company": "Noeri",
@@ -3580,7 +3580,7 @@
    "tags": [],
    "site_checked": "2026-12-20",
    "site": "noeri.ai",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
   },
   "bamboohr:plusminusone": {
    "company": "İstanbul, İstanbul",
@@ -3589,7 +3589,25 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-20",
-   "last_ok": "2026-12-20"
+   "last_ok": "2026-12-21"
+  },
+  "recruitee:interrail": {
+   "company": "Interrail",
+   "origin": "via UX Jobs",
+   "added": "2026-12-21",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-21",
+   "last_ok": "2026-12-21"
+  },
+  "workable:arcsen": {
+   "company": "Arcsen",
+   "origin": "via UX Jobs",
+   "added": "2026-12-21",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-21",
+   "last_ok": "2026-12-21"
   }
  }
 }

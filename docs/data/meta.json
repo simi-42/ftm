@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-20T17:09:23+00:00",
- "duration_s": 184,
- "full": false,
+ "updated": "2026-12-21T05:21:04+00:00",
+ "duration_s": 402,
+ "full": true,
  "counts": {
-  "open": 4485,
-  "new_today": 16,
-  "hu_yes": 125,
+  "open": 4473,
+  "new_today": 4,
+  "hu_yes": 124,
   "alerts": 0,
-  "closed_recent": 2125
+  "closed_recent": 1991
  },
  "sources": [
   {
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 14,
+   "count": 13,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 8,
+   "count": 7,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 170,
+   "count": 167,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 39,
+   "count": 38,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2053 pages, 8 design, 8 opened"
+   "via": "sitemap: 1999 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -937,14 +937,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://unjobs.org/search/designer",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "devnetjobs",
@@ -1009,7 +1009,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 2,
+   "count": 3,
    "error": null,
    "note": null,
    "impact": true,
@@ -1340,7 +1340,7 @@
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8684 pages, 27 design, 27 opened"
+   "via": "sitemap: 8675 pages, 27 design, 27 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1904,10 +1904,10 @@
  "stapply": {
   "generated_at": "2026-12-20T14:30:02.169392+00:00",
   "ok": true,
-  "read": "2026-12-20",
+  "read": "2026-12-21",
   "jobs": 5513,
   "rows": 69510,
-  "seconds": 30,
+  "seconds": 38,
   "sources": [
    "wwr",
    "ycjobs"
@@ -1944,18 +1944,68 @@
   "on": true
  },
  "boards": {
-  "tracked": 275,
-  "ok": 267,
+  "tracked": 291,
+  "ok": 265,
   "failed": [
+   {
+    "key": "workable:trustrace",
+    "company": "TrusTrace",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/trustrace?details=true"
+   },
+   {
+    "key": "workable:teemill",
+    "company": "Teemill",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/teemill?details=true"
+   },
+   {
+    "key": "workable:andwider",
+    "company": "&Wider",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/andwider?details=true"
+   },
+   {
+    "key": "workable:circularise",
+    "company": "Circularise",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/circularise?details=true"
+   },
+   {
+    "key": "workable:meridia",
+    "company": "Meridia",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/meridia?details=true"
+   },
+   {
+    "key": "workable:munch",
+    "company": "Munch",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/munch?details=true"
+   },
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
     "company": "Vinted",
     "error": "FetchError: 403 Forbidden https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web"
    },
    {
+    "key": "workable:sojo",
+    "company": "Sojo",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/sojo?details=true"
+   },
+   {
+    "key": "workable:seam",
+    "company": "The Seam",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/seam?details=true"
+   },
+   {
+    "key": "workable:loop",
+    "company": "Loop",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/loop?details=true"
+   },
+   {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/orbisk/jobs"
+   },
+   {
+    "key": "workable:docler-holding",
+    "company": "Docler Holding",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/docler-holding?details=true"
    },
    {
     "key": "ashby:toggl",
@@ -1991,25 +2041,65 @@
     "key": "generic:https://jobs.lifesum.com/",
     "company": "Lifesum",
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
+   },
+   {
+    "key": "ashby:alpaca",
+    "company": "alpaca research",
+    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/alpaca?includeCompensation=true"
+   },
+   {
+    "key": "teamtailor:na",
+    "company": "Hybrid",
+    "error": "FetchError: 404 Not Found https://na.teamtailor.com/jobs.rss"
+   },
+   {
+    "key": "greenhouse-eu:finom",
+    "company": "Finom",
+    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/finom/jobs"
+   },
+   {
+    "key": "greenhouse-eu:larkinlanefilmsbudapest",
+    "company": "Larkin Lane Films Budapest Kft.",
+    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/larkinlanefilmsbudapest/jobs"
+   },
+   {
+    "key": "greenhouse-eu:skdse",
+    "company": "Skdse",
+    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/skdse/jobs"
+   },
+   {
+    "key": "ashby:mastodon",
+    "company": "Mastodon",
+    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/mastodon?includeCompensation=true"
+   },
+   {
+    "key": "ashby:Alpaca",
+    "company": "Alpaca",
+    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/Alpaca?includeCompensation=true"
+   },
+   {
+    "key": "greenhouse-eu:sahajsoftware",
+    "company": "Sahaj Software",
+    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/sahajsoftware/jobs"
    }
   ],
-  "discovered": 101
+  "discovered": 103
  },
  "companies": {
   "total": 529,
-  "with_board": 402
+  "with_board": 408
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 57,
+  "results": 241,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 25,
   "errors": 0
  },
  "leads": {
-  "funding": 15,
-  "gigs": 30,
+  "funding": 16,
+  "gigs": 32,
   "sources": {
    "Google News (en): Supply-chain transparency": {
     "ok": true,
@@ -2023,7 +2113,7 @@
    },
    "Google News (en): Fashion & textiles": {
     "ok": true,
-    "count": 4,
+    "count": 5,
     "error": null
    },
    "Google News (en): Fair trade & sourcing": {
@@ -2033,12 +2123,12 @@
    },
    "Google News (en): Repair, resale & rental": {
     "ok": true,
-    "count": 5,
+    "count": 6,
     "error": null
    },
    "Google News (en): Recycling & waste": {
     "ok": true,
-    "count": 8,
+    "count": 10,
     "error": null
    },
    "Google News (en): Digital minimalism": {
@@ -2048,22 +2138,22 @@
    },
    "Google News (en): Mobility": {
     "ok": true,
-    "count": 4,
+    "count": 5,
     "error": null
    },
    "Google News (en): NGO & civic platforms": {
-    "ok": true,
-    "count": 12,
-    "error": null
+    "ok": false,
+    "count": 0,
+    "error": "FetchError: 429 Too Many Requests https://news.google.com/rss/search?q=%28nonprofit+OR+civic+OR+fundraising+OR+volunteering%29+platf"
    },
    "Google News (en): Food & alt protein": {
     "ok": true,
-    "count": 3,
+    "count": 4,
     "error": null
    },
    "Google News (en): Climate & nature": {
     "ok": true,
-    "count": 22,
+    "count": 20,
     "error": null
    },
    "Google News (en): Impact & social": {
@@ -2073,7 +2163,7 @@
    },
    "Google News (en): (Hungarian OR Budapest) startup (raises ": {
     "ok": true,
-    "count": 5,
+    "count": 4,
     "error": null
    },
    "Google News (en): (CEE OR \"Central Europe\" OR Poland OR Cz": {
@@ -2083,7 +2173,7 @@
    },
    "Google News (hu): startup (befektetés OR tőkebevonás OR mi": {
     "ok": true,
-    "count": 37,
+    "count": 31,
     "error": null
    },
    "Google News (hu): Climate & nature": {
@@ -2097,9 +2187,9 @@
     "error": null
    },
    "Tech.eu": {
-    "ok": true,
-    "count": 20,
-    "error": null
+    "ok": false,
+    "count": 0,
+    "error": "FetchError: 403 Forbidden https://tech.eu/feed/"
    },
    "Sifted": {
     "ok": true,
@@ -2132,9 +2222,9 @@
     "error": null
    },
    "ReliefWeb": {
-    "ok": false,
-    "count": 0,
-    "error": "ParseError: no element found: line 1, column 0"
+    "ok": true,
+    "count": 2,
+    "error": null
    },
    "Design Gigs for Good": {
     "ok": true,
@@ -2149,9 +2239,9 @@
   }
  },
  "tidy": {
-  "merged": 168,
-  "stale": 84,
-  "nameless": 3
+  "merged": 166,
+  "stale": 48,
+  "nameless": 13
  },
  "hidden": [],
  "hidden_jobs": []
