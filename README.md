@@ -10,6 +10,7 @@ A shop-style layout: filters in a sidebar on the left (a slide-in panel on a pho
 
 - **Group by** at the top of the sidebar: openings by company, category, place, kind, company list or week; companies by category, region, type or company list.
 - **Where**: Hungary, Fully remote, Probably remote (remote, but the country is limited or not stated), Elsewhere. Hungary and Fully remote are on by default.
+- **Posted**: every visit starts on the last 3 days.
 - **Kind**: Jobs and Gigs (freelance, contract, part-time and EU tenders) in one list.
 - **Sort**: newest first, or most relevant (closest to a senior, UX-focused product designer role; used only for ordering, never shown).
 - **Company list, category, workplace, employment type, seniority, role, source**, and recently funded companies.

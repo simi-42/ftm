@@ -214,6 +214,8 @@ details.facet summary .on{font:500 12px "Geist Mono",monospace;color:var(--acc);
 .co-row .news{grid-column:2/-1;font-size:14px;margin:2px 0 0;padding:0;list-style:none}
 .btn.nope{min-height:34px;font-size:13px;padding:0 10px;color:var(--mute)}
 .chip.funded{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-weight:500}
+.chip.list{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.chip.list.ftm{box-shadow:inset 0 0 0 1px var(--ink);font-weight:500}
 .chip.gig{background:transparent;box-shadow:inset 0 0 0 1px var(--mute)}
 .hidden-list{display:flex;flex-direction:column;gap:4px;padding:0 0 8px;font-size:14px}
 .hidden-list div{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -356,10 +358,11 @@ const SORTS = {
   open: {new:"Newest first", rel:"Most relevant"},
   cos:  {openings:"Most matching openings", funded:"Recently funded first", name:"Name"},
 };
-const DEFAULTS = {q:"", place:["hungary","remote"], kind:["job","gig"], age:["0"], tag:[], ctag:["ftm","funding-news"], has:["yes"], cat:[], region:[], type:[], wp:[], emp:[],
+const DEFAULTS = {q:"", place:["hungary","remote"], kind:["job","gig"], age:["3"], tag:[], ctag:["ftm","funding-news"], has:["yes"], cat:[], region:[], type:[], wp:[], emp:[],
   sen:["senior","lead","staff","principal","head","unspecified"], fam:[], src:[], other:[], cother:[], newonly:false,
   sort:{open:"new", cos:"openings"}, group:{open:"none", cos:"cat"}};
 let F = Object.assign(JSON.parse(JSON.stringify(DEFAULTS)), store.get("ftm-filters2", {}));
+F.age = DEFAULTS.age.slice();   // every visit starts on the last 3 days
 let TAB = location.hash === "#companies" ? "cos" : store.get("ftm-tab", "open");
 let JOBS = [], LEADS = [], COS = [], ITEMS = [], META = {}, SHOWN = 40, OPEN = new Set(), COPEN = new Set(), MOREOPTS = new Set();
 let CHECKED = store.get("radar-checked", {});
@@ -550,8 +553,9 @@ function coRow(c){
     : c.careers ? `<a class="small mute" href="${esc(c.careers)}" target="_blank" rel="noopener">Careers page ↗</a>`
     : `<span class="small mute">${c.jobs ? "No matching openings" : c.board ? "No design openings" : "No job board found"}</span>`)
     + `<button class="btn nope" type="button" data-hide="${esc(c.n)}" title="Hide this company and all its openings" aria-label="Not interested in ${esc(c.n)}">✕</button>`;
+  const lists = (c.tags || []).filter(t => LABELS.tag[t]).sort((a, b) => (b === "ftm") - (a === "ftm"));
   const chips = (c.recent ? [`<span class="chip funded">Recently funded</span>`] : [])
-    .concat((c.tags || []).includes("funding-news") ? [`<span class="chip">Found in funding news</span>`] : [])
+    .concat(lists.map(t => `<span class="chip list${t === "ftm" ? " ftm" : ""}" title="On this company list">${esc(LABELS.tag[t])}</span>`))
     .concat((c.cats || []).map(x => `<span class="chip imp">${esc(x)}</span>`))
     .concat(c.offer ? [`<span class="chip">${esc(c.offer)}</span>`] : []).concat(c.bcorp ? [`<span class="chip">B Corp</span>`] : []);
   return `<article class="co-row">
