@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-21T17:05:12+00:00",
- "duration_s": 331,
- "full": true,
+ "updated": "2026-12-22T05:08:15+00:00",
+ "duration_s": 180,
+ "full": false,
  "counts": {
-  "open": 4524,
-  "new_today": 64,
-  "hu_yes": 127,
+  "open": 4563,
+  "new_today": 11,
+  "hu_yes": 128,
   "alerts": 0,
-  "closed_recent": 2006
+  "closed_recent": 1702
  },
  "sources": [
   {
@@ -145,7 +145,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 5,
+   "count": 7,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 26,
+   "count": 27,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 14,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 5,
+   "count": 6,
    "error": null,
    "note": null,
    "impact": false,
@@ -595,7 +595,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 28,
+   "count": 30,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 169,
+   "count": 165,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 38,
+   "count": 40,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2028 pages, 8 design, 8 opened"
+   "via": "sitemap: 2089 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -1231,7 +1231,7 @@
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "unclear",
+   "why": "no_match",
    "via": "feed"
   },
   {
@@ -1340,7 +1340,7 @@
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8675 pages, 27 design, 27 opened"
+   "via": "sitemap: 8662 pages, 27 design, 27 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1944,8 +1944,8 @@
   "on": true
  },
  "boards": {
-  "tracked": 292,
-  "ok": 274,
+  "tracked": 284,
+  "ok": 275,
   "failed": [
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
@@ -1953,19 +1953,9 @@
     "error": "FetchError: 403 Forbidden https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web"
    },
    {
-    "key": "generic:https://www.meska.hu/Karrier",
-    "company": "Meska",
-    "error": "FetchError: URLError https://www.meska.hu/Karrier"
-   },
-   {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/orbisk/jobs"
-   },
-   {
-    "key": "generic:https://join.nothing.tech/careers/",
-    "company": "Nothing",
-    "error": "FetchError: URLError https://join.nothing.tech/careers/"
    },
    {
     "key": "ashby:toggl",
@@ -2001,46 +1991,6 @@
     "key": "generic:https://jobs.lifesum.com/",
     "company": "Lifesum",
     "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
-   },
-   {
-    "key": "ashby:alpaca",
-    "company": "alpaca research",
-    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/alpaca?includeCompensation=true"
-   },
-   {
-    "key": "teamtailor:na",
-    "company": "Hybrid",
-    "error": "FetchError: 404 Not Found https://na.teamtailor.com/jobs.rss"
-   },
-   {
-    "key": "greenhouse-eu:finom",
-    "company": "Finom",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/finom/jobs"
-   },
-   {
-    "key": "greenhouse-eu:larkinlanefilmsbudapest",
-    "company": "Larkin Lane Films Budapest Kft.",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/larkinlanefilmsbudapest/jobs"
-   },
-   {
-    "key": "greenhouse-eu:skdse",
-    "company": "Skdse",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/skdse/jobs"
-   },
-   {
-    "key": "ashby:mastodon",
-    "company": "Mastodon",
-    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/mastodon?includeCompensation=true"
-   },
-   {
-    "key": "ashby:Alpaca",
-    "company": "Alpaca",
-    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/Alpaca?includeCompensation=true"
-   },
-   {
-    "key": "greenhouse-eu:sahajsoftware",
-    "company": "Sahaj Software",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/sahajsoftware/jobs"
    }
   ],
   "discovered": 104
@@ -2051,10 +2001,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 57,
-  "results": 241,
+  "queries": 21,
+  "results": 138,
   "boards_found": 0,
-  "jobs": 29,
+  "jobs": 9,
   "errors": 0
  },
  "leads": {
@@ -2078,22 +2028,22 @@
    },
    "Google News (en): Fair trade & sourcing": {
     "ok": true,
-    "count": 0,
+    "count": 1,
     "error": null
    },
    "Google News (en): Repair, resale & rental": {
     "ok": true,
-    "count": 5,
+    "count": 6,
     "error": null
    },
    "Google News (en): Recycling & waste": {
     "ok": true,
-    "count": 12,
+    "count": 10,
     "error": null
    },
    "Google News (en): Digital minimalism": {
     "ok": true,
-    "count": 6,
+    "count": 5,
     "error": null
    },
    "Google News (en): Mobility": {
@@ -2103,12 +2053,12 @@
    },
    "Google News (en): NGO & civic platforms": {
     "ok": true,
-    "count": 5,
+    "count": 6,
     "error": null
    },
    "Google News (en): Food & alt protein": {
     "ok": true,
-    "count": 4,
+    "count": 3,
     "error": null
    },
    "Google News (en): Climate & nature": {
@@ -2123,12 +2073,12 @@
    },
    "Google News (en): (Hungarian OR Budapest) startup (raises ": {
     "ok": true,
-    "count": 3,
+    "count": 5,
     "error": null
    },
    "Google News (en): (CEE OR \"Central Europe\" OR Poland OR Cz": {
     "ok": true,
-    "count": 10,
+    "count": 11,
     "error": null
    },
    "Google News (hu): startup (befektetés OR tőkebevonás OR mi": {
@@ -2138,7 +2088,7 @@
    },
    "Google News (hu): Climate & nature": {
     "ok": true,
-    "count": 6,
+    "count": 3,
     "error": null
    },
    "EU-Startups funding": {
@@ -2181,14 +2131,14 @@
     "count": 20,
     "error": null
    },
-   "Design Gigs for Good": {
-    "ok": true,
-    "count": 20,
-    "error": null
-   },
    "ReliefWeb": {
     "ok": true,
     "count": 2,
+    "error": null
+   },
+   "Design Gigs for Good": {
+    "ok": true,
+    "count": 20,
     "error": null
    },
    "EU tenders (TED)": {
@@ -2199,9 +2149,9 @@
   }
  },
  "tidy": {
-  "merged": 169,
-  "stale": 52,
-  "nameless": 11
+  "merged": 26,
+  "stale": 4,
+  "nameless": 7
  },
  "hidden": [],
  "hidden_jobs": []
