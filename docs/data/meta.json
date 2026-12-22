@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-22T05:08:15+00:00",
- "duration_s": 180,
+ "updated": "2026-12-22T17:06:30+00:00",
+ "duration_s": 203,
  "full": false,
  "counts": {
-  "open": 4563,
-  "new_today": 11,
-  "hu_yes": 128,
+  "open": 4552,
+  "new_today": 141,
+  "hu_yes": 127,
   "alerts": 0,
-  "closed_recent": 1702
+  "closed_recent": 1848
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 302,
+   "count": 294,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 27,
+   "count": 25,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 10,
+   "count": 11,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 6,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 20,
+   "count": 22,
    "error": null,
    "note": null,
    "impact": false,
@@ -487,7 +487,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 20,
+   "count": 18,
    "error": null,
    "note": null,
    "impact": true,
@@ -559,7 +559,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 28,
+   "count": 30,
    "error": null,
    "note": "Moved to careers.speedinvest.com",
    "impact": false,
@@ -595,7 +595,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 30,
+   "count": 32,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 165,
+   "count": 151,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 40,
+   "count": 41,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2089 pages, 8 design, 8 opened"
+   "via": "sitemap: 2118 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -1747,7 +1747,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 6,
+   "count": 7,
    "error": null,
    "note": null,
    "impact": false,
@@ -1765,14 +1765,14 @@
    "search": false,
    "adapter": "roundup",
    "ok": true,
-   "count": 4,
+   "count": 3,
    "error": null,
    "note": "Weekly roundup. Every company job board it links to is tracked daily from then on.",
    "impact": true,
    "direct": "https://jessica.tech/blog/",
    "closed": false,
    "why": "ok",
-   "via": "2 posts, 376 links"
+   "via": "2 posts, 335 links"
   },
   {
    "id": "anywhereroles",
@@ -1891,7 +1891,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 9,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": false,
@@ -1902,50 +1902,50 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-21T14:30:02.081861+00:00",
+  "generated_at": "2026-12-22T14:30:02.771599+00:00",
   "ok": true,
-  "read": "2026-12-21",
-  "jobs": 5581,
-  "rows": 71137,
-  "seconds": 36,
+  "read": "2026-12-22",
+  "jobs": 5616,
+  "rows": 72246,
+  "seconds": 47,
   "sources": [
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "eures": 638,
-   "workday": 555,
-   "builtin": 531,
-   "ashby": 527,
-   "smartrecruiters": 422,
-   "successfactors": 348,
-   "greenhouse": 315,
-   "teamtailor": 256,
-   "workable": 238,
-   "oracle": 177,
-   "wellfound": 145,
+   "eures": 615,
+   "workday": 565,
+   "builtin": 555,
+   "ashby": 524,
+   "smartrecruiters": 427,
+   "successfactors": 347,
+   "greenhouse": 313,
+   "teamtailor": 265,
+   "workable": 234,
+   "oracle": 181,
+   "wellfound": 143,
    "zoho_recruit": 109,
-   "phenom": 101,
-   "lever": 100,
-   "recruitee": 95,
-   "bamboohr": 85,
-   "personio": 81,
-   "breezy": 72,
+   "phenom": 100,
+   "lever": 96,
+   "recruitee": 96,
+   "personio": 82,
+   "bamboohr": 79,
+   "breezy": 74,
    "manatal": 63,
-   "eightfold": 58,
-   "jazzhr": 49,
-   "join_com": 47,
+   "eightfold": 57,
+   "jazzhr": 52,
+   "join_com": 50,
    "pinpoint": 44,
-   "avature": 40,
-   "gem": 40
+   "avature": 41,
+   "gem": 35
   },
   "covered_boards": 70081,
   "skipped_boards": 219,
   "on": true
  },
  "boards": {
-  "tracked": 284,
-  "ok": 275,
+  "tracked": 287,
+  "ok": 279,
   "failed": [
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
@@ -1988,12 +1988,12 @@
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
    },
    {
-    "key": "generic:https://jobs.lifesum.com/",
-    "company": "Lifesum",
-    "error": "FetchError: 404 Not Found https://jobs.lifesum.com/"
+    "key": "greenhouse-eu:nesta",
+    "company": "Nesta",
+    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/nesta/jobs"
    }
   ],
-  "discovered": 104
+  "discovered": 107
  },
  "companies": {
   "total": 529,
@@ -2001,10 +2001,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 21,
-  "results": 138,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 9,
+  "jobs": 0,
   "errors": 0
  },
  "leads": {
@@ -2149,9 +2149,9 @@
   }
  },
  "tidy": {
-  "merged": 26,
-  "stale": 4,
-  "nameless": 7
+  "merged": 170,
+  "stale": 58,
+  "nameless": 5
  },
  "hidden": [],
  "hidden_jobs": []
