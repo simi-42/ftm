@@ -214,6 +214,7 @@ details.facet summary .on{font:500 12px "Geist Mono",monospace;color:var(--acc);
 .co-row .news{grid-column:2/-1;font-size:14px;margin:2px 0 0;padding:0;list-style:none}
 .btn.nope{min-height:34px;font-size:13px;padding:0 10px;color:var(--mute)}
 .chip.funded{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-weight:500}
+.chip.stage{background:transparent;box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
 .chip.list{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
 .chip.list.ftm{box-shadow:inset 0 0 0 1px var(--ink);font-weight:500}
 .chip.gig{background:transparent;box-shadow:inset 0 0 0 1px var(--mute)}
@@ -333,7 +334,7 @@ const LABELS = {
   place: {hungary:"Hungary", remote:"Fully remote", probably:"Probably remote", elsewhere:"Elsewhere"},
   kind: {job:"Jobs", gig:"Gigs (freelance, contract, tenders)"},
   age: {"1":"Last 24 hours", "3":"Last 3 days", "7":"Last 7 days", "14":"Last 14 days", "30":"Last 30 days", "0":"Any time"},
-  tag: {ftm:"Follow the Money", "funding-news":"Found in funding news", impact:"Impact & sustainability", hungary:"Hungarian companies", "top-eu":"Top EU startups", "design-forward":"Design-forward", "remote-first":"Remote-first", fintech:"Fintech", health:"Health", edtech:"Edtech", tech4good:"Tech for good", discovered:"Found by the radar"},
+  tag: {ftm:"Follow the Money", impact:"Impact & sustainability", hungary:"Hungarian companies", "top-eu":"Top EU startups", "design-forward":"Design-forward", "remote-first":"Remote-first", fintech:"Fintech", health:"Health", edtech:"Edtech", tech4good:"Tech for good", discovered:"Found by the radar"},
   wp: {remote:"Remote", hybrid:"Hybrid", onsite:"Office", unknown:"Not stated"},
   emp: {"full-time":"Full-time", "part-time":"Part-time", contract:"Contract", freelance:"Freelance", tender:"Public tender", none:"Not stated"},
   sen: {senior:"Senior", lead:"Lead / manager", staff:"Staff", principal:"Principal", head:"Head / director", mid:"Mid", unspecified:"Not stated"},
@@ -342,23 +343,24 @@ const LABELS = {
   type: {}, cat: {}, region: {},
   live: {verified:"On company board today", "page live":"Page checked", listed:"Listed on a board", unverified:"Couldn't check", closed:"Closed"},
   has: {yes:"Has matching openings", no:"No matching openings"},
+  stage: {Early:"Early (pre-seed, seed)", Growth:"Growth (Series A–B)", Scale:"Scale (Series C+)", none:"No round found"},
   other: {funded:"Recently funded", noflags:"Hide ones needing another language", closed:"Show closed openings"},
 };
 // Facets per view. Openings filters also decide which openings a company counts as "matching".
 const FACETS = {
   open: [["place","Where"],["kind","Kind"],["age","Posted"],["tag","Company list"],["cat","Category"],["wp","Workplace"],["emp","Employment type"],["sen","Seniority"],["fam","Role"],["src","Found on"],["other","Other"]],
-  cos:  [["tag","Company list"],["cat","Category"],["region","Region"],["type","Type"],["has","Openings"],["place","Openings: where"],["kind","Openings: kind"],["age","Openings: posted"],["other","Other"]],
+  cos:  [["tag","Company list"],["cat","Category"],["region","Region"],["type","Type"],["has","Openings"],["stage","Funding stage"],["place","Openings: where"],["kind","Openings: kind"],["age","Openings: posted"],["other","Other"]],
 };
 const SINGLE = new Set(["age"]);
 const GROUPS = {
   open: {none:"No grouping", company:"Company", cat:"Category", place:"Where", kind:"Kind", tag:"Company list", week:"Week posted"},
-  cos:  {cat:"Category", region:"Region", type:"Type", tag:"Company list", none:"No grouping"},
+  cos:  {cat:"Category", stage:"Funding stage", region:"Region", type:"Type", tag:"Company list", none:"No grouping"},
 };
 const SORTS = {
   open: {new:"Newest first", rel:"Most relevant"},
   cos:  {openings:"Most matching openings", funded:"Recently funded first", name:"Name"},
 };
-const DEFAULTS = {q:"", place:["hungary","remote"], kind:["job","gig"], age:["3"], tag:[], ctag:["ftm","funding-news"], has:["yes"], cat:[], region:[], type:[], wp:[], emp:[],
+const DEFAULTS = {q:"", place:["hungary","remote"], kind:["job","gig"], age:["3"], tag:[], ctag:["ftm"], has:["yes"], stage:[], cat:[], region:[], type:[], wp:[], emp:[],
   sen:["senior","lead","staff","principal","head","unspecified"], fam:[], src:[], other:[], cother:[], newonly:false,
   sort:{open:"new", cos:"openings"}, group:{open:"none", cos:"cat"}};
 let F = Object.assign(JSON.parse(JSON.stringify(DEFAULTS)), store.get("ftm-filters2", {}));
@@ -470,6 +472,7 @@ const CO_TESTS = {
   tag: (c, v) => (c.tags || []).some(t => v.includes(t)),
   cat: (c, v) => (c.cats || []).some(x => v.includes(x)),
   region: (c, v) => v.includes(c.region || "Not stated"),
+  stage: (c, v) => v.includes((c.round && c.round.s) || "none"),
   type: (c, v) => v.includes(c.type || "Not stated"),
   has: (c, v, m = MATCH) => v.includes((m.get(normCo(c.n)) || []).length ? "yes" : "no"),
   other: (c, v) => !v.includes("funded") || !!c.recent,
@@ -513,6 +516,7 @@ function card(j){
   if (j.kind === "gig") chips.push(`<span class="chip gig">Gig</span>`);
   if (tagsOf(j).includes("impact")) chips.push(`<span class="chip imp" title="${esc(j.imp || "Impact")}">Impact</span>`);
   if (co && co.recent) chips.push(`<span class="chip funded" title="${esc((co.news || [])[0]?.t || "")}">Recently funded</span>`);
+  if (co && co.round) chips.push(`<span class="chip stage" title="Latest round found in the news">${esc(co.round.r)}${co.round.d ? " · " + esc(roundDate(co.round.d)) : ""}</span>`);
   const pl = placesOf(j)[0];
   chips.push(`<span class="chip ${PLACE_CLS[pl]}" title="${esc(LABELS.place[pl])}">${esc(j.huw || LABELS.place[pl])}</span>`);
   if (j.loc && j.loc !== j.huw) chips.push(`<span class="chip">${esc(j.loc)}</span>`);
@@ -554,7 +558,9 @@ function coRow(c){
     : `<span class="small mute">${c.jobs ? "No matching openings" : c.board ? "No design openings" : "No job board found"}</span>`)
     + `<button class="btn nope" type="button" data-hide="${esc(c.n)}" title="Hide this company and all its openings" aria-label="Not interested in ${esc(c.n)}">✕</button>`;
   const lists = (c.tags || []).filter(t => LABELS.tag[t]).sort((a, b) => (b === "ftm") - (a === "ftm"));
+  const via = [(c.tags || []).includes("funding-news") ? "found in funding news" : "", c.backers ? "backed by " + c.backers.join(", ") : ""].filter(Boolean).join(" · ");
   const chips = (c.recent ? [`<span class="chip funded">Recently funded</span>`] : [])
+    .concat(c.round ? [`<span class="chip stage" title="${esc(LABELS.stage[c.round.s] || "")}">${esc([c.round.r, c.round.a, roundDate(c.round.d)].filter(Boolean).join(" · "))}</span>`] : [])
     .concat(lists.map(t => `<span class="chip list${t === "ftm" ? " ftm" : ""}" title="On this company list">${esc(LABELS.tag[t])}</span>`))
     .concat((c.cats || []).map(x => `<span class="chip imp">${esc(x)}</span>`))
     .concat(c.offer ? [`<span class="chip">${esc(c.offer)}</span>`] : []).concat(c.bcorp ? [`<span class="chip">B Corp</span>`] : []);
@@ -564,11 +570,14 @@ function coRow(c){
     <span class="jobs">${jobsCell}</span>
     ${c.about ? `<p>${esc(c.about)}</p>` : ""}
     ${c.funding ? `<p><b>Funding:</b> ${esc(c.funding)}</p>` : ""}
+    ${via ? `<p class="small">${esc(via.charAt(0).toUpperCase() + via.slice(1))}</p>` : ""}
     ${c.news ? `<ul class="news">${c.news.slice(0, 3).map(n => `<li><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a> <span class="mute small">${esc(n.d || "")}</span></li>`).join("")}</ul>` : ""}
     <div class="chips">${chips.join("")}</div>
     ${open && matches.length ? `<div class="open">${sortOpen(matches.slice()).map(m => `<div><a href="${esc(m.apply || m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a> <span class="small mute">${esc([m.huw || LABELS.place[placesOf(m)[0]], m.loc, ago(ageDays(m))].filter(Boolean).join(" · "))}</span></div>`).join("")}</div>` : ""}
   </article>`;
 }
+
+const roundDate = d => { if (!d) return ""; const t = new Date(d); return isNaN(t) ? "" : t.toLocaleDateString("en-GB", {month: "short", year: "numeric"}); };
 
 /* ---------- grouping and sorting ---------- */
 function sortOpen(rows){
@@ -594,13 +603,14 @@ function groupOf(x){
   } else {
     if (g === "cat") return (x.cats || [])[0] || "Uncategorised";
     if (g === "region") return x.region || "Region not stated";
+    if (g === "stage") return LABELS.stage[(x.round && x.round.s) || "none"];
     if (g === "type") return x.type || "Type not stated";
     if (g === "tag") { const t = (x.tags || []).find(t => LABELS.tag[t]); return t ? LABELS.tag[t] : "Not on a list"; }
   }
   return "";
 }
 const LAST = /^(Uncategorised|Not on a list|Region not stated|Type not stated|Company not stated|Date unknown|Older)$/;
-const ORDER = {place: Object.values(LABELS.place), week: ["This week","Last week","This month","Older","Date unknown"], kind: ["Jobs","Gigs"]};
+const ORDER = {place: Object.values(LABELS.place), stage: Object.values(LABELS.stage), week: ["This week","Last week","This month","Older","Date unknown"], kind: ["Jobs","Gigs"]};
 function grouped(rows){
   const g = F.group[TAB];
   if (g === "none") return [["", rows]];
@@ -717,6 +727,7 @@ function buildLabels(){
   LABELS.type = Object.fromEntries([...new Set(COS.map(c => c.type || "Not stated"))].sort((a, b) => (a === "Not stated") - (b === "Not stated") || a.localeCompare(b)).map(r => [r, r]));
   const present = new Set(COS.flatMap(c => c.tags || []));
   for (const t of Object.keys(LABELS.tag)) if (!present.has(t)) delete LABELS.tag[t];
+  F.ctag = F.ctag.filter(t => LABELS.tag[t]); F.tag = F.tag.filter(t => LABELS.tag[t]);
   $("#q").value = F.q;
 }
 

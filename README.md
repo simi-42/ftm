@@ -20,6 +20,14 @@ Two tabs:
 - **Openings**: jobs from company boards, job boards and search, plus gigs from ReliefWeb, Design Gigs for Good and EU tenders (TED).
 - **Companies**: opens on your Follow the Money companies and newly funded ones, grouped by category. Clear the Company list filter to see every followed company. The openings filters (Where, Kind, Posted) filter companies too: by default only companies with matching openings show; tick "No matching openings" under Openings to see the whole list. Each shows what it does, its funding news, and its openings that match the Openings filters (click to list them). A story about a followed company marks it "Recently funded" for 90 days; a newly funded company that isn't followed yet is added as "Found in funding news".
 
+**Follow the Money** is one company list made of three sources:
+
+- the tracker companies in `config/companies.json` (tag `ftm`);
+- **VC portfolios**: once a month each fund in `config/funders.json` that has a `portfolio` page is read, and the European companies it links to join the list ("Backed by …"). European = a European web address or European places on the homepage; for funds outside Europe only clearly European companies count. Pages that can't be read this way appear under "Boards to check yourself";
+- **funding news**: newly funded companies in your categories ("Found in funding news").
+
+**Funding stage**: the latest round from funding news ("Series A · €12M · Mar 2026"), looked up every 60 days for companies with no recent story. Early = pre-seed/seed, Growth = Series A–B, Scale = Series C and later; without a named round the size estimates it (under €3M early, up to €30M growth, above that scale). Filter and group by it on the Companies tab.
+
 **Hide company**: the button on a job or company card hides that company and all its openings. With a GitHub token saved under Sources it is written to `hidden_companies` in `config/filters.json`, so it is hidden on every device and its jobs are no longer collected. "Hide job" hides a single posting the same way (`hidden_jobs`). "Hidden companies" and "Hidden jobs" in the sidebar bring them back.
 
 ## Checks on every run

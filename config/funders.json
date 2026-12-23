@@ -1,896 +1,1475 @@
 {
- "_about": "Funders and programmes from the Follow the Money tracker. Funding news that names one of them gets a 'Funder you follow' label.",
- "funders": [
-  {
-   "id": "ffg",
-   "name": "Fashion for Good (+ Good Fashion Fund)",
-   "type": "Accelerator",
-   "site": "https://www.fashionforgood.com",
-   "where": "Amsterdam, NL",
-   "focus": "Fashion supply-chain innovation; its fund invests in implementing it",
-   "link": "https://www.fashionforgood.com/investment-hub/our-investments/"
-  },
-  {
-   "id": "circcap",
-   "name": "Circularity Capital",
-   "type": "Private equity",
-   "site": "https://www.circularitycapital.com",
-   "where": "Edinburgh, UK",
-   "focus": "European growth-stage circular economy",
-   "link": "https://www.circularitycapital.com/portfolio"
-  },
-  {
-   "id": "fourimpact",
-   "name": "4impact",
-   "type": "VC",
-   "site": "https://www.4impact.vc",
-   "where": "Netherlands",
-   "focus": "Seed-stage tech for good",
-   "link": "https://www.4impact.vc/portfolio"
-  },
-  {
-   "id": "regenvc",
-   "name": "Regeneration.VC",
-   "type": "VC",
-   "site": "https://regeneration.vc",
-   "where": "Global",
-   "focus": "Circular and regenerative consumer solutions",
-   "link": "https://regeneration.vc/portfolio"
-  },
-  {
-   "id": "spin",
-   "name": "Spin Ventures",
-   "type": "VC",
-   "site": "https://spin.vc",
-   "where": "London & Amsterdam",
-   "focus": "Circular supply chains, regenerative materials, re-commerce",
-   "link": "https://parsers.vc/startup/spin.vc"
-  },
-  {
-   "id": "alante",
-   "name": "Alante Capital",
-   "type": "VC",
-   "site": "https://www.alantecapital.com",
-   "where": "Denver, US",
-   "focus": "Sustainable apparel lifecycle",
-   "link": "https://parsers.vc/fund/alantecapital.com/"
-  },
-  {
-   "id": "tilia",
-   "name": "Tilia Impact Ventures",
-   "type": "VC",
-   "site": "https://tilia.vc",
-   "where": "Czechia (CEE)",
-   "focus": "CEE founders in climate, education and health",
-   "link": "https://unicorn-nest.com/funds/tilia-impact-ventures/"
-  },
-  {
-   "id": "wcf",
-   "name": "Working Capital Fund (Humanity United)",
-   "type": "VC",
-   "site": "https://www.workingcapitalfund.com",
-   "where": "US",
-   "focus": "Supply-chain labour and forced-labour tech",
-   "link": "https://parsers.vc/fund/workingcapitalfund.com"
-  },
-  {
-   "id": "partech",
-   "name": "Partech",
-   "type": "VC",
-   "site": "https://partechpartners.com",
-   "where": "Paris, FR",
-   "focus": "European tech; led Retraced's Series A",
-   "link": "https://siliconcanals.com/german-saas-startup-retraced-secures-15m/"
-  },
-  {
-   "id": "samaipata",
-   "name": "Samaipata",
-   "type": "VC",
-   "site": "https://samaipata.vc",
-   "where": "Madrid, ES",
-   "focus": "Seed-stage marketplaces and platforms",
-   "link": "https://siliconcanals.com/german-saas-startup-retraced-secures-15m/"
-  },
-  {
-   "id": "etf",
-   "name": "ETF Partners · BNP Paribas Solar Impulse",
-   "type": "VC",
-   "site": "https://www.etf.partners",
-   "where": "Europe",
-   "focus": "Impact VCs that co-led Fairly Made's Series B",
-   "link": "https://www.esgtoday.com/sustainable-fashion-startup-fairly-made-raises-16-million-to-help-brands-track-supply-chain-impact/"
-  },
-  {
-   "id": "speedinvest",
-   "name": "Speedinvest",
-   "type": "VC",
-   "site": "https://www.speedinvest.com",
-   "where": "Vienna, AT",
-   "focus": "Early-stage generalist with several circular companies",
-   "link": "https://www.speedinvest.com/portfolio/lizee"
-  },
-  {
-   "id": "fpc",
-   "name": "Future Planet Capital",
-   "type": "VC",
-   "site": "https://www.futureplanetcapital.com",
-   "where": "UK",
-   "focus": "Mission-driven, mostly deep tech",
-   "link": "https://www.vcbacked.co/directory/investors/future-planet-capital"
-  },
-  {
-   "id": "rubio",
-   "name": "Rubio Impact Ventures",
-   "type": "VC",
-   "site": "https://rubio.vc",
-   "where": "Amsterdam, NL",
-   "focus": "Impact companies, mostly energy and health",
-   "link": "https://rubio.getro.com/companies"
-  },
-  {
-   "id": "satgana",
-   "name": "Satgana",
-   "type": "VC",
-   "site": "https://www.satgana.com",
-   "where": "Europe & Africa",
-   "focus": "Early-stage climate and sustainability",
-   "link": "https://www.satgana.com/"
-  },
-  {
-   "id": "refashiond",
-   "name": "REFASHIOND Ventures",
-   "type": "VC",
-   "site": "https://refashiond.com",
-   "where": "New York, US",
-   "focus": "Supply-chain tech and fashion manufacturing, pre-seed and seed",
-   "link": "https://www.openvc.app/investor-lists/fashion-investors"
-  },
-  {
-   "id": "interactive",
-   "name": "Interactive Venture Partners",
-   "type": "VC",
-   "site": "",
-   "where": "US",
-   "focus": "Backed Munch (2026)",
-   "link": "https://www.vg.hu/nemzetkozi-gazdasag/2026/01/munch-elelmiszer-gazdasag-befektetes-kozep-europa-app"
-  },
-  {
-   "id": "xventures",
-   "name": "X-Ventures",
-   "type": "VC",
-   "site": "",
-   "where": "Hungary",
-   "focus": "Backed Plantcraft (2019)",
-   "link": "https://bbj.hu/budapest/gastronomy/food/hungarian-vegan-food-producer-to-enter-u-s-market/"
-  },
-  {
-   "id": "tinshed",
-   "name": "Tin Shed Ventures (Patagonia)",
-   "type": "Corporate VC",
-   "site": "",
-   "where": "Ventura, US",
-   "focus": "Regenerative agriculture, nature, responsible supply chains",
-   "link": "https://altss.com/profile/tin-shed-ventures"
-  },
-  {
-   "id": "purposev",
-   "name": "Purpose (Ventures + steward-owned directory)",
-   "type": "Steward-ownership fund",
-   "site": "https://purpose-economy.org",
-   "where": "Hamburg, DE",
-   "focus": "Companies that can't be sold off for an exit; closest to degrowth",
-   "link": "https://purpose-economy.org/en/companies/"
-  },
-  {
-   "id": "hiventures",
-   "name": "Hiventures",
-   "type": "State fund",
-   "site": "https://hiventures.hu",
-   "where": "Budapest, HU",
-   "focus": "State VC; new HUF 17bn early-stage fund (2026)",
-   "link": "https://hiventures.hu/portfolio-cegek/"
-  },
-  {
-   "id": "kekbolygo",
-   "name": "Kék Bolygó (Blue Planet) Climate Fund",
-   "type": "State fund",
-   "site": "",
-   "where": "Budapest, HU",
-   "focus": "Climate, environment and water; HUF 10bn",
-   "link": "https://superscout.co/investor/kek-bolygo-tokealapok-blue-planet-venture-capital"
-  },
-  {
-   "id": "laudes",
-   "name": "Laudes Foundation",
-   "type": "Foundation",
-   "site": "https://www.laudesfoundation.org",
-   "where": "Switzerland / NL",
-   "focus": "Garment workers' rights, forced labour, circular fashion",
-   "link": "https://www.laudesfoundation.org/how-we-work/grants-database/"
-  },
-  {
-   "id": "fastforward",
-   "name": "Fast Forward",
-   "type": "Accelerator",
-   "site": "https://www.ffwd.org",
-   "where": "San Francisco, US",
-   "focus": "Accelerator for tech nonprofits; runs the Tech Nonprofit Job Board",
-   "link": "https://www.ffwd.org/blog/meet-the-2026-accelerator-cohort"
-  },
-  {
-   "id": "proveg",
-   "name": "ProVeg Incubator",
-   "type": "Accelerator",
-   "site": "https://provegincubator.com",
-   "where": "Berlin, DE",
-   "focus": "Alt-protein startups; free programme twice a year",
-   "link": "https://pitchbook.com/profiles/investor/277386-76"
-  },
-  {
-   "id": "impacthub",
-   "name": "Impact Hub Budapest",
-   "type": "Accelerator",
-   "site": "https://budapest.impacthub.net",
-   "where": "Budapest, HU",
-   "focus": "Social-enterprise idea programme with OTP Bank (Nov 2026–Feb 2027)",
-   "link": "https://budapest.impacthub.net/ongoing/"
-  },
-  {
-   "id": "trustex",
-   "name": "TRUSTEX (Horizon Europe, 2025–27)",
-   "type": "EU project",
-   "site": "",
-   "where": "EU",
-   "focus": "Textile producer-responsibility (EPR) schemes; €7.0M",
-   "link": "https://cordis.europa.eu/project/id/101181901"
-  },
-  {
-   "id": "cisutac",
-   "name": "CISUTAC (Horizon Europe, 2022–26)",
-   "type": "EU project",
-   "site": "https://www.cisutac.eu",
-   "where": "EU",
-   "focus": "Circular textiles; €8.0M",
-   "link": "https://cordis.europa.eu/project/id/101060375"
-  },
-  {
-   "id": "circulatex",
-   "name": "Circula-TEX (Horizon Europe)",
-   "type": "EU project",
-   "site": "",
-   "where": "EU",
-   "focus": "Harmonised textile EPR across EU countries",
-   "link": "https://texfash.com/update/new-circula-tex-project-aims-to-revolutionise-textile-waste-management-in-europe"
-  },
-  {
-   "id": "plooto",
-   "name": "Plooto (Horizon Europe, 2023–25)",
-   "type": "EU project",
-   "site": "",
-   "where": "EU",
-   "focus": "Digital product passports for metals and composites",
-   "link": "https://cordis.europa.eu/project/id/101092008"
-  },
-  {
-   "id": "texdan",
-   "name": "Interreg Danube: TEX-DAN & Green-Tex",
-   "type": "EU project",
-   "site": "https://interreg-danube.eu",
-   "where": "Danube region",
-   "focus": "Circular textiles; awards a 'Made in Danube' label",
-   "link": "https://www.mgfu.hu/medias/1163/tex-danminosites_hir.pdf"
-  },
-  {
-   "id": "eic",
-   "name": "EIC Accelerator winners",
-   "type": "EU programme",
-   "site": "https://eic.ec.europa.eu",
-   "where": "EU",
-   "focus": "Deep-tech startups; 2025 list (61) and Jan–Mar 2026 list (38)",
-   "link": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en"
-  },
-  {
-   "id": "eitum",
-   "name": "EIT Urban Mobility",
-   "type": "EU programme",
-   "site": "https://www.eiturbanmobility.eu",
-   "where": "EU",
-   "focus": "Up to €2.5M co-investment in shared-mobility and public-transport startups",
-   "link": "https://www.eit.europa.eu/our-activities/opportunities/financial-support-startups-open-call-2026"
-  },
-  {
-   "id": "eitmanuf",
-   "name": "EIT Manufacturing",
-   "type": "EU programme",
-   "site": "https://www.eitmanufacturing.eu",
-   "where": "EU",
-   "focus": "Manufacturing innovation; featured Manufy",
-   "link": "https://eitmanufacturing.eu/what-we-do/thought-leadership/signals/interview-ethical-manufacturing"
-  },
-  {
-   "id": "eitfood",
-   "name": "EIT Food in Hungary (PANNON Pro, Campden BRI)",
-   "type": "EU programme",
-   "site": "https://www.eitfood.eu",
-   "where": "Hungary",
-   "focus": "Agrifood startup programmes",
-   "link": "https://www.klimainnovacio.hu/en/programme/eit-food-startup-programmes"
-  },
-  {
-   "id": "eitrib",
-   "name": "EIT Regional Innovation Booster",
-   "type": "EU programme",
-   "site": "https://www.eit.europa.eu",
-   "where": "Hungary",
-   "focus": "Hungary joins from 2026",
-   "link": "https://www.eit.europa.eu/sites/default/files/2025-12/Hungary%20MoU%20Signature_PR_0.pdf"
-  },
-  {
-   "id": "huother",
-   "name": "Other Hungarian EU money (GINOP, LIFE)",
-   "type": "EU programme",
-   "site": "",
-   "where": "Hungary",
-   "focus": "GINOP 'Market Mate' for social enterprises (ended 2022); LIFE 'Wasteless' food-waste project",
-   "link": "https://mgfu.hu/en/page/projektjeink"
-  },
-  {
-   "id": "rehubs",
-   "name": "ReHubs (Euratex)",
-   "type": "Industry alliance",
-   "site": "",
-   "where": "Europe",
-   "focus": "Investment in European textile recycling",
-   "link": "https://fashionunited.uk/press/business/rehubs-officially-welcomes-its-first-partners-and-kick-starts-operations/2023120672979"
-  },
-  {
-   "id": "tvmk",
-   "name": "Social Enterprise of the Year 2026 (TVMK)",
-   "type": "Award",
-   "site": "https://tarsadalmivallalkozaskoalicio.hu",
-   "where": "Hungary",
-   "focus": "Hungarian social enterprises; Erste and KÖVET give special prizes",
-   "link": "https://tarsadalmivallalkozaskoalicio.hu/hirek/2026/10/09/ilyen-volt-a-iv-tarsadalmi-vallalkozasok-napja/"
-  },
-  {
-   "id": "eitcc",
-   "name": "EIT Culture & Creativity: Fashion Adaptor",
-   "type": "EU programme",
-   "site": "https://eit-culture-creativity.eu",
-   "where": "EU",
-   "focus": "10-week circular programme for small fashion brands; separate €6M NEB Academy 'Fashion Shift' call (Jun 2026)",
-   "link": "https://www.lovguiden.dk/en/det-offentlige/det-europaeiske-institut-for-innovation-og-teknologi/2026-03-17-cirkulaer-mode-i-praksis-12-brands-afslutter-eits-fashion-adaptor-program"
-  },
-  {
-   "id": "rockaway",
-   "name": "Rockaway Ventures",
-   "type": "VC",
-   "site": "https://www.rockawaycapital.com",
-   "where": "Prague, CZ",
-   "focus": "CEE late-seed and Series A; €55M fund",
-   "link": "https://www.vestbee.com/insights/articles/rockaway-ventures-backs-remix"
-  },
-  {
-   "id": "htgf",
-   "name": "High-Tech Gründerfonds (HTGF)",
-   "type": "VC",
-   "site": "https://www.htgf.de",
-   "where": "Bonn, DE",
-   "focus": "German seed fund; led reverse.fashion's pre-seed extension",
-   "link": "https://www.thesaasnews.com/news/reverse-fashion-raises-seven-figure-pre-seed-extension"
-  },
-  {
-   "id": "coinvest",
-   "name": "Coinvest Capital (+ Firstpick, NGL Ventures, Purpose Tech)",
-   "type": "VC",
-   "site": "https://coinvest.lt",
-   "where": "Vilnius, LT",
-   "focus": "Baltic early-stage; led Tingit's €1.5M round",
-   "link": "https://tech.eu/2026/02/19/tingit-raises-eur15m-to-scale-ai-powered-repair-platform-across-europe/"
-  },
-  {
-   "id": "vnyxinv",
-   "name": "Baltic Business Angels · Squads Fund · RVO",
-   "type": "VC",
-   "site": "https://www.balticbusinessangels.com",
-   "where": "Baltics / NL",
-   "focus": "Backed VNYX (May 2026); RVO is a Dutch government R&D grant",
-   "link": "https://startupmap.iamsterdam.com/news/note/vnyx-raises-over-1m-to-make-fashion-resale-faster-than-burning"
-  },
-  {
-   "id": "swg",
-   "name": "Startup Wise Guys",
-   "type": "Accelerator",
-   "site": "https://startupwiseguys.com",
-   "where": "Tallinn, EE",
-   "focus": "CEE/Baltic accelerator; put €400k into Zerow",
-   "link": "https://vestbee.com/insights/articles/zerow-secures-400-k"
-  },
-  {
-   "id": "aimpact",
-   "name": "A-Impact",
-   "type": "VC",
-   "site": "",
-   "where": "Italy",
-   "focus": "Italian impact investor; €350k into ID.EIGHT",
-   "link": "https://www.id-eight.com/en/blogs/news/a-impact-investe-350k-in-id-eight-il-brand-di-sneaker-sostenibili"
-  },
-  {
-   "id": "norrsken",
-   "name": "Norrsken (VC + foundation)",
-   "type": "VC",
-   "site": "https://www.norrsken.org",
-   "where": "Stockholm, SE",
-   "focus": "Impact VC; Quizrr is in its portfolio",
-   "link": "https://jobs.norrsken.org/jobs?q=designer"
-  },
-  {
-   "id": "atone",
-   "name": "At One Ventures",
-   "type": "VC",
-   "site": "https://www.atone.vc",
-   "where": "San Francisco, US",
-   "focus": "Climate and planet-positive startups; led Reuse's Series A",
-   "link": "https://www.gunder.com/en/news-insights/client-news/reuse-raises-dollar21-million-series-a"
-  },
-  {
-   "id": "mercia",
-   "name": "Mercia Ventures",
-   "type": "VC",
-   "site": "https://www.mercia.co.uk",
-   "where": "UK",
-   "focus": "UK regional VC; led givestar's round",
-   "link": "https://www.startupmag.co.uk/funding/givestar-2026-growth-funding/"
-  },
-  {
-   "id": "getfund",
-   "name": "GET Fund",
-   "type": "VC",
-   "site": "https://getfund.eu",
-   "where": "Munich, DE",
-   "focus": "Green European tech, early to growth stage: energy, food, manufacturing, buildings, mobility",
-   "link": "https://getfund.eu/#portfolio"
-  },
-  {
-   "id": "prelude",
-   "name": "Prelude Ventures",
-   "type": "VC",
-   "site": "https://www.preludeventures.com",
-   "where": "San Francisco, US",
-   "focus": "Early-stage climate",
-   "link": "https://www.preludeventures.com/portfolio"
-  },
-  {
-   "id": "ouvc",
-   "name": "Óbuda Uni Venture Capital (+ Sofia Angel Ventures)",
-   "type": "VC",
-   "site": "https://obudaunivc.com",
-   "where": "Budapest, HU",
-   "focus": "University-linked seed fund; co-invested €1M in denxpert",
-   "link": "https://obudaunivc.com/1-millio-euros-befektetest-kapott-egy-magyar-fenntarthatosagi-startup/"
-  },
-  {
-   "id": "dayone",
-   "name": "Day One Capital",
-   "type": "VC",
-   "site": "https://www.dayonecapital.com",
-   "where": "Budapest, HU",
-   "focus": "Seed and Series A software",
-   "link": "https://shizune.co/investors/climate-investors-hungary"
-  },
-  {
-   "id": "movens",
-   "name": "Movens Capital",
-   "type": "VC",
-   "site": "https://movens.vc",
-   "where": "Warsaw, PL",
-   "focus": "CEE seed; led Volteum's €2.5M round",
-   "link": "https://tech.eu/2026/06/08/volteum-bags-eur25m-to-power-ev-and-mixed-fleet-operations/"
-  },
-  {
-   "id": "lead",
-   "name": "Lead Ventures",
-   "type": "VC",
-   "site": "https://www.leadventures.hu",
-   "where": "Budapest, HU",
-   "focus": "Hungarian early-stage VC; backed Parkl",
-   "link": "https://startuponline.hu/public/kik-kaptak-a-legnagyobb-befekteteseket-iden-a-magyar-startup-okoszisztemaban"
-  },
-  {
-   "id": "greenawards",
-   "name": "Portfolio Green Awards 2026",
-   "type": "Award",
-   "site": "https://www.portfolio.hu",
-   "where": "Hungary",
-   "focus": "Hungarian sustainability awards: companies, innovations, good causes",
-   "link": "https://www.portfolio.hu/uzlet/20260904/a-fenntarthatosagban-kiemelkedo-programokat-dijazzuk-megvannak-a-2026-os-dontobe-jutottak-860502"
-  },
-  {
-   "id": "impactv",
-   "name": "Impact Ventures Hungary",
-   "type": "VC",
-   "site": "https://impactventures.hu",
-   "where": "Budapest, HU",
-   "focus": "Social and environmental impact startups in Hungary and CEE; €40M Impact Ventures III (EIF + Hungarian National Capital Holding, 2024)",
-   "link": "https://impactventures.hu/portfolio/"
-  }
- ],
- "lists": [
-  {
-   "id": "fairwear",
-   "name": "Fair Wear member brands",
-   "type": "Directory",
-   "site": "https://www.fairwear.org",
-   "focus": "90+ brands with audited labour practices (e.g. AEVOR, Affenzahn, blutsgeschwister)",
-   "link": "https://www.fairwear.org/brands-we-work-with"
-  },
-  {
-   "id": "tonys",
-   "name": "Tony's Open Chain members",
-   "type": "Directory",
-   "site": "https://tonysopenchain.com",
-   "focus": "Brands sourcing slave-free cocoa (Ben & Jerry's, Aldi, Waitrose, Huel…)",
-   "link": "https://tonysopenchain.com/whos-in"
-  },
-  {
-   "id": "cotech",
-   "name": "CoTech",
-   "type": "Directory",
-   "site": "https://www.coops.tech",
-   "focus": "25 worker co-ops in tech, several doing design for social good",
-   "link": "https://wiki.coops.tech/wiki/Members"
-  },
-  {
-   "id": "designdeclares",
-   "name": "Design Declares signatories",
-   "type": "Directory",
-   "site": "https://designdeclares.com",
-   "focus": "Studios committed to climate-aware design; includes CEE studios (Ergodesign PL, Creek and Pine HR, Protagonist HR, Drinking Water LV, Luain AT)",
-   "link": "https://designdeclares.com/"
-  },
-  {
-   "id": "zifera",
-   "name": "Sustainable Web Agencies Directory",
-   "type": "Directory",
-   "site": "https://zifera.io",
-   "focus": "Small sustainable web studios; impact-focused ones include Matt Lion, Goodtale (UK), Levytskyi & Co (Malta)",
-   "link": "https://zifera.io/sustainable-web-agencies"
-  },
-  {
-   "id": "civictech",
-   "name": "Civic Tech Field Guide: social impact design firms",
-   "type": "Directory",
-   "site": "https://directory.civictech.guide",
-   "focus": "Includes Populate (Madrid), Aptivate (Cambridge), CommonVC (London), IDEO.org",
-   "link": "https://directory.civictech.guide/listing-category/social-impact-design-firms"
-  },
-  {
-   "id": "scbd",
-   "name": "Social Change by Design Database",
-   "type": "Directory",
-   "site": "",
-   "focus": "150+ organisations doing most of their work on social-sector issues",
-   "link": "https://medium.com/greater-good-studio/social-change-by-design-database-v2-d9b044f77491"
-  },
-  {
-   "id": "bcorp",
-   "name": "B Corp directory",
-   "type": "Directory",
-   "site": "https://www.bcorporation.net",
-   "focus": "Certified B Corps; each company has a public profile with its score",
-   "link": "https://www.bcorporation.net/en-us/find-a-b-corp/"
-  },
-  {
-   "id": "sheet",
-   "name": "Your resource sheet (Mathijs Sterrenburg)",
-   "type": "Directory",
-   "site": "",
-   "focus": "Job boards, communities, funders and directories; mostly US climate and energy",
-   "link": "https://www.linkedin.com/in/mathijssterrenburg/"
-  },
-  {
-   "id": "gfi",
-   "name": "GFI Europe investment tracker",
-   "type": "Data source",
-   "site": "https://gfieurope.org",
-   "focus": "Alt-protein investment: €236M in H1 2026, mostly fermentation",
-   "link": "https://gfieurope.org/blog/investment-in-europes-alternative-protein-companies-grows-but-sector-can-no-longer-rely-on-venture-capital-alone/"
-  },
-  {
-   "id": "b_climatebase",
-   "name": "Climatebase",
-   "type": "Job board",
-   "site": "https://climatebase.org",
-   "focus": "Climate jobs; says it vets companies for greenwashing",
-   "link": "https://climatebase.org"
-  },
-  {
-   "id": "b_climatedesigners",
-   "name": "Climate Designers job board",
-   "type": "Job board",
-   "site": "https://climatebase.org/board/climatedesigners",
-   "focus": "Climate work for designers",
-   "link": "https://climatebase.org/board/climatedesigners"
-  },
-  {
-   "id": "b_tjfg",
-   "name": "Tech Jobs for Good",
-   "type": "Job board",
-   "site": "https://www.techjobsforgood.com",
-   "focus": "Impact tech jobs, filter by impact area",
-   "link": "https://www.techjobsforgood.com"
-  },
-  {
-   "id": "b_jict",
-   "name": "Jobs in Climate Tech",
-   "type": "Job board",
-   "site": "https://brandedboards.workable.com/jobs-in-climate-tech",
-   "focus": "Hundreds of European sustainability and climate companies",
-   "link": "https://brandedboards.workable.com/jobs-in-climate-tech"
-  },
-  {
-   "id": "b_sff",
-   "name": "Sustainable Fashion Forum jobs",
-   "type": "Job board",
-   "site": "https://jobs.thesustainablefashionforum.com/",
-   "focus": "Sustainable fashion",
-   "link": "https://jobs.thesustainablefashionforum.com/"
-  },
-  {
-   "id": "b_altprotein",
-   "name": "Alt Protein Jobs",
-   "type": "Job board",
-   "site": "https://altprotein.jobs/",
-   "focus": "Alt protein and sustainable food tech",
-   "link": "https://altprotein.jobs/"
-  },
-  {
-   "id": "b_hardproblems",
-   "name": "Hard Problems",
-   "type": "Job board",
-   "site": "https://www.hardproblems.com/jobs",
-   "focus": "Designers, researchers and PMs on urgent problems",
-   "link": "https://www.hardproblems.com/jobs"
-  },
-  {
-   "id": "b_aac",
-   "name": "Animal Advocacy Careers",
-   "type": "Job board",
-   "site": "https://animaladvocacycareers.org/job-board/",
-   "focus": "Animal advocacy organisations",
-   "link": "https://animaladvocacycareers.org/job-board/"
-  },
-  {
-   "id": "b_veganjobs",
-   "name": "VeganJobs",
-   "type": "Job board",
-   "site": "https://veganjobs.com/remote-vegan-jobs/",
-   "focus": "Vegan companies and NGOs; remote filter",
-   "link": "https://veganjobs.com/remote-vegan-jobs/"
-  },
-  {
-   "id": "b_4day",
-   "name": "4dayweek.io",
-   "type": "Job board",
-   "site": "https://4dayweek.io/company/ecosia/jobs",
-   "focus": "Remote, shorter-week jobs (Ecosia lists here)",
-   "link": "https://4dayweek.io/company/ecosia/jobs"
-  },
-  {
-   "id": "b_remoteclimate",
-   "name": "Remote Climate Jobs",
-   "type": "Job board",
-   "site": "https://www.remoteclimatejobs.com/",
-   "focus": "Remote-only climate roles",
-   "link": "https://www.remoteclimatejobs.com/"
-  },
-  {
-   "id": "b_makesense",
-   "name": "Jobs that make sense",
-   "type": "Job board",
-   "site": "https://jobs.makesense.org/en",
-   "focus": "Social and climate impact jobs",
-   "link": "https://jobs.makesense.org/en"
-  },
-  {
-   "id": "b_goodjobs",
-   "name": "Goodjobs.eu · TBD",
-   "type": "Job board",
-   "site": "https://goodjobs.eu/",
-   "focus": "German impact jobs; your German helps",
-   "link": "https://goodjobs.eu/"
-  },
-  {
-   "id": "c_designgigs",
-   "name": "Design Gigs for Good",
-   "type": "Community",
-   "site": "https://groups.google.com/g/design-gigs-for-good",
-   "focus": "Impact design gigs; Slack is Designers Group for Good",
-   "link": "https://groups.google.com/g/design-gigs-for-good"
-  },
-  {
-   "id": "c_sux",
-   "name": "SUX – Sustainable UX Network",
-   "type": "Community",
-   "site": "https://sustainableuxnetwork.com/",
-   "focus": "Slack and LinkedIn group for sustainable UX",
-   "link": "https://sustainableuxnetwork.com/"
-  },
-  {
-   "id": "c_freelancing",
-   "name": "Freelancing for Good · Leafr",
-   "type": "Community",
-   "site": "https://freelancingforgood.com/",
-   "focus": "Free global community for impact freelancers: Slack, job board, an Impact Pro Directory you can apply to",
-   "link": "https://freelancingforgood.com/"
-  },
-  {
-   "id": "c_climateu",
-   "name": "ClimateU + ClimatEU Slack",
-   "type": "Community",
-   "site": "https://www.climateu.earth/",
-   "focus": "EU climate and sustainability jobs and community",
-   "link": "https://www.climateu.earth/"
-  },
-  {
-   "id": "c_doinggood",
-   "name": "Doing Good (Facebook group)",
-   "type": "Community",
-   "site": "https://www.facebook.com/groups/468998471447811",
-   "focus": "Social impact roles; closest CEE community in your sheet",
-   "link": "https://www.facebook.com/groups/468998471447811"
-  },
-  {
-   "id": "ccc",
-   "name": "Clean Clothes Campaign network",
-   "type": "NGO network",
-   "site": "https://cleanclothes.org",
-   "focus": "127 unions and NGOs in 26 European countries working for garment workers",
-   "link": "https://cleanclothes.org/about/our-network/europe"
-  },
-  {
-   "id": "wfto",
-   "name": "WFTO Europe members",
-   "type": "Directory",
-   "site": "https://wfto-europe.org",
-   "focus": "Verified fair trade enterprises by country, incl. 1 Hungarian, 1 Czech/Slovak, 1 Slovak, 1 Croatian, 1 Polish, 1 Romanian member",
-   "link": "https://wfto-europe.org/our-members-by-country"
-  },
-  {
-   "id": "vcbacked",
-   "name": "VCBacked: pre-seed textiles list",
-   "type": "Data source",
-   "site": "https://www.vcbacked.co",
-   "focus": "Pre-seed textile startups (Oct 2026 list)",
-   "link": "https://www.vcbacked.co/directory/funding/pre-seed/industry/textiles"
-  },
-  {
-   "id": "b_yc",
-   "name": "Y Combinator jobs: remote design",
-   "type": "Job board",
-   "site": "https://www.ycombinator.com/jobs",
-   "focus": "Remote design roles at YC startups, incl. founding designer posts",
-   "link": "https://www.ycombinator.com/jobs/role/designer/remote"
-  },
-  {
-   "id": "c_catchafire",
-   "name": "Catchafire",
-   "type": "Community",
-   "site": "https://www.catchafire.org",
-   "focus": "Pro bono skills volunteering for nonprofits",
-   "link": "https://www.catchafire.org"
-  },
-  {
-   "id": "s_search2",
-   "name": "Second search (1 Nov 2026)",
-   "type": "Search",
-   "site": "",
-   "focus": "Small mission orgs, early-stage startups without a designer, founding-designer roles, freelance channels",
-   "link": ""
-  },
-  {
-   "id": "s_search3",
-   "name": "Third crawl (9 Nov 2026)",
-   "type": "Search",
-   "site": "",
-   "focus": "Re-read Design Gigs for Good, Freelancing for Good, freelance design boards and about 20 careers pages of tracked organisations",
-   "link": ""
-  },
-  {
-   "id": "s_search4",
-   "name": "Series A/B scan (11 Nov 2026)",
-   "type": "Search",
-   "site": "",
-   "focus": "Series A and B rounds, Jul–Nov 2026, in all your interest areas",
-   "link": ""
-  },
-  {
-   "id": "s_search5",
-   "name": "B Corp search (11 Nov 2026)",
-   "type": "Search",
-   "site": "",
-   "focus": "Certified B Corps in your interest areas and nearby, Europe first",
-   "link": ""
-  },
-  {
-   "id": "s_cleanup",
-   "name": "Clean-up: product brands and shops removed (15 Nov 2026)",
-   "type": "Search",
-   "site": "",
-   "focus": "Rule from now on: no clothing or food brands, webshops of physical goods, upcyclers, swap or reuse shops, or material and ingredient makers. Keep organisations whose own digital product, platform or service can use a product designer.",
-   "link": ""
-  },
-  {
-   "id": "bcsdh",
-   "name": "BCSDH (Business Council for Sustainable Development in Hungary)",
-   "type": "Directory",
-   "site": "https://bcsdh.hu",
-   "focus": "Member news and a library of about 89 business solutions",
-   "link": "https://bcsdh.hu/en/uzleti-megoldasok/"
-  },
-  {
-   "id": "startupniu",
-   "name": "NIU startup database",
-   "type": "Directory",
-   "site": "https://startup.niu.hu",
-   "focus": "National Innovation Agency's database of about 300 Hungarian startups and scale-ups",
-   "link": "https://startup.niu.hu/startup"
-  },
-  {
-   "id": "s_hu",
-   "name": "Hungary sweep (17 Nov 2026)",
-   "type": "Search",
-   "site": "",
-   "focus": "Any sustainability or climate category in Hungary, incl. EV-related (ranked lower)",
-   "link": ""
-  },
-  {
-   "id": "s_hu2",
-   "name": "Hungary list check (17 Nov 2026)",
-   "type": "Search",
-   "site": "",
-   "focus": "Your list of 34 Hungarian names, checked one by one",
-   "link": ""
-  },
-  {
-   "id": "s_jobads",
-   "name": "Job-ad searches (30–31 Oct)",
-   "type": "Search",
-   "site": "",
-   "focus": "Design roles found on job boards, then checked on each company's own page",
-   "link": ""
-  },
-  {
-   "id": "s_theme",
-   "name": "Theme and funding-news searches (30 Oct–1 Nov)",
-   "type": "Search",
-   "site": "",
-   "focus": "Organisations found through 'X raises €Y' news and topic searches; their investors were noted but not opened",
-   "link": ""
-  },
-  {
-   "id": "s_repair",
-   "name": "Repair industry coverage (FashionUnited, Oct 2026)",
-   "type": "Search",
-   "site": "",
-   "focus": "Repair providers and brand repair programmes",
-   "link": "https://fashionunited.com/news/business/clothing-repair-is-trending-but-is-it-a-real-industry-shift/2026102175281"
-  },
-  {
-   "id": "s_hungarian",
-   "name": "Hungarian press and directories",
-   "type": "Search",
-   "site": "",
-   "focus": "Telex, Nők Lapja, beeco, Trade Magazin and similar",
-   "link": ""
-  },
-  {
-   "id": "s_agency",
-   "name": "Impact agency searches (31 Oct)",
-   "type": "Search",
-   "site": "",
-   "focus": "Studios, co-ops and nonprofits designing for social impact",
-   "link": ""
-  }
- ]
+  "_about": "Funders and programmes from the Follow the Money tracker. Funding news that names one of them gets a 'Funder you follow' label. 'portfolio' is the page the monthly portfolio step reads; European companies linked there join the company list (Follow the Money).",
+  "funders": [
+    {
+      "id": "ffg",
+      "name": "Fashion for Good (+ Good Fashion Fund)",
+      "type": "Accelerator",
+      "site": "https://www.fashionforgood.com",
+      "where": "Amsterdam, NL",
+      "focus": "Fashion supply-chain innovation; its fund invests in implementing it",
+      "link": "https://www.fashionforgood.com/investment-hub/our-investments/"
+    },
+    {
+      "id": "circcap",
+      "name": "Circularity Capital",
+      "type": "Private equity",
+      "site": "https://www.circularitycapital.com",
+      "where": "Edinburgh, UK",
+      "focus": "European growth-stage circular economy",
+      "link": "https://www.circularitycapital.com/portfolio"
+    },
+    {
+      "id": "fourimpact",
+      "name": "4impact",
+      "type": "VC",
+      "site": "https://www.4impact.vc",
+      "where": "Netherlands",
+      "focus": "Seed-stage tech for good",
+      "link": "https://www.4impact.vc/portfolio",
+      "portfolio": "https://www.4impact.vc/portfolio"
+    },
+    {
+      "id": "regenvc",
+      "name": "Regeneration.VC",
+      "type": "VC",
+      "site": "https://regeneration.vc",
+      "where": "Global",
+      "focus": "Circular and regenerative consumer solutions",
+      "link": "https://regeneration.vc/portfolio",
+      "portfolio": "https://regeneration.vc/portfolio"
+    },
+    {
+      "id": "spin",
+      "name": "Spin Ventures",
+      "type": "VC",
+      "site": "https://spin.vc",
+      "where": "London & Amsterdam",
+      "focus": "Circular supply chains, regenerative materials, re-commerce",
+      "link": "https://parsers.vc/startup/spin.vc"
+    },
+    {
+      "id": "alante",
+      "name": "Alante Capital",
+      "type": "VC",
+      "site": "https://www.alantecapital.com",
+      "where": "Denver, US",
+      "focus": "Sustainable apparel lifecycle",
+      "link": "https://parsers.vc/fund/alantecapital.com/"
+    },
+    {
+      "id": "tilia",
+      "name": "Tilia Impact Ventures",
+      "type": "VC",
+      "site": "https://tilia.vc",
+      "where": "Czechia (CEE)",
+      "focus": "CEE founders in climate, education and health",
+      "link": "https://unicorn-nest.com/funds/tilia-impact-ventures/"
+    },
+    {
+      "id": "wcf",
+      "name": "Working Capital Fund (Humanity United)",
+      "type": "VC",
+      "site": "https://www.workingcapitalfund.com",
+      "where": "US",
+      "focus": "Supply-chain labour and forced-labour tech",
+      "link": "https://parsers.vc/fund/workingcapitalfund.com"
+    },
+    {
+      "id": "partech",
+      "name": "Partech",
+      "type": "VC",
+      "site": "https://partechpartners.com",
+      "where": "Paris, FR",
+      "focus": "European tech; led Retraced's Series A",
+      "link": "https://siliconcanals.com/german-saas-startup-retraced-secures-15m/"
+    },
+    {
+      "id": "samaipata",
+      "name": "Samaipata",
+      "type": "VC",
+      "site": "https://samaipata.vc",
+      "where": "Madrid, ES",
+      "focus": "Seed-stage marketplaces and platforms",
+      "link": "https://siliconcanals.com/german-saas-startup-retraced-secures-15m/"
+    },
+    {
+      "id": "etf",
+      "name": "ETF Partners · BNP Paribas Solar Impulse",
+      "type": "VC",
+      "site": "https://www.etf.partners",
+      "where": "Europe",
+      "focus": "Impact VCs that co-led Fairly Made's Series B",
+      "link": "https://www.esgtoday.com/sustainable-fashion-startup-fairly-made-raises-16-million-to-help-brands-track-supply-chain-impact/"
+    },
+    {
+      "id": "speedinvest",
+      "name": "Speedinvest",
+      "type": "VC",
+      "site": "https://www.speedinvest.com",
+      "where": "Vienna, AT",
+      "focus": "Early-stage generalist with several circular companies",
+      "link": "https://www.speedinvest.com/portfolio/lizee"
+    },
+    {
+      "id": "fpc",
+      "name": "Future Planet Capital",
+      "type": "VC",
+      "site": "https://www.futureplanetcapital.com",
+      "where": "UK",
+      "focus": "Mission-driven, mostly deep tech",
+      "link": "https://www.vcbacked.co/directory/investors/future-planet-capital"
+    },
+    {
+      "id": "rubio",
+      "name": "Rubio Impact Ventures",
+      "type": "VC",
+      "site": "https://rubio.vc",
+      "where": "Amsterdam, NL",
+      "focus": "Impact companies, mostly energy and health",
+      "link": "https://rubio.getro.com/companies"
+    },
+    {
+      "id": "satgana",
+      "name": "Satgana",
+      "type": "VC",
+      "site": "https://www.satgana.com",
+      "where": "Europe & Africa",
+      "focus": "Early-stage climate and sustainability",
+      "link": "https://www.satgana.com/"
+    },
+    {
+      "id": "refashiond",
+      "name": "REFASHIOND Ventures",
+      "type": "VC",
+      "site": "https://refashiond.com",
+      "where": "New York, US",
+      "focus": "Supply-chain tech and fashion manufacturing, pre-seed and seed",
+      "link": "https://www.openvc.app/investor-lists/fashion-investors"
+    },
+    {
+      "id": "interactive",
+      "name": "Interactive Venture Partners",
+      "type": "VC",
+      "site": "",
+      "where": "US",
+      "focus": "Backed Munch (2026)",
+      "link": "https://www.vg.hu/nemzetkozi-gazdasag/2026/01/munch-elelmiszer-gazdasag-befektetes-kozep-europa-app"
+    },
+    {
+      "id": "xventures",
+      "name": "X-Ventures",
+      "type": "VC",
+      "site": "",
+      "where": "Hungary",
+      "focus": "Backed Plantcraft (2019)",
+      "link": "https://bbj.hu/budapest/gastronomy/food/hungarian-vegan-food-producer-to-enter-u-s-market/"
+    },
+    {
+      "id": "tinshed",
+      "name": "Tin Shed Ventures (Patagonia)",
+      "type": "Corporate VC",
+      "site": "",
+      "where": "Ventura, US",
+      "focus": "Regenerative agriculture, nature, responsible supply chains",
+      "link": "https://altss.com/profile/tin-shed-ventures"
+    },
+    {
+      "id": "purposev",
+      "name": "Purpose (Ventures + steward-owned directory)",
+      "type": "Steward-ownership fund",
+      "site": "https://purpose-economy.org",
+      "where": "Hamburg, DE",
+      "focus": "Companies that can't be sold off for an exit; closest to degrowth",
+      "link": "https://purpose-economy.org/en/companies/"
+    },
+    {
+      "id": "hiventures",
+      "name": "Hiventures",
+      "type": "State fund",
+      "site": "https://hiventures.hu",
+      "where": "Budapest, HU",
+      "focus": "State VC; new HUF 17bn early-stage fund (2026)",
+      "link": "https://hiventures.hu/portfolio-cegek/",
+      "portfolio": "https://hiventures.hu/portfolio-cegek/"
+    },
+    {
+      "id": "kekbolygo",
+      "name": "Kék Bolygó (Blue Planet) Climate Fund",
+      "type": "State fund",
+      "site": "",
+      "where": "Budapest, HU",
+      "focus": "Climate, environment and water; HUF 10bn",
+      "link": "https://superscout.co/investor/kek-bolygo-tokealapok-blue-planet-venture-capital"
+    },
+    {
+      "id": "laudes",
+      "name": "Laudes Foundation",
+      "type": "Foundation",
+      "site": "https://www.laudesfoundation.org",
+      "where": "Switzerland / NL",
+      "focus": "Garment workers' rights, forced labour, circular fashion",
+      "link": "https://www.laudesfoundation.org/how-we-work/grants-database/"
+    },
+    {
+      "id": "fastforward",
+      "name": "Fast Forward",
+      "type": "Accelerator",
+      "site": "https://www.ffwd.org",
+      "where": "San Francisco, US",
+      "focus": "Accelerator for tech nonprofits; runs the Tech Nonprofit Job Board",
+      "link": "https://www.ffwd.org/blog/meet-the-2026-accelerator-cohort"
+    },
+    {
+      "id": "proveg",
+      "name": "ProVeg Incubator",
+      "type": "Accelerator",
+      "site": "https://provegincubator.com",
+      "where": "Berlin, DE",
+      "focus": "Alt-protein startups; free programme twice a year",
+      "link": "https://pitchbook.com/profiles/investor/277386-76"
+    },
+    {
+      "id": "impacthub",
+      "name": "Impact Hub Budapest",
+      "type": "Accelerator",
+      "site": "https://budapest.impacthub.net",
+      "where": "Budapest, HU",
+      "focus": "Social-enterprise idea programme with OTP Bank (Nov 2026–Feb 2027)",
+      "link": "https://budapest.impacthub.net/ongoing/"
+    },
+    {
+      "id": "trustex",
+      "name": "TRUSTEX (Horizon Europe, 2025–27)",
+      "type": "EU project",
+      "site": "",
+      "where": "EU",
+      "focus": "Textile producer-responsibility (EPR) schemes; €7.0M",
+      "link": "https://cordis.europa.eu/project/id/101181901"
+    },
+    {
+      "id": "cisutac",
+      "name": "CISUTAC (Horizon Europe, 2022–26)",
+      "type": "EU project",
+      "site": "https://www.cisutac.eu",
+      "where": "EU",
+      "focus": "Circular textiles; €8.0M",
+      "link": "https://cordis.europa.eu/project/id/101060375"
+    },
+    {
+      "id": "circulatex",
+      "name": "Circula-TEX (Horizon Europe)",
+      "type": "EU project",
+      "site": "",
+      "where": "EU",
+      "focus": "Harmonised textile EPR across EU countries",
+      "link": "https://texfash.com/update/new-circula-tex-project-aims-to-revolutionise-textile-waste-management-in-europe"
+    },
+    {
+      "id": "plooto",
+      "name": "Plooto (Horizon Europe, 2023–25)",
+      "type": "EU project",
+      "site": "",
+      "where": "EU",
+      "focus": "Digital product passports for metals and composites",
+      "link": "https://cordis.europa.eu/project/id/101092008"
+    },
+    {
+      "id": "texdan",
+      "name": "Interreg Danube: TEX-DAN & Green-Tex",
+      "type": "EU project",
+      "site": "https://interreg-danube.eu",
+      "where": "Danube region",
+      "focus": "Circular textiles; awards a 'Made in Danube' label",
+      "link": "https://www.mgfu.hu/medias/1163/tex-danminosites_hir.pdf"
+    },
+    {
+      "id": "eic",
+      "name": "EIC Accelerator winners",
+      "type": "EU programme",
+      "site": "https://eic.ec.europa.eu",
+      "where": "EU",
+      "focus": "Deep-tech startups; 2025 list (61) and Jan–Mar 2026 list (38)",
+      "link": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en"
+    },
+    {
+      "id": "eitum",
+      "name": "EIT Urban Mobility",
+      "type": "EU programme",
+      "site": "https://www.eiturbanmobility.eu",
+      "where": "EU",
+      "focus": "Up to €2.5M co-investment in shared-mobility and public-transport startups",
+      "link": "https://www.eit.europa.eu/our-activities/opportunities/financial-support-startups-open-call-2026"
+    },
+    {
+      "id": "eitmanuf",
+      "name": "EIT Manufacturing",
+      "type": "EU programme",
+      "site": "https://www.eitmanufacturing.eu",
+      "where": "EU",
+      "focus": "Manufacturing innovation; featured Manufy",
+      "link": "https://eitmanufacturing.eu/what-we-do/thought-leadership/signals/interview-ethical-manufacturing"
+    },
+    {
+      "id": "eitfood",
+      "name": "EIT Food in Hungary (PANNON Pro, Campden BRI)",
+      "type": "EU programme",
+      "site": "https://www.eitfood.eu",
+      "where": "Hungary",
+      "focus": "Agrifood startup programmes",
+      "link": "https://www.klimainnovacio.hu/en/programme/eit-food-startup-programmes"
+    },
+    {
+      "id": "eitrib",
+      "name": "EIT Regional Innovation Booster",
+      "type": "EU programme",
+      "site": "https://www.eit.europa.eu",
+      "where": "Hungary",
+      "focus": "Hungary joins from 2026",
+      "link": "https://www.eit.europa.eu/sites/default/files/2025-12/Hungary%20MoU%20Signature_PR_0.pdf"
+    },
+    {
+      "id": "huother",
+      "name": "Other Hungarian EU money (GINOP, LIFE)",
+      "type": "EU programme",
+      "site": "",
+      "where": "Hungary",
+      "focus": "GINOP 'Market Mate' for social enterprises (ended 2022); LIFE 'Wasteless' food-waste project",
+      "link": "https://mgfu.hu/en/page/projektjeink"
+    },
+    {
+      "id": "rehubs",
+      "name": "ReHubs (Euratex)",
+      "type": "Industry alliance",
+      "site": "",
+      "where": "Europe",
+      "focus": "Investment in European textile recycling",
+      "link": "https://fashionunited.uk/press/business/rehubs-officially-welcomes-its-first-partners-and-kick-starts-operations/2023120672979"
+    },
+    {
+      "id": "tvmk",
+      "name": "Social Enterprise of the Year 2026 (TVMK)",
+      "type": "Award",
+      "site": "https://tarsadalmivallalkozaskoalicio.hu",
+      "where": "Hungary",
+      "focus": "Hungarian social enterprises; Erste and KÖVET give special prizes",
+      "link": "https://tarsadalmivallalkozaskoalicio.hu/hirek/2026/10/09/ilyen-volt-a-iv-tarsadalmi-vallalkozasok-napja/"
+    },
+    {
+      "id": "eitcc",
+      "name": "EIT Culture & Creativity: Fashion Adaptor",
+      "type": "EU programme",
+      "site": "https://eit-culture-creativity.eu",
+      "where": "EU",
+      "focus": "10-week circular programme for small fashion brands; separate €6M NEB Academy 'Fashion Shift' call (Jun 2026)",
+      "link": "https://www.lovguiden.dk/en/det-offentlige/det-europaeiske-institut-for-innovation-og-teknologi/2026-03-17-cirkulaer-mode-i-praksis-12-brands-afslutter-eits-fashion-adaptor-program"
+    },
+    {
+      "id": "rockaway",
+      "name": "Rockaway Ventures",
+      "type": "VC",
+      "site": "https://www.rockawaycapital.com",
+      "where": "Prague, CZ",
+      "focus": "CEE late-seed and Series A; €55M fund",
+      "link": "https://www.vestbee.com/insights/articles/rockaway-ventures-backs-remix"
+    },
+    {
+      "id": "htgf",
+      "name": "High-Tech Gründerfonds (HTGF)",
+      "type": "VC",
+      "site": "https://www.htgf.de",
+      "where": "Bonn, DE",
+      "focus": "German seed fund; led reverse.fashion's pre-seed extension",
+      "link": "https://www.thesaasnews.com/news/reverse-fashion-raises-seven-figure-pre-seed-extension"
+    },
+    {
+      "id": "coinvest",
+      "name": "Coinvest Capital (+ Firstpick, NGL Ventures, Purpose Tech)",
+      "type": "VC",
+      "site": "https://coinvest.lt",
+      "where": "Vilnius, LT",
+      "focus": "Baltic early-stage; led Tingit's €1.5M round",
+      "link": "https://tech.eu/2026/02/19/tingit-raises-eur15m-to-scale-ai-powered-repair-platform-across-europe/"
+    },
+    {
+      "id": "vnyxinv",
+      "name": "Baltic Business Angels · Squads Fund · RVO",
+      "type": "VC",
+      "site": "https://www.balticbusinessangels.com",
+      "where": "Baltics / NL",
+      "focus": "Backed VNYX (May 2026); RVO is a Dutch government R&D grant",
+      "link": "https://startupmap.iamsterdam.com/news/note/vnyx-raises-over-1m-to-make-fashion-resale-faster-than-burning"
+    },
+    {
+      "id": "swg",
+      "name": "Startup Wise Guys",
+      "type": "Accelerator",
+      "site": "https://startupwiseguys.com",
+      "where": "Tallinn, EE",
+      "focus": "CEE/Baltic accelerator; put €400k into Zerow",
+      "link": "https://vestbee.com/insights/articles/zerow-secures-400-k"
+    },
+    {
+      "id": "aimpact",
+      "name": "A-Impact",
+      "type": "VC",
+      "site": "",
+      "where": "Italy",
+      "focus": "Italian impact investor; €350k into ID.EIGHT",
+      "link": "https://www.id-eight.com/en/blogs/news/a-impact-investe-350k-in-id-eight-il-brand-di-sneaker-sostenibili"
+    },
+    {
+      "id": "norrsken",
+      "name": "Norrsken (VC + foundation)",
+      "type": "VC",
+      "site": "https://www.norrsken.org",
+      "where": "Stockholm, SE",
+      "focus": "Impact VC; Quizrr is in its portfolio",
+      "link": "https://jobs.norrsken.org/jobs?q=designer"
+    },
+    {
+      "id": "atone",
+      "name": "At One Ventures",
+      "type": "VC",
+      "site": "https://www.atone.vc",
+      "where": "San Francisco, US",
+      "focus": "Climate and planet-positive startups; led Reuse's Series A",
+      "link": "https://www.gunder.com/en/news-insights/client-news/reuse-raises-dollar21-million-series-a"
+    },
+    {
+      "id": "mercia",
+      "name": "Mercia Ventures",
+      "type": "VC",
+      "site": "https://www.mercia.co.uk",
+      "where": "UK",
+      "focus": "UK regional VC; led givestar's round",
+      "link": "https://www.startupmag.co.uk/funding/givestar-2026-growth-funding/"
+    },
+    {
+      "id": "getfund",
+      "name": "GET Fund",
+      "type": "VC",
+      "site": "https://getfund.eu",
+      "where": "Munich, DE",
+      "focus": "Green European tech, early to growth stage: energy, food, manufacturing, buildings, mobility",
+      "link": "https://getfund.eu/#portfolio",
+      "portfolio": "https://getfund.eu/#portfolio"
+    },
+    {
+      "id": "prelude",
+      "name": "Prelude Ventures",
+      "type": "VC",
+      "site": "https://www.preludeventures.com",
+      "where": "San Francisco, US",
+      "focus": "Early-stage climate",
+      "link": "https://www.preludeventures.com/portfolio",
+      "portfolio": "https://www.preludeventures.com/portfolio"
+    },
+    {
+      "id": "ouvc",
+      "name": "Óbuda Uni Venture Capital (+ Sofia Angel Ventures)",
+      "type": "VC",
+      "site": "https://obudaunivc.com",
+      "where": "Budapest, HU",
+      "focus": "University-linked seed fund; co-invested €1M in denxpert",
+      "link": "https://obudaunivc.com/1-millio-euros-befektetest-kapott-egy-magyar-fenntarthatosagi-startup/"
+    },
+    {
+      "id": "dayone",
+      "name": "Day One Capital",
+      "type": "VC",
+      "site": "https://www.dayonecapital.com",
+      "where": "Budapest, HU",
+      "focus": "Seed and Series A software",
+      "link": "https://shizune.co/investors/climate-investors-hungary"
+    },
+    {
+      "id": "movens",
+      "name": "Movens Capital",
+      "type": "VC",
+      "site": "https://movens.vc",
+      "where": "Warsaw, PL",
+      "focus": "CEE seed; led Volteum's €2.5M round",
+      "link": "https://tech.eu/2026/06/08/volteum-bags-eur25m-to-power-ev-and-mixed-fleet-operations/"
+    },
+    {
+      "id": "lead",
+      "name": "Lead Ventures",
+      "type": "VC",
+      "site": "https://www.leadventures.hu",
+      "where": "Budapest, HU",
+      "focus": "Hungarian early-stage VC; backed Parkl",
+      "link": "https://startuponline.hu/public/kik-kaptak-a-legnagyobb-befekteteseket-iden-a-magyar-startup-okoszisztemaban"
+    },
+    {
+      "id": "greenawards",
+      "name": "Portfolio Green Awards 2026",
+      "type": "Award",
+      "site": "https://www.portfolio.hu",
+      "where": "Hungary",
+      "focus": "Hungarian sustainability awards: companies, innovations, good causes",
+      "link": "https://www.portfolio.hu/uzlet/20260904/a-fenntarthatosagban-kiemelkedo-programokat-dijazzuk-megvannak-a-2026-os-dontobe-jutottak-860502"
+    },
+    {
+      "id": "impactv",
+      "name": "Impact Ventures Hungary",
+      "type": "VC",
+      "site": "https://impactventures.hu",
+      "where": "Budapest, HU",
+      "focus": "Social and environmental impact startups in Hungary and CEE; €40M Impact Ventures III (EIF + Hungarian National Capital Holding, 2024)",
+      "link": "https://impactventures.hu/portfolio/"
+    },
+    {
+      "id": "counteract",
+      "name": "Counteract",
+      "type": "VC",
+      "site": "https://counteract.vc",
+      "cc": "GB",
+      "where": "GB",
+      "focus": "Climate",
+      "link": "https://counteract.vc",
+      "portfolio": "https://counteract.vc",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "propeller-ventures",
+      "name": "Propeller Ventures",
+      "type": "VC",
+      "site": "https://www.propellervc.com",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://www.propellervc.com/portfolio",
+      "portfolio": "https://www.propellervc.com/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "melt-ventures",
+      "name": "Melt Ventures",
+      "type": "VC",
+      "site": "https://melt.ventures",
+      "cc": "AU",
+      "where": "AU",
+      "focus": "Climate",
+      "link": "https://melt.ventures",
+      "portfolio": "https://melt.ventures",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "avaana-capital",
+      "name": "Avaana Capital",
+      "type": "VC",
+      "site": "https://www.avaanacapital.com",
+      "cc": "IN",
+      "where": "IN",
+      "focus": "Climate",
+      "link": "https://www.avaanacapital.com",
+      "portfolio": "https://www.avaanacapital.com",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "evergreen-climate-innovations",
+      "name": "Evergreen Climate Innovations",
+      "type": "VC",
+      "site": "https://evergreenclimateinnovations.org",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://evergreenclimateinnovations.org",
+      "portfolio": "https://evergreenclimateinnovations.org",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "energy-revolution-ventures",
+      "name": "Energy Revolution Ventures",
+      "type": "VC",
+      "site": "https://erv.vc",
+      "cc": "GB",
+      "where": "GB",
+      "focus": "Climate",
+      "link": "https://erv.vc",
+      "portfolio": "https://erv.vc",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "pale-blue-dot",
+      "name": "Pale Blue Dot",
+      "type": "VC",
+      "site": "https://www.linkedin.com/company/palebluedotvcclimate",
+      "cc": "SE",
+      "where": "SE",
+      "focus": "Climate",
+      "link": "https://www.linkedin.com/company/palebluedotvcclimate",
+      "portfolio": "https://www.linkedin.com/company/palebluedotvcclimate",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "azolla-ventures",
+      "name": "Azolla Ventures",
+      "type": "VC",
+      "site": "https://www.azollaventures.com",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://www.azollaventures.com/our-portfolio",
+      "portfolio": "https://www.azollaventures.com/our-portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "powerhouse-ventures",
+      "name": "Powerhouse Ventures",
+      "type": "VC",
+      "site": "https://powerhouse.vc",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://powerhouse.vc",
+      "portfolio": "https://powerhouse.vc",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "aenu",
+      "name": "AENU",
+      "type": "VC",
+      "site": "https://aenu.com",
+      "cc": "DE",
+      "where": "DE",
+      "focus": "Climate",
+      "link": "https://aenu.com/portfolio",
+      "portfolio": "https://aenu.com/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "active-impact-investments",
+      "name": "Active Impact Investments",
+      "type": "VC",
+      "site": "https://www.activeimpactinvestments.com",
+      "cc": "CA",
+      "where": "CA",
+      "focus": "Climate",
+      "link": "https://www.activeimpactinvestments.com/portfolio",
+      "portfolio": "https://www.activeimpactinvestments.com/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "zero-carbon-capital",
+      "name": "Zero Carbon Capital",
+      "type": "VC",
+      "site": "https://www.zerocarbon.capital",
+      "cc": "GB",
+      "where": "GB",
+      "focus": "Climate",
+      "link": "https://www.zerocarbon.capital",
+      "portfolio": "https://www.zerocarbon.capital",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "planet-a",
+      "name": "Planet A",
+      "type": "VC",
+      "site": "https://planet-a.com",
+      "cc": "DE",
+      "where": "DE",
+      "focus": "Climate",
+      "link": "https://planet-a.com/portfolio",
+      "portfolio": "https://planet-a.com/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "congruent-ventures",
+      "name": "Congruent Ventures",
+      "type": "VC",
+      "site": "https://congruentvc.com",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://congruentvc.com/portfolio",
+      "portfolio": "https://congruentvc.com/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "2150",
+      "name": "2150",
+      "type": "VC",
+      "site": "https://www.2150.vc",
+      "cc": "GB",
+      "where": "GB",
+      "focus": "Climate",
+      "link": "https://www.2150.vc",
+      "portfolio": "https://www.2150.vc",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "energy-impact-partners",
+      "name": "Energy Impact Partners",
+      "type": "VC",
+      "site": "https://www.energyimpactpartners.com",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://www.energyimpactpartners.com",
+      "portfolio": "https://www.energyimpactpartners.com",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "lowercarbon-capital",
+      "name": "Lowercarbon Capital",
+      "type": "VC",
+      "site": "https://lowercarboncapital.com",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://lowercarboncapital.com/companies",
+      "portfolio": "https://lowercarboncapital.com/companies",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "breakthrough-energy-ventures",
+      "name": "Breakthrough Energy Ventures",
+      "type": "VC",
+      "site": "https://www.breakthroughenergy.org",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://www.breakthroughenergy.org/our-work/breakthrough-energy-ventures",
+      "portfolio": "https://www.breakthroughenergy.org/our-work/breakthrough-energy-ventures",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "khosla-ventures",
+      "name": "Khosla Ventures",
+      "type": "VC",
+      "site": "https://www.khoslaventures.com",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://www.khoslaventures.com/portfolio",
+      "portfolio": "https://www.khoslaventures.com/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "dcvc",
+      "name": "DCVC",
+      "type": "VC",
+      "site": "https://www.dcvc.com",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://www.dcvc.com/companies",
+      "portfolio": "https://www.dcvc.com/companies",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "microsoft-climate-innovation-fund",
+      "name": "Microsoft Climate Innovation Fund",
+      "type": "VC",
+      "site": "https://www.microsoft.com/en-us/corporate-responsibility/sustainability/climate-innovation-fund",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://www.microsoft.com/en-us/corporate-responsibility/sustainability/climate-innovation-fund",
+      "portfolio": "https://www.microsoft.com/en-us/corporate-responsibility/sustainability/climate-innovation-fund",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "sosv",
+      "name": "SOSV",
+      "type": "VC",
+      "site": "https://sosv.com",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://sosv.com/portfolio",
+      "portfolio": "https://sosv.com/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "galvanize-climate-solutions",
+      "name": "Galvanize Climate Solutions",
+      "type": "VC",
+      "site": "https://www.galvanizeclimate.com",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://www.galvanizeclimate.com",
+      "portfolio": "https://www.galvanizeclimate.com",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "climate-investment",
+      "name": "Climate Investment",
+      "type": "VC",
+      "site": "https://climateinvestment.com",
+      "cc": "GB",
+      "where": "GB",
+      "focus": "Climate",
+      "link": "https://climateinvestment.com/portfolio",
+      "portfolio": "https://climateinvestment.com/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "just-climate",
+      "name": "Just Climate",
+      "type": "VC",
+      "site": "https://www.justclimate.com",
+      "cc": "GB",
+      "where": "GB",
+      "focus": "Climate",
+      "link": "https://www.justclimate.com",
+      "portfolio": "https://www.justclimate.com",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "voyager-ventures",
+      "name": "Voyager Ventures",
+      "type": "VC",
+      "site": "https://www.voyagervc.com",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://www.voyagervc.com/portfolio",
+      "portfolio": "https://www.voyagervc.com/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "contrarian-ventures",
+      "name": "Contrarian Ventures",
+      "type": "VC",
+      "site": "https://contrarian.vc",
+      "cc": "LT",
+      "where": "LT",
+      "focus": "Climate",
+      "link": "https://contrarian.vc",
+      "portfolio": "https://contrarian.vc",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "earthshot-ventures",
+      "name": "Earthshot Ventures",
+      "type": "VC",
+      "site": "https://earthshot.vc",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://earthshot.vc",
+      "portfolio": "https://earthshot.vc",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "volo-earth-ventures",
+      "name": "Volo Earth Ventures",
+      "type": "VC",
+      "site": "https://www.voloearth.com",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://www.voloearth.com/portfolio",
+      "portfolio": "https://www.voloearth.com/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "blue-bear-capital",
+      "name": "Blue Bear Capital",
+      "type": "VC",
+      "site": "https://www.bluebearcap.com",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://www.bluebearcap.com/portfolio",
+      "portfolio": "https://www.bluebearcap.com/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "energize-capital",
+      "name": "Energize Capital",
+      "type": "VC",
+      "site": "https://www.energizecap.com",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://www.energizecap.com/portfolio",
+      "portfolio": "https://www.energizecap.com/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "buoyant-ventures",
+      "name": "Buoyant Ventures",
+      "type": "VC",
+      "site": "https://www.buoyant.vc",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://www.buoyant.vc",
+      "portfolio": "https://www.buoyant.vc",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "future-energy-ventures",
+      "name": "Future Energy Ventures",
+      "type": "VC",
+      "site": "https://fev.vc",
+      "cc": "DE",
+      "where": "DE",
+      "focus": "Climate",
+      "link": "https://fev.vc/portfolio",
+      "portfolio": "https://fev.vc/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "deeptech-climate-fonds-dtcf",
+      "name": "DeepTech & Climate Fonds (DTCF)",
+      "type": "VC",
+      "site": "https://www.dtcf.de",
+      "cc": "DE",
+      "where": "DE",
+      "focus": "Climate",
+      "link": "https://www.dtcf.de/portfolio",
+      "portfolio": "https://www.dtcf.de/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "sfv-capital",
+      "name": "SFV Capital",
+      "type": "VC",
+      "site": "https://sfv.vc",
+      "cc": "GB",
+      "where": "GB",
+      "focus": "Climate",
+      "link": "https://sfv.vc",
+      "portfolio": "https://sfv.vc",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "clean-growth-fund",
+      "name": "Clean Growth Fund",
+      "type": "VC",
+      "site": "https://www.cleangrowthfund.com",
+      "cc": "GB",
+      "where": "GB",
+      "focus": "Climate",
+      "link": "https://www.cleangrowthfund.com/portfolio",
+      "portfolio": "https://www.cleangrowthfund.com/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "cycle-capital",
+      "name": "Cycle Capital",
+      "type": "VC",
+      "site": "https://www.cyclecapital.com",
+      "cc": "CA",
+      "where": "CA",
+      "focus": "Climate",
+      "link": "https://www.cyclecapital.com",
+      "portfolio": "https://www.cyclecapital.com",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "katapult-ocean",
+      "name": "Katapult Ocean",
+      "type": "VC",
+      "site": "https://katapultocean.com",
+      "cc": "NO",
+      "where": "NO",
+      "focus": "Climate",
+      "link": "https://katapultocean.com",
+      "portfolio": "https://katapultocean.com",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "wind",
+      "name": "Wind",
+      "type": "VC",
+      "site": "https://www.wind.vc",
+      "cc": "FR",
+      "where": "FR",
+      "focus": "Climate",
+      "link": "https://www.wind.vc",
+      "portfolio": "https://www.wind.vc",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "electrifi-ventures",
+      "name": "Electrifi Ventures",
+      "type": "VC",
+      "site": "https://www.electrifi.ventures",
+      "cc": "GB",
+      "where": "GB",
+      "focus": "Climate",
+      "link": "https://www.electrifi.ventures",
+      "portfolio": "https://www.electrifi.ventures",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "inven-capital",
+      "name": "Inven Capital",
+      "type": "VC",
+      "site": "https://www.invencapital.cz",
+      "cc": "CZ",
+      "where": "CZ",
+      "focus": "Climate",
+      "link": "https://www.invencapital.cz",
+      "portfolio": "https://www.invencapital.cz",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "planeteer-capital",
+      "name": "Planeteer Capital",
+      "type": "VC",
+      "site": "https://www.planeteercapital.com",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://www.planeteercapital.com",
+      "portfolio": "https://www.planeteercapital.com",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "vamosventures",
+      "name": "VamosVentures",
+      "type": "VC",
+      "site": "https://www.vamosventures.com",
+      "cc": "US",
+      "where": "US",
+      "focus": "Climate",
+      "link": "https://www.vamosventures.com/portfolio",
+      "portfolio": "https://www.vamosventures.com/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "giant-ventures",
+      "name": "Giant Ventures",
+      "type": "VC",
+      "site": "https://www.giant.vc",
+      "cc": "GB",
+      "where": "GB",
+      "focus": "Climate",
+      "link": "https://www.giant.vc/portfolio",
+      "portfolio": "https://www.giant.vc/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "world-fund",
+      "name": "World Fund",
+      "type": "VC",
+      "site": "https://www.worldfund.vc",
+      "cc": "DE",
+      "where": "DE",
+      "focus": "Climate",
+      "link": "https://www.worldfund.vc/portfolio",
+      "portfolio": "https://www.worldfund.vc/portfolio",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "maze-impact",
+      "name": "Maze Impact",
+      "type": "VC",
+      "site": "https://maze-impact.com",
+      "cc": "PT",
+      "where": "PT",
+      "focus": "Climate",
+      "link": "https://maze-impact.com",
+      "portfolio": "https://maze-impact.com",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "climate-founders",
+      "name": "Climate Founders",
+      "type": "Programme",
+      "site": "https://climatefounders.com",
+      "cc": "GB",
+      "where": "GB",
+      "focus": "Climate founders",
+      "link": "https://climatefounders.com",
+      "list": "Climate VCs (Dec 2026)"
+    },
+    {
+      "id": "climate-club",
+      "name": "Climate Club",
+      "type": "Community",
+      "site": "https://www.climateclub.io",
+      "cc": "DE",
+      "where": "DE",
+      "focus": "Climate founders",
+      "link": "https://www.climateclub.io",
+      "list": "Climate VCs (Dec 2026)"
+    }
+  ],
+  "lists": [
+    {
+      "id": "fairwear",
+      "name": "Fair Wear member brands",
+      "type": "Directory",
+      "site": "https://www.fairwear.org",
+      "focus": "90+ brands with audited labour practices (e.g. AEVOR, Affenzahn, blutsgeschwister)",
+      "link": "https://www.fairwear.org/brands-we-work-with"
+    },
+    {
+      "id": "tonys",
+      "name": "Tony's Open Chain members",
+      "type": "Directory",
+      "site": "https://tonysopenchain.com",
+      "focus": "Brands sourcing slave-free cocoa (Ben & Jerry's, Aldi, Waitrose, Huel…)",
+      "link": "https://tonysopenchain.com/whos-in"
+    },
+    {
+      "id": "cotech",
+      "name": "CoTech",
+      "type": "Directory",
+      "site": "https://www.coops.tech",
+      "focus": "25 worker co-ops in tech, several doing design for social good",
+      "link": "https://wiki.coops.tech/wiki/Members"
+    },
+    {
+      "id": "designdeclares",
+      "name": "Design Declares signatories",
+      "type": "Directory",
+      "site": "https://designdeclares.com",
+      "focus": "Studios committed to climate-aware design; includes CEE studios (Ergodesign PL, Creek and Pine HR, Protagonist HR, Drinking Water LV, Luain AT)",
+      "link": "https://designdeclares.com/"
+    },
+    {
+      "id": "zifera",
+      "name": "Sustainable Web Agencies Directory",
+      "type": "Directory",
+      "site": "https://zifera.io",
+      "focus": "Small sustainable web studios; impact-focused ones include Matt Lion, Goodtale (UK), Levytskyi & Co (Malta)",
+      "link": "https://zifera.io/sustainable-web-agencies"
+    },
+    {
+      "id": "civictech",
+      "name": "Civic Tech Field Guide: social impact design firms",
+      "type": "Directory",
+      "site": "https://directory.civictech.guide",
+      "focus": "Includes Populate (Madrid), Aptivate (Cambridge), CommonVC (London), IDEO.org",
+      "link": "https://directory.civictech.guide/listing-category/social-impact-design-firms"
+    },
+    {
+      "id": "scbd",
+      "name": "Social Change by Design Database",
+      "type": "Directory",
+      "site": "",
+      "focus": "150+ organisations doing most of their work on social-sector issues",
+      "link": "https://medium.com/greater-good-studio/social-change-by-design-database-v2-d9b044f77491"
+    },
+    {
+      "id": "bcorp",
+      "name": "B Corp directory",
+      "type": "Directory",
+      "site": "https://www.bcorporation.net",
+      "focus": "Certified B Corps; each company has a public profile with its score",
+      "link": "https://www.bcorporation.net/en-us/find-a-b-corp/"
+    },
+    {
+      "id": "sheet",
+      "name": "Your resource sheet (Mathijs Sterrenburg)",
+      "type": "Directory",
+      "site": "",
+      "focus": "Job boards, communities, funders and directories; mostly US climate and energy",
+      "link": "https://www.linkedin.com/in/mathijssterrenburg/"
+    },
+    {
+      "id": "gfi",
+      "name": "GFI Europe investment tracker",
+      "type": "Data source",
+      "site": "https://gfieurope.org",
+      "focus": "Alt-protein investment: €236M in H1 2026, mostly fermentation",
+      "link": "https://gfieurope.org/blog/investment-in-europes-alternative-protein-companies-grows-but-sector-can-no-longer-rely-on-venture-capital-alone/"
+    },
+    {
+      "id": "b_climatebase",
+      "name": "Climatebase",
+      "type": "Job board",
+      "site": "https://climatebase.org",
+      "focus": "Climate jobs; says it vets companies for greenwashing",
+      "link": "https://climatebase.org"
+    },
+    {
+      "id": "b_climatedesigners",
+      "name": "Climate Designers job board",
+      "type": "Job board",
+      "site": "https://climatebase.org/board/climatedesigners",
+      "focus": "Climate work for designers",
+      "link": "https://climatebase.org/board/climatedesigners"
+    },
+    {
+      "id": "b_tjfg",
+      "name": "Tech Jobs for Good",
+      "type": "Job board",
+      "site": "https://www.techjobsforgood.com",
+      "focus": "Impact tech jobs, filter by impact area",
+      "link": "https://www.techjobsforgood.com"
+    },
+    {
+      "id": "b_jict",
+      "name": "Jobs in Climate Tech",
+      "type": "Job board",
+      "site": "https://brandedboards.workable.com/jobs-in-climate-tech",
+      "focus": "Hundreds of European sustainability and climate companies",
+      "link": "https://brandedboards.workable.com/jobs-in-climate-tech"
+    },
+    {
+      "id": "b_sff",
+      "name": "Sustainable Fashion Forum jobs",
+      "type": "Job board",
+      "site": "https://jobs.thesustainablefashionforum.com/",
+      "focus": "Sustainable fashion",
+      "link": "https://jobs.thesustainablefashionforum.com/"
+    },
+    {
+      "id": "b_altprotein",
+      "name": "Alt Protein Jobs",
+      "type": "Job board",
+      "site": "https://altprotein.jobs/",
+      "focus": "Alt protein and sustainable food tech",
+      "link": "https://altprotein.jobs/"
+    },
+    {
+      "id": "b_hardproblems",
+      "name": "Hard Problems",
+      "type": "Job board",
+      "site": "https://www.hardproblems.com/jobs",
+      "focus": "Designers, researchers and PMs on urgent problems",
+      "link": "https://www.hardproblems.com/jobs"
+    },
+    {
+      "id": "b_aac",
+      "name": "Animal Advocacy Careers",
+      "type": "Job board",
+      "site": "https://animaladvocacycareers.org/job-board/",
+      "focus": "Animal advocacy organisations",
+      "link": "https://animaladvocacycareers.org/job-board/"
+    },
+    {
+      "id": "b_veganjobs",
+      "name": "VeganJobs",
+      "type": "Job board",
+      "site": "https://veganjobs.com/remote-vegan-jobs/",
+      "focus": "Vegan companies and NGOs; remote filter",
+      "link": "https://veganjobs.com/remote-vegan-jobs/"
+    },
+    {
+      "id": "b_4day",
+      "name": "4dayweek.io",
+      "type": "Job board",
+      "site": "https://4dayweek.io/company/ecosia/jobs",
+      "focus": "Remote, shorter-week jobs (Ecosia lists here)",
+      "link": "https://4dayweek.io/company/ecosia/jobs"
+    },
+    {
+      "id": "b_remoteclimate",
+      "name": "Remote Climate Jobs",
+      "type": "Job board",
+      "site": "https://www.remoteclimatejobs.com/",
+      "focus": "Remote-only climate roles",
+      "link": "https://www.remoteclimatejobs.com/"
+    },
+    {
+      "id": "b_makesense",
+      "name": "Jobs that make sense",
+      "type": "Job board",
+      "site": "https://jobs.makesense.org/en",
+      "focus": "Social and climate impact jobs",
+      "link": "https://jobs.makesense.org/en"
+    },
+    {
+      "id": "b_goodjobs",
+      "name": "Goodjobs.eu · TBD",
+      "type": "Job board",
+      "site": "https://goodjobs.eu/",
+      "focus": "German impact jobs; your German helps",
+      "link": "https://goodjobs.eu/"
+    },
+    {
+      "id": "c_designgigs",
+      "name": "Design Gigs for Good",
+      "type": "Community",
+      "site": "https://groups.google.com/g/design-gigs-for-good",
+      "focus": "Impact design gigs; Slack is Designers Group for Good",
+      "link": "https://groups.google.com/g/design-gigs-for-good"
+    },
+    {
+      "id": "c_sux",
+      "name": "SUX – Sustainable UX Network",
+      "type": "Community",
+      "site": "https://sustainableuxnetwork.com/",
+      "focus": "Slack and LinkedIn group for sustainable UX",
+      "link": "https://sustainableuxnetwork.com/"
+    },
+    {
+      "id": "c_freelancing",
+      "name": "Freelancing for Good · Leafr",
+      "type": "Community",
+      "site": "https://freelancingforgood.com/",
+      "focus": "Free global community for impact freelancers: Slack, job board, an Impact Pro Directory you can apply to",
+      "link": "https://freelancingforgood.com/"
+    },
+    {
+      "id": "c_climateu",
+      "name": "ClimateU + ClimatEU Slack",
+      "type": "Community",
+      "site": "https://www.climateu.earth/",
+      "focus": "EU climate and sustainability jobs and community",
+      "link": "https://www.climateu.earth/"
+    },
+    {
+      "id": "c_doinggood",
+      "name": "Doing Good (Facebook group)",
+      "type": "Community",
+      "site": "https://www.facebook.com/groups/468998471447811",
+      "focus": "Social impact roles; closest CEE community in your sheet",
+      "link": "https://www.facebook.com/groups/468998471447811"
+    },
+    {
+      "id": "ccc",
+      "name": "Clean Clothes Campaign network",
+      "type": "NGO network",
+      "site": "https://cleanclothes.org",
+      "focus": "127 unions and NGOs in 26 European countries working for garment workers",
+      "link": "https://cleanclothes.org/about/our-network/europe"
+    },
+    {
+      "id": "wfto",
+      "name": "WFTO Europe members",
+      "type": "Directory",
+      "site": "https://wfto-europe.org",
+      "focus": "Verified fair trade enterprises by country, incl. 1 Hungarian, 1 Czech/Slovak, 1 Slovak, 1 Croatian, 1 Polish, 1 Romanian member",
+      "link": "https://wfto-europe.org/our-members-by-country"
+    },
+    {
+      "id": "vcbacked",
+      "name": "VCBacked: pre-seed textiles list",
+      "type": "Data source",
+      "site": "https://www.vcbacked.co",
+      "focus": "Pre-seed textile startups (Oct 2026 list)",
+      "link": "https://www.vcbacked.co/directory/funding/pre-seed/industry/textiles"
+    },
+    {
+      "id": "b_yc",
+      "name": "Y Combinator jobs: remote design",
+      "type": "Job board",
+      "site": "https://www.ycombinator.com/jobs",
+      "focus": "Remote design roles at YC startups, incl. founding designer posts",
+      "link": "https://www.ycombinator.com/jobs/role/designer/remote"
+    },
+    {
+      "id": "c_catchafire",
+      "name": "Catchafire",
+      "type": "Community",
+      "site": "https://www.catchafire.org",
+      "focus": "Pro bono skills volunteering for nonprofits",
+      "link": "https://www.catchafire.org"
+    },
+    {
+      "id": "s_search2",
+      "name": "Second search (1 Nov 2026)",
+      "type": "Search",
+      "site": "",
+      "focus": "Small mission orgs, early-stage startups without a designer, founding-designer roles, freelance channels",
+      "link": ""
+    },
+    {
+      "id": "s_search3",
+      "name": "Third crawl (9 Nov 2026)",
+      "type": "Search",
+      "site": "",
+      "focus": "Re-read Design Gigs for Good, Freelancing for Good, freelance design boards and about 20 careers pages of tracked organisations",
+      "link": ""
+    },
+    {
+      "id": "s_search4",
+      "name": "Series A/B scan (11 Nov 2026)",
+      "type": "Search",
+      "site": "",
+      "focus": "Series A and B rounds, Jul–Nov 2026, in all your interest areas",
+      "link": ""
+    },
+    {
+      "id": "s_search5",
+      "name": "B Corp search (11 Nov 2026)",
+      "type": "Search",
+      "site": "",
+      "focus": "Certified B Corps in your interest areas and nearby, Europe first",
+      "link": ""
+    },
+    {
+      "id": "s_cleanup",
+      "name": "Clean-up: product brands and shops removed (15 Nov 2026)",
+      "type": "Search",
+      "site": "",
+      "focus": "Rule from now on: no clothing or food brands, webshops of physical goods, upcyclers, swap or reuse shops, or material and ingredient makers. Keep organisations whose own digital product, platform or service can use a product designer.",
+      "link": ""
+    },
+    {
+      "id": "bcsdh",
+      "name": "BCSDH (Business Council for Sustainable Development in Hungary)",
+      "type": "Directory",
+      "site": "https://bcsdh.hu",
+      "focus": "Member news and a library of about 89 business solutions",
+      "link": "https://bcsdh.hu/en/uzleti-megoldasok/"
+    },
+    {
+      "id": "startupniu",
+      "name": "NIU startup database",
+      "type": "Directory",
+      "site": "https://startup.niu.hu",
+      "focus": "National Innovation Agency's database of about 300 Hungarian startups and scale-ups",
+      "link": "https://startup.niu.hu/startup"
+    },
+    {
+      "id": "s_hu",
+      "name": "Hungary sweep (17 Nov 2026)",
+      "type": "Search",
+      "site": "",
+      "focus": "Any sustainability or climate category in Hungary, incl. EV-related (ranked lower)",
+      "link": ""
+    },
+    {
+      "id": "s_hu2",
+      "name": "Hungary list check (17 Nov 2026)",
+      "type": "Search",
+      "site": "",
+      "focus": "Your list of 34 Hungarian names, checked one by one",
+      "link": ""
+    },
+    {
+      "id": "s_jobads",
+      "name": "Job-ad searches (30–31 Oct)",
+      "type": "Search",
+      "site": "",
+      "focus": "Design roles found on job boards, then checked on each company's own page",
+      "link": ""
+    },
+    {
+      "id": "s_theme",
+      "name": "Theme and funding-news searches (30 Oct–1 Nov)",
+      "type": "Search",
+      "site": "",
+      "focus": "Organisations found through 'X raises €Y' news and topic searches; their investors were noted but not opened",
+      "link": ""
+    },
+    {
+      "id": "s_repair",
+      "name": "Repair industry coverage (FashionUnited, Oct 2026)",
+      "type": "Search",
+      "site": "",
+      "focus": "Repair providers and brand repair programmes",
+      "link": "https://fashionunited.com/news/business/clothing-repair-is-trending-but-is-it-a-real-industry-shift/2026102175281"
+    },
+    {
+      "id": "s_hungarian",
+      "name": "Hungarian press and directories",
+      "type": "Search",
+      "site": "",
+      "focus": "Telex, Nők Lapja, beeco, Trade Magazin and similar",
+      "link": ""
+    },
+    {
+      "id": "s_agency",
+      "name": "Impact agency searches (31 Oct)",
+      "type": "Search",
+      "site": "",
+      "focus": "Studios, co-ops and nonprofits designing for social impact",
+      "link": ""
+    }
+  ]
 }
