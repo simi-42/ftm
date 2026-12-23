@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-23T15:46:16+00:00",
- "duration_s": 317,
+ "updated": "2026-12-23T15:50:59+00:00",
+ "duration_s": 112,
  "full": false,
  "counts": {
-  "open": 4157,
-  "new_today": 149,
-  "hu_yes": 123,
+  "open": 4204,
+  "new_today": 151,
+  "hu_yes": 125,
   "alerts": 0,
-  "closed_recent": 2363
+  "closed_recent": 1756
  },
  "sources": [
   {
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2184 pages, 8 design, 8 opened"
+   "via": "sitemap: 2185 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -990,15 +990,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 403 Forbidden https://climate.jobs/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://climate.jobs/",
    "closed": false,
-   "why": "blocked",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "conservationcareers",
@@ -1062,15 +1062,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 403 Forbidden https://nextbillion.net/jobs/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://nextbillion.net/jobs/",
    "closed": false,
-   "why": "blocked",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "impactinvestingcareers",
@@ -1494,15 +1494,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 403 Forbidden https://greenjobs.net/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://greenjobs.net/",
    "closed": false,
-   "why": "blocked",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "impactopportunity",
@@ -1836,15 +1836,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: URLError https://allas.dmu.gov.hu/DataCenter/Registration/JobAdvertisements/allasok",
+   "error": null,
    "note": null,
    "impact": false,
    "direct": "https://allas.dmu.gov.hu/DataCenter/Registration/JobAdvertisements/allasok",
    "closed": false,
-   "why": "error",
-   "via": null
+   "why": "needs_js",
+   "via": "js:page"
   },
   {
    "id": "idomsoft",
@@ -1854,15 +1854,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
-   "count": 0,
-   "error": "FetchError: URLError https://career.idomsoft.hu/jobs/budapest/",
+   "ok": true,
+   "count": 1,
+   "error": null,
    "note": null,
    "impact": false,
    "direct": "https://career.idomsoft.hu/jobs/budapest/",
    "closed": false,
-   "why": "error",
-   "via": null
+   "why": "ok",
+   "via": "page links"
   },
   {
    "id": "greenpeace-ly64",
@@ -2214,8 +2214,8 @@
   "on": true
  },
  "boards": {
-  "tracked": 308,
-  "ok": 287,
+  "tracked": 307,
+  "ok": 295,
   "failed": [
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
@@ -2223,44 +2223,9 @@
     "error": "FetchError: 403 Forbidden https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web"
    },
    {
-    "key": "generic:https://zerowasteeurope.eu/join-us/donate/",
-    "company": "Zero Waste Europe",
-    "error": "FetchError: 403 Forbidden https://zerowasteeurope.eu/join-us/donate/"
-   },
-   {
-    "key": "generic:https://niok.hu/karrier/",
-    "company": "NIOK",
-    "error": "FetchError: 403 Forbidden https://niok.hu/karrier/"
-   },
-   {
-    "key": "generic:https://tudatosvasarlo.hu/karrier-dolgozz-velunk/",
-    "company": "Tudatos Vásárlók Egyesülete",
-    "error": "FetchError: URLError https://tudatosvasarlo.hu/karrier-dolgozz-velunk/"
-   },
-   {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/orbisk/jobs"
-   },
-   {
-    "key": "generic:https://cascale.org/about-us/careers/",
-    "company": "Better Buying Institute",
-    "error": "FetchError: RemoteDisconnected https://cascale.org/about-us/careers/"
-   },
-   {
-    "key": "generic:https://olioapp.com/en/careers/",
-    "company": "Olio",
-    "error": "FetchError: 403 Forbidden https://olioapp.com/en/careers/"
-   },
-   {
-    "key": "generic:https://wwf.hu/karrier/",
-    "company": "WWF Hungary",
-    "error": "FetchError: 403 Forbidden https://wwf.hu/karrier/"
-   },
-   {
-    "key": "generic:https://ultinous.com/careers/",
-    "company": "Ultinous",
-    "error": "FetchError: 403 Forbidden https://ultinous.com/careers/"
    },
    {
     "key": "ashby:raycast",
@@ -2303,16 +2268,6 @@
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
    },
    {
-    "key": "generic:https://linistry.com/about-us/career/",
-    "company": "Linistry",
-    "error": "FetchError: 403 Forbidden https://linistry.com/about-us/career/"
-   },
-   {
-    "key": "generic:https://www.heliatek.com/de/karriere/stellenboerse/",
-    "company": "Heliatek",
-    "error": "FetchError: URLError https://www.heliatek.com/de/karriere/stellenboerse/"
-   },
-   {
     "key": "greenhouse:piclo",
     "company": "Piclo",
     "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/piclo/jobs"
@@ -2321,11 +2276,6 @@
     "key": "greenhouse-eu:doccla",
     "company": "Doccla",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/doccla/jobs"
-   },
-   {
-    "key": "greenhouse-eu:nesta",
-    "company": "Nesta",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/nesta/jobs"
    }
   ],
   "discovered": 59
@@ -2492,8 +2442,8 @@
   }
  },
  "tidy": {
-  "merged": 149,
-  "stale": 51,
+  "merged": 23,
+  "stale": 0,
   "nameless": 3
  },
  "hidden": [],
