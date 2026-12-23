@@ -26,6 +26,8 @@ Two tabs:
 - **VC portfolios**: once a month each fund in `config/funders.json` that has a `portfolio` page is read, and the European companies it links to join the list ("Backed by …"). European = a European web address or European places on the homepage; for funds outside Europe only clearly European companies count. Pages that can't be read this way appear under "Boards to check yourself";
 - **funding news**: newly funded companies in your categories ("Found in funding news").
 
+**Real dates**: Google News stamps old stories with a fresh date when it re-lists them. Every run checks each new funding story on the article itself: the Google News link is swapped for the publisher's page, and the date comes from the article's published-time tag (or the date next to its headline, or its address). Stories older than the funding keep window are dropped, so "Recently funded" only counts rounds that are really recent.
+
 **Funding stage**: the latest round from funding news ("Series A · €12M · Mar 2026"), looked up every 60 days for companies with no recent story. Early = pre-seed/seed, Growth = Series A–B, Scale = Series C and later; without a named round the size estimates it (under €3M early, up to €30M growth, above that scale). Filter and group by it on the Companies tab.
 
 **Hide company**: the button on a job or company card hides that company and all its openings. With a GitHub token saved under Sources it is written to `hidden_companies` in `config/filters.json`, so it is hidden on every device and its jobs are no longer collected. "Hide job" hides a single posting the same way (`hidden_jobs`). "Hidden companies" and "Hidden jobs" in the sidebar bring them back.

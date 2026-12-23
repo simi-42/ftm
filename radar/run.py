@@ -999,6 +999,8 @@ def _company_rows(companies, comp_state, open_jobs, news=(), hidden=frozenset(),
         r, _ = portfolio.round_of(x["title"])
         stage, est = portfolio.stage_of(r, x.get("amount"))
         item = {"t": x["title"], "u": x["url"], "d": x.get("date"), "a": x.get("amount") or None, "r": r, "s": stage, "e": est or None}
+        if x.get("dated") == "feed" and "news.google.com" in x["url"]:
+            item["dq"] = 1   # date not confirmed on the article
         for n in x.get("known") or []:
             by_name.setdefault(n, []).append(item)
         if not x.get("known") and x.get("co") and not x.get("fund") and norm_company(x["co"]) not in hidden:

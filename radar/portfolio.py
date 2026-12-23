@@ -212,6 +212,12 @@ def _news_round(name, log):
         cand = {"t": t, "u": it.findtext("link"), "d": d, "round": r, "stage": stage, "est": est, "amount": amount}
         if not best or (d or "") > (best.get("d") or ""):
             best = cand
+    if best:
+        from . import dates
+        try:
+            best["u"], best["d"], best["dated"] = dates.check(best["u"], best["t"], best.get("d"))
+        except Exception:
+            pass
     return best
 
 

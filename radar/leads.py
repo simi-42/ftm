@@ -331,6 +331,34 @@ def gigs(rules, log):
 
 # ---------- together ----------
 
+def check_dates(items, limit=80, log=print):
+    """Replace each story's feed date with the article's own publish date (Google News re-lists old stories with
+    a new date). Also swaps Google News links for the publisher's URL. Returns (checked, found older)."""
+    from . import dates
+    todo = items[:limit]
+
+    def one(x):
+        try:
+            return x, dates.check(x["url"], x["title"], x.get("date"))
+        except Exception:
+            return x, None
+
+    older = 0
+    with cf.ThreadPoolExecutor(3) as ex:   # Google News refuses many link lookups at once
+        for x, res in ex.map(one, todo):
+            if not res:
+                continue
+            url, d, how = res
+            if how == "unresolved":
+                continue
+            if d and x.get("date") and d < x["date"]:
+                older += 1
+            x.update(url=url, feed_date=x.get("date"), date=d or x.get("date"), dated=how)
+    if todo:
+        log(f"leads: checked dates of {len(todo)} stories, {older} were older than the feed said")
+    return len(todo), older
+
+
 def collect(filters, cfg, companies, prev, funders=(), log=print):
     rules = Rules(filters, cfg, companies, funders)
     f, fh = funding(rules, log)
@@ -342,6 +370,8 @@ def collect(filters, cfg, companies, prev, funders=(), log=print):
     for x in prev:
         if x["id"] in fresh:
             fresh[x["id"]]["first"] = x.get("first") or x.get("date")
+            if x.get("dated"):   # date already checked on an earlier run
+                fresh[x["id"]].update({k: x[k] for k in ("url", "date", "dated", "feed_date") if k in x})
             continue
         limit = (date.fromisoformat(TODAY) - timedelta(days=keep.get(x.get("type"), 60))).isoformat()
         if (x.get("deadline") and x["deadline"] < TODAY) or (x.get("first") or x.get("date") or TODAY) < limit:
@@ -352,6 +382,9 @@ def collect(filters, cfg, companies, prev, funders=(), log=print):
     items = list(fresh.values())
     for x in items:
         x.setdefault("first", TODAY)
+    checked, old = check_dates([x for x in items if x["type"] == "funding" and not x.get("dated")], log=log)
+    limit = (date.fromisoformat(TODAY) - timedelta(days=keep.get("funding", 60))).isoformat()
+    items = [x for x in items if not (x["type"] == "funding" and (x.get("date") or TODAY) < limit)]
     # The same round reported by several outlets: keep the first copy per company and amount.
     items.sort(key=lambda x: (x.get("first") or "", x.get("date") or ""))
     seen, out = set(), []
@@ -364,5 +397,6 @@ def collect(filters, cfg, companies, prev, funders=(), log=print):
         out.append(x)
     out.sort(key=lambda x: x.get("date") or "", reverse=True)
     stats = {"funding": sum(1 for x in out if x["type"] == "funding"), "gigs": sum(1 for x in out if x["type"] == "gig"),
+             "dates_checked": checked, "old_stories_dropped": old,
              "sources": dict(fh, **gh)}
     return out, stats
