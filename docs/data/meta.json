@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-23T05:09:14+00:00",
- "duration_s": 211,
+ "updated": "2026-12-23T14:03:40+00:00",
+ "duration_s": 233,
  "full": false,
  "counts": {
-  "open": 4587,
-  "new_today": 13,
+  "open": 4599,
+  "new_today": 27,
   "hu_yes": 128,
   "alerts": 0,
   "closed_recent": 1792
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 27,
+   "count": 26,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 10,
+   "count": 13,
    "error": null,
    "note": null,
    "impact": false,
@@ -577,7 +577,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 28,
+   "count": 30,
    "error": null,
    "note": "Moved to talent.seedcamp.com",
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 149,
+   "count": 152,
    "error": null,
    "note": null,
    "impact": true,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2184 pages, 8 design, 8 opened"
+   "via": "sitemap: 2181 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -907,7 +907,7 @@
    "impact": true,
    "direct": "https://www.devex.com/jobs/search?query=product%20designer",
    "closed": false,
-   "why": "blocked",
+   "why": "needs_js",
    "via": "page"
   },
   {
@@ -990,15 +990,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 403 Forbidden https://climate.jobs/",
    "note": null,
    "impact": true,
    "direct": "https://climate.jobs/",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "conservationcareers",
@@ -1062,15 +1062,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 403 Forbidden https://nextbillion.net/jobs/",
    "note": null,
    "impact": true,
    "direct": "https://nextbillion.net/jobs/",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "impactinvestingcareers",
@@ -1494,15 +1494,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 403 Forbidden https://greenjobs.net/",
    "note": null,
    "impact": true,
    "direct": "https://greenjobs.net/",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "impactopportunity",
@@ -1603,13 +1603,13 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://nofluffjobs.com/hu/ux",
    "closed": false,
-   "why": "ok",
+   "why": "no_match",
    "via": "page"
   },
   {
@@ -1747,7 +1747,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 7,
+   "count": 8,
    "error": null,
    "note": null,
    "impact": false,
@@ -1899,6 +1899,276 @@
    "closed": false,
    "why": "ok",
    "via": "feed + page links"
+  },
+  {
+   "id": "vc0:Counteract portfolio",
+   "name": "Counteract portfolio",
+   "url": "https://counteract.vc",
+   "direct": "https://counteract.vc",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc1:Propeller Ventures portfolio",
+   "name": "Propeller Ventures portfolio",
+   "url": "https://www.propellervc.com/portfolio",
+   "direct": "https://www.propellervc.com/portfolio",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc2:Melt Ventures portfolio",
+   "name": "Melt Ventures portfolio",
+   "url": "https://melt.ventures",
+   "direct": "https://melt.ventures",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc3:Evergreen Climate Innovations portfolio",
+   "name": "Evergreen Climate Innovations portfolio",
+   "url": "https://evergreenclimateinnovations.org",
+   "direct": "https://evergreenclimateinnovations.org",
+   "why": "blocked",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc4:Energy Revolution Ventures portfolio",
+   "name": "Energy Revolution Ventures portfolio",
+   "url": "https://erv.vc",
+   "direct": "https://erv.vc",
+   "why": "unclear",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc5:Pale Blue Dot portfolio",
+   "name": "Pale Blue Dot portfolio",
+   "url": "https://www.linkedin.com/company/palebluedotvcclimate",
+   "direct": "https://www.linkedin.com/company/palebluedotvcclimate",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc6:Powerhouse Ventures portfolio",
+   "name": "Powerhouse Ventures portfolio",
+   "url": "https://powerhouse.vc",
+   "direct": "https://powerhouse.vc",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc7:AENU portfolio",
+   "name": "AENU portfolio",
+   "url": "https://aenu.com/portfolio",
+   "direct": "https://aenu.com/portfolio",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc8:Active Impact Investments portfolio",
+   "name": "Active Impact Investments portfolio",
+   "url": "https://www.activeimpactinvestments.com/portfolio",
+   "direct": "https://www.activeimpactinvestments.com/portfolio",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc9:Zero Carbon Capital portfolio",
+   "name": "Zero Carbon Capital portfolio",
+   "url": "https://www.zerocarbon.capital",
+   "direct": "https://www.zerocarbon.capital",
+   "why": "unclear",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc10:Congruent Ventures portfolio",
+   "name": "Congruent Ventures portfolio",
+   "url": "https://congruentvc.com/portfolio",
+   "direct": "https://congruentvc.com/portfolio",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc11:2150 portfolio",
+   "name": "2150 portfolio",
+   "url": "https://www.2150.vc",
+   "direct": "https://www.2150.vc",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc12:Lowercarbon Capital portfolio",
+   "name": "Lowercarbon Capital portfolio",
+   "url": "https://lowercarboncapital.com/companies",
+   "direct": "https://lowercarboncapital.com/companies",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc13:DCVC portfolio",
+   "name": "DCVC portfolio",
+   "url": "https://www.dcvc.com/companies",
+   "direct": "https://www.dcvc.com/companies",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc14:SOSV portfolio",
+   "name": "SOSV portfolio",
+   "url": "https://sosv.com/portfolio",
+   "direct": "https://sosv.com/portfolio",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc15:Galvanize Climate Solutions portfolio",
+   "name": "Galvanize Climate Solutions portfolio",
+   "url": "https://www.galvanizeclimate.com",
+   "direct": "https://www.galvanizeclimate.com",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc16:Just Climate portfolio",
+   "name": "Just Climate portfolio",
+   "url": "https://www.justclimate.com",
+   "direct": "https://www.justclimate.com",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc17:Contrarian Ventures portfolio",
+   "name": "Contrarian Ventures portfolio",
+   "url": "https://contrarian.vc",
+   "direct": "https://contrarian.vc",
+   "why": "blocked",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc18:Earthshot Ventures portfolio",
+   "name": "Earthshot Ventures portfolio",
+   "url": "https://earthshot.vc",
+   "direct": "https://earthshot.vc",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc19:Buoyant Ventures portfolio",
+   "name": "Buoyant Ventures portfolio",
+   "url": "https://www.buoyant.vc",
+   "direct": "https://www.buoyant.vc",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc20:Clean Growth Fund portfolio",
+   "name": "Clean Growth Fund portfolio",
+   "url": "https://www.cleangrowthfund.com/portfolio",
+   "direct": "https://www.cleangrowthfund.com/portfolio",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc21:Cycle Capital portfolio",
+   "name": "Cycle Capital portfolio",
+   "url": "https://www.cyclecapital.com",
+   "direct": "https://www.cyclecapital.com",
+   "why": "blocked",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc22:Katapult Ocean portfolio",
+   "name": "Katapult Ocean portfolio",
+   "url": "https://katapultocean.com",
+   "direct": "https://katapultocean.com",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc23:Wind portfolio",
+   "name": "Wind portfolio",
+   "url": "https://www.wind.vc",
+   "direct": "https://www.wind.vc",
+   "why": "unclear",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc24:Electrifi Ventures portfolio",
+   "name": "Electrifi Ventures portfolio",
+   "url": "https://www.electrifi.ventures",
+   "direct": "https://www.electrifi.ventures",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc25:World Fund portfolio",
+   "name": "World Fund portfolio",
+   "url": "https://www.worldfund.vc/portfolio",
+   "direct": "https://www.worldfund.vc/portfolio",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
+  },
+  {
+   "id": "vc26:Maze Impact portfolio",
+   "name": "Maze Impact portfolio",
+   "url": "https://maze-impact.com",
+   "direct": "https://maze-impact.com",
+   "why": "needs_js",
+   "impact": true,
+   "enabled": true,
+   "count": 0
   }
  ],
  "stapply": {
@@ -1940,22 +2210,122 @@
    "gem": 35
   },
   "covered_boards": 72000,
-  "skipped_boards": 227,
+  "skipped_boards": 280,
   "on": true
  },
  "boards": {
-  "tracked": 232,
-  "ok": 221,
+  "tracked": 308,
+  "ok": 246,
   "failed": [
+   {
+    "key": "workable:trustrace",
+    "company": "TrusTrace",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/trustrace?details=true"
+   },
+   {
+    "key": "workable:teemill",
+    "company": "Teemill",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/teemill?details=true"
+   },
+   {
+    "key": "workable:andwider",
+    "company": "&Wider",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/andwider?details=true"
+   },
+   {
+    "key": "workable:circularise",
+    "company": "Circularise",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/circularise?details=true"
+   },
+   {
+    "key": "workable:provenance",
+    "company": "Provenance",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/provenance?details=true"
+   },
+   {
+    "key": "workable:meridia",
+    "company": "Meridia",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/meridia?details=true"
+   },
+   {
+    "key": "workable:material-exchange",
+    "company": "Material Exchange",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/material-exchange?details=true"
+   },
+   {
+    "key": "workable:munch",
+    "company": "Munch",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/munch?details=true"
+   },
+   {
+    "key": "workable:saveyourwardrobe",
+    "company": "Save Your Wardrobe",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/saveyourwardrobe?details=true"
+   },
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
     "company": "Vinted",
     "error": "FetchError: 403 Forbidden https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web"
    },
    {
+    "key": "workable:sojo",
+    "company": "Sojo",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/sojo?details=true"
+   },
+   {
+    "key": "workable:seam",
+    "company": "The Seam",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/seam?details=true"
+   },
+   {
+    "key": "workable:flyp",
+    "company": "Flyp",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/flyp?details=true"
+   },
+   {
+    "key": "workable:loop",
+    "company": "Loop",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/loop?details=true"
+   },
+   {
+    "key": "generic:https://zerowasteeurope.eu/join-us/donate/",
+    "company": "Zero Waste Europe",
+    "error": "FetchError: 403 Forbidden https://zerowasteeurope.eu/join-us/donate/"
+   },
+   {
+    "key": "generic:https://niok.hu/karrier/",
+    "company": "NIOK",
+    "error": "FetchError: 403 Forbidden https://niok.hu/karrier/"
+   },
+   {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/orbisk/jobs"
+   },
+   {
+    "key": "generic:https://wwf.hu/karrier/",
+    "company": "WWF Hungary",
+    "error": "FetchError: 403 Forbidden https://wwf.hu/karrier/"
+   },
+   {
+    "key": "workable:transcend",
+    "company": "Transcend",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/transcend?details=true"
+   },
+   {
+    "key": "workable:codecool",
+    "company": "Codecool",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/codecool?details=true"
+   },
+   {
+    "key": "generic:https://ultinous.com/careers/",
+    "company": "Ultinous",
+    "error": "FetchError: 403 Forbidden https://ultinous.com/careers/"
+   },
+   {
+    "key": "workable:docler-holding",
+    "company": "Docler Holding",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/docler-holding?details=true"
    },
    {
     "key": "ashby:raycast",
@@ -1973,9 +2343,34 @@
     "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/grammarly/jobs"
    },
    {
+    "key": "workable:element",
+    "company": "Element",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/element?details=true"
+   },
+   {
+    "key": "workable:cal",
+    "company": "Cal.com",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/cal?details=true"
+   },
+   {
     "key": "ashby:deel",
     "company": "Deel",
     "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/deel?includeCompensation=true"
+   },
+   {
+    "key": "workable:canva",
+    "company": "Canva",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/canva?details=true"
+   },
+   {
+    "key": "workable:revolut",
+    "company": "Revolut",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/revolut?details=true"
+   },
+   {
+    "key": "workable:personio",
+    "company": "Personio",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/personio?details=true"
    },
    {
     "key": "recruitee:livestorm",
@@ -1993,9 +2388,139 @@
     "error": "FetchError: 403 Forbidden https://careers-analytics.recruitee.com/api/offers/"
    },
    {
+    "key": "workable:picnic",
+    "company": "Picnic",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/picnic?details=true"
+   },
+   {
     "key": "teamtailor:tt",
     "company": "Oda",
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
+   },
+   {
+    "key": "workable:manomano",
+    "company": "ManoMano",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/manomano?details=true"
+   },
+   {
+    "key": "workable:bloomandwild",
+    "company": "Bloom & Wild",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/bloomandwild?details=true"
+   },
+   {
+    "key": "workable:memrise",
+    "company": "Memrise",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/memrise?details=true"
+   },
+   {
+    "key": "workable:cogo",
+    "company": "Cogo",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/cogo?details=true"
+   },
+   {
+    "key": "workable:the-freedom-fund",
+    "company": "The Freedom Fund",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/the-freedom-fund?details=true"
+   },
+   {
+    "key": "workable:solar-monkey",
+    "company": "Solar Monkey",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/solar-monkey?details=true"
+   },
+   {
+    "key": "workable:tvarit",
+    "company": "Tvarit",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/tvarit?details=true"
+   },
+   {
+    "key": "workable:equalture",
+    "company": "Equalture",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/equalture?details=true"
+   },
+   {
+    "key": "workable:nth",
+    "company": "NTH",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/nth?details=true"
+   },
+   {
+    "key": "generic:https://linistry.com/about-us/career/",
+    "company": "Linistry",
+    "error": "FetchError: 403 Forbidden https://linistry.com/about-us/career/"
+   },
+   {
+    "key": "workable:arsenale-bioyards",
+    "company": "Arsenale Bioyards",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/arsenale-bioyards?details=true"
+   },
+   {
+    "key": "greenhouse:piclo",
+    "company": "Piclo",
+    "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/piclo/jobs"
+   },
+   {
+    "key": "greenhouse-eu:doccla",
+    "company": "Doccla",
+    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/doccla/jobs"
+   },
+   {
+    "key": "workable:valis",
+    "company": "Valis",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/valis?details=true"
+   },
+   {
+    "key": "workable:raydar",
+    "company": "Raydar",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/raydar?details=true"
+   },
+   {
+    "key": "workable:multiplicaa",
+    "company": "Multiplicaa",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/multiplicaa?details=true"
+   },
+   {
+    "key": "workable:friends-from-the-city",
+    "company": "Friends From The City",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/friends-from-the-city?details=true"
+   },
+   {
+    "key": "workable:stride-health-1",
+    "company": "Stride Health",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/stride-health-1?details=true"
+   },
+   {
+    "key": "workable:mindwave-1",
+    "company": "MindWave",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/mindwave-1?details=true"
+   },
+   {
+    "key": "workable:amplus",
+    "company": "AMPLUS Technologies",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/amplus?details=true"
+   },
+   {
+    "key": "workable:quantumloopai",
+    "company": "QuantumLoopAI",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/quantumloopai?details=true"
+   },
+   {
+    "key": "workable:little-journey",
+    "company": "Little Journey",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/little-journey?details=true"
+   },
+   {
+    "key": "workable:propeller",
+    "company": "Propeller",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/propeller?details=true"
+   },
+   {
+    "key": "workable:biglight",
+    "company": "Biglight",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/biglight?details=true"
+   },
+   {
+    "key": "workable:vaesconsultancy",
+    "company": "Vaes Consultancy",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/vaesconsultancy?details=true"
    },
    {
     "key": "greenhouse-eu:nesta",
@@ -2005,16 +2530,22 @@
   ],
   "discovered": 59
  },
+ "portfolios": {
+  "funds_read": 24,
+  "funds": 51,
+  "companies_found": 846,
+  "european": 224
+ },
  "companies": {
-  "total": 529,
-  "with_board": 408
+  "total": 734,
+  "with_board": 537
  },
  "search": {
   "provider": "serper",
-  "queries": 21,
-  "results": 149,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 13,
+  "jobs": 0,
   "errors": 0
  },
  "leads": {
@@ -2161,7 +2692,7 @@
  "tidy": {
   "merged": 22,
   "stale": 0,
-  "nameless": 10
+  "nameless": 3
  },
  "hidden": [],
  "hidden_jobs": []

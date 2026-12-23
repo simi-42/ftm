@@ -2644,6 +2644,1031 @@
    "board": null,
    "method": "none",
    "checked": "2026-12-20"
+  },
+  "Exnaton": {
+   "board": "personio:exnaton-ag|com",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Epoch Biodesign": {
+   "board": "personio:epoch-biodesign|com",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Notpla": {
+   "board": "personio:notpla|com",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Equalture": {
+   "board": "workable:equalture",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Greenshift": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Suena": {
+   "board": "personio:suena-energy|com",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Getlucend": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Quanwellbeing": {
+   "board": "generic:https://www.jointruetribe.com/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Deftpower": {
+   "board": "generic:https://www.deftpower.com/careers",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Carbonfuture": {
+   "board": "recruitee:carbonfuture",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Thefabricant": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Tvarit": {
+   "board": "workable:tvarit",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Myrspoven": {
+   "board": "generic:https://careers.myrspoven.com/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Zyntern": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "NTH": {
+   "board": "workable:nth",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "FLTRD": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Fryte": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Biopesticide": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "4Danatomy": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "InfoTiles": {
+   "board": "generic:https://www.infotiles.no/company/careers",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Solar Monkey": {
+   "board": "workable:solar-monkey",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Xeropan": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Horizont Brewing": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Kuube": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "ROKSH élelmiszer házhozszállítás": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "OneMin": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Zeuss": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "POLCZ ready meals": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Webdesign & branding studio Rotterdam": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Neticle": {
+   "board": "generic:https://neticle.com/company/en/career",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Thephoton": {
+   "board": "generic:https://photon.rocks/creators/join",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "BDN Automotive": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Access4You": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "PastPay": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Respray Solutions": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Webshippy": {
+   "board": "generic:https://webshippy.com/karrier/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Intech Studio": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "OrthoPred": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "OkosHACCP": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Vamo Energy": {
+   "board": "personio:vamo|de",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Citydeals": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Royal Paté": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "EcoG": {
+   "board": "personio:ecog|de",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Greenstic": {
+   "board": "generic:https://greenstic.hu/pages/karrier",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Fuchs & Eule": {
+   "board": "personio:fuchs-eule|de",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Ibar": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Circunomics": {
+   "board": "personio:circunomics|de",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Arsenale Bioyards": {
+   "board": "workable:arsenale-bioyards",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Oriana": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Metron": {
+   "board": "greenhouse:metron",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Herbow": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Giggle": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Carbon": {
+   "board": "personio:c1-green-chemicals-ag|com",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Linistry": {
+   "board": "generic:https://linistry.com/about-us/career/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Varm": {
+   "board": "teamtailor:varm",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "FintechX Digital": {
+   "board": "generic:https://fintechx.digital/en/careers",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Logiscool Magyarország": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Gigaton": {
+   "board": "ashby:gigaton",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Gama": {
+   "board": "ashby:gamaspace",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Ecair": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Project Eaden": {
+   "board": "personio:project-eaden-1|com",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "CX-Ray": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Chameleon SmartHome": {
+   "board": "generic:https://chameleon-smarthome.com/karrier",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "GA Drilling": {
+   "board": "generic:https://www.gadrilling.com/career",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "NowTechnologies": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Auar": {
+   "board": "generic:https://app.screenloop.com/careers/automatedarchitecture",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Nzn2": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Traceless": {
+   "board": "personio:traceless-materials-gmbh|de",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "sonnen": {
+   "board": "generic:https://sonnengroup.com/jobs/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "The Upright Project": {
+   "board": "lever:uprightproject",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Pulsetrain": {
+   "board": "generic:https://pulsetrain.com/jobs/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Thelandbankinggroup": {
+   "board": "recruitee:thelandbankinggroup",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Quartermaster by one•five": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "75F": {
+   "board": "breezy:75f",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Podero": {
+   "board": "generic:https://careers.podero.com/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Optiml": {
+   "board": "generic:https://join.com/companies/optiml",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Bloom": {
+   "board": "greenhouse:bloom",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Ineratec": {
+   "board": "generic:https://www.ineratec.de/de/karriere",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Prnewswire": {
+   "board": "generic:https://www.prnewswire.com/news-releases/financial-services-latest-news/joint-ventures-list/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Footprint+": {
+   "board": "ashby:footprint",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Cref": {
+   "board": "bamboohr:cref",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Turntide": {
+   "board": "generic:https://turntide.com/careers/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Wildplastic": {
+   "board": "generic:https://wildplastic.com/pages/jobs",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Grosvenor": {
+   "board": "workday:grosvenor|wd3|External_careers_site_Grosvenor",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Savor": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Unwritten AI": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Your Online Choices": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Smart Buildings Magazine": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Axle Energy": {
+   "board": "ashby:axle-careers",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Batirama": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Akselos": {
+   "board": "bamboohr:akselos",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "eSmart Systems": {
+   "board": "generic:https://www.esmartsystems.com/about/careers/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Staer": {
+   "board": "generic:https://staer.ai/career/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "H2SITE Industrial Company": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Cuculus": {
+   "board": "personio:cuculus-gmbh|com",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Enspired Trading": {
+   "board": "recruitee:enspired",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Carbonupcycling": {
+   "board": "generic:https://carbonupcycling.com/careers/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Jupiter Intelligence": {
+   "board": "lever:jupiterintel",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Arm": {
+   "board": "generic:https://careers.arm.com/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "DataInnovation": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Hololight": {
+   "board": "personio:holo-light|de",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Nature": {
+   "board": "generic:https://www.nature.com/naturecareers/?TrackID=62&amp;utm_source=widget&amp;utm_medium=referral&amp;utm_campaign=62",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "feld.energy": {
+   "board": "personio:feld-energy|com",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Jua": {
+   "board": "ashby:jua",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Skoon": {
+   "board": "generic:https://www.skoon.world/careers",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Shoreline": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Buildots": {
+   "board": "generic:https://buildots.com/careers/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Mojio": {
+   "board": "greenhouse:mojio",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Lumenaza": {
+   "board": "personio:lumenaza|de",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Aeroseal France": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Piclo": {
+   "board": "greenhouse:piclo",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Avalo": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Monta": {
+   "board": "generic:https://careers.monta.com/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Reel": {
+   "board": "teamtailor:reelenergy-1727862339",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Hypelabs": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Hopon": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Nuventura": {
+   "board": "generic:https://www.nuventura.com/news/nuventura-joins-lucy-electric-to-accelerate-global-adoption-of-sf6-free-primary-switchgear",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "TechSee": {
+   "board": "teamtailor:techsee",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "ev.energy": {
+   "board": "generic:https://platform.ev.energy/careers",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "reev": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Intertrust Technologies": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "FirstPoint": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Solarize": {
+   "board": "generic:https://www.solarize.de/karriere",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "cylib": {
+   "board": "personio:cylib-gmbh|com",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Polkadot": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Heliatek": {
+   "board": "generic:https://www.heliatek.com/de/karriere/stellenboerse/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Teraki": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Virta": {
+   "board": "teamtailor:liikennevirtaoy",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Energy Web": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Fernride": {
+   "board": "greenhouse:fernride",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Genomines": {
+   "board": "lever-eu:genomines",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Hypatos": {
+   "board": "personio:hypatos-gmbh|de",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Vicarius": {
+   "board": "generic:https://www.vicarius.io:443/career",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "node.energy": {
+   "board": "personio:node-energy|de",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Me Solshare": {
+   "board": "generic:https://solshare.com/career/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "planqc": {
+   "board": "personio:planqc-gmbh|de",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "The Exploration Company": {
+   "board": "ashby:the-exploration-company",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Shield-IoT": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Oxford Flow": {
+   "board": "generic:https://oxford-flow.com/careers/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Clinomic": {
+   "board": "generic:https://clinomic.ai/careers",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Membion": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Nuclidium": {
+   "board": "lever-eu:nuclidium",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Bricklane": {
+   "board": "pinpoint:bricklane",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Proxima Fusion": {
+   "board": "lever:proximafusion",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Stenon": {
+   "board": "personio:stenon-gmbh|de",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "EZE.Network": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Andercore": {
+   "board": "ashby:andercore",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Rabot Energy": {
+   "board": "ashby:rabot",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Gbuilder": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Synera": {
+   "board": "recruitee:synera",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Hydrogrid": {
+   "board": "personio:hydrogrid|com",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Abolis Biotechnologies": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Liftango": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Vytal Global": {
+   "board": "personio:vytal|de",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Attributes": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "fundcraft": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "UMH": {
+   "board": "generic:https://www.umh.app/careers",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Kipu Quantum": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Ember": {
+   "board": "recruitee:ember",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Vulog": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Plug and Play": {
+   "board": "bamboohr:plugandplaytechcenter",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Driivz": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Partnom": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Novocycle Technologies": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "zolar": {
+   "board": "generic:https://zolar.de/presse/sollit-and-zolar-join-forces",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "ferroelectric-memory": {
+   "board": "generic:https://www.ferroelectric-memory.com/career/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Ezra": {
+   "board": "greenhouse:ezra",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Sunfire": {
+   "board": "generic:https://sunfire.de/en/career/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Wint": {
+   "board": "generic:https://wint.ai/company/career/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Crux": {
+   "board": "ashby:cruxclimate",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Cloud & Heat": {
+   "board": "generic:https://www.cloudandheat.com/karriere/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Tidal Vision": {
+   "board": "bamboohr:tidalvision",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Lfca": {
+   "board": "generic:https://lfca.earth/jobs/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "GITA": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Cosmo Tech": {
+   "board": "generic:https://cosmotech.com/join-us/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Business Leader": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Sesame": {
+   "board": "lever:sesame",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "MGL": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Justice": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "CEZ": {
+   "board": "generic:https://kdejinde.jobs.cz",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Gruenderfonds Ruhr": {
+   "board": "generic:https://gruenderfonds-ruhr.com/polina-levels-joins-as-investment-associate/",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "xolo": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Matta": {
+   "board": "generic:https://matta.ai/careers",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Lytrix": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Nntb": {
+   "board": "generic:https://www.startupjobs.cz/startup/faceup-com",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Tenet": {
+   "board": "ashby:tenet",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "CuspAI": {
+   "board": "ashby:cuspai",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Welcome to Syre": {
+   "board": "generic:https://www.syre.com/team-career",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Prometheux": {
+   "board": "generic:https://www.prometheux.ai/careers.html",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Neuron Soundware": {
+   "board": "generic:https://www.startupjobs.cz/startup/neuron-soundware",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Pano": {
+   "board": "ashby:pano-ai",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "EIB": {
+   "board": "generic:https://www.eib.org/en/about/careers/index",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Ataraxis AI": {
+   "board": "ashby:ataraxis-ai",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "Papayadash": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Amass": {
+   "board": "generic:https://amass.tech/careers",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Doccla": {
+   "board": "greenhouse-eu:doccla",
+   "method": "page",
+   "checked": "2026-12-23"
+  },
+  "BonusX": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Beyond Aero": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "elea health": {
+   "board": "generic:https://elea.health/careers",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Beams": {
+   "board": "generic:https://beamsrenovation.com/app/builders/join",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Safi AI": {
+   "board": null,
+   "method": "none",
+   "checked": "2026-12-23"
+  },
+  "Flower": {
+   "board": "recruitee:flower",
+   "method": "probe",
+   "checked": "2026-12-23"
+  },
+  "Carbon Robotics": {
+   "board": "generic:https://carbonrobotics.com/careers",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "Createdbyhumans": {
+   "board": "generic:https://www.createdbyhumans.ai/careers",
+   "method": "careers page",
+   "checked": "2026-12-23"
+  },
+  "evroc": {
+   "board": "generic:https://evroc.com/careers/",
+   "method": "careers page",
+   "checked": "2026-12-23"
   }
  },
  "discovered": {
@@ -2669,7 +3694,7 @@
    "company": "Valis",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-11-25",
    "last_ok": "2026-12-23"
@@ -2696,7 +3721,7 @@
    "company": "Raydar",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-11-25",
    "last_ok": "2026-12-23"
@@ -2767,7 +3792,7 @@
    "company": "Multiplicaa",
    "origin": "via UX Jobs",
    "added": "2026-11-27",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-11-27",
    "last_ok": "2026-12-23"
@@ -2785,7 +3810,7 @@
    "company": "Friends From The City",
    "origin": "search",
    "added": "2026-11-29",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-11-29",
    "last_ok": "2026-12-23"
@@ -2847,7 +3872,7 @@
    "company": "Stride Health",
    "origin": "via Hidden Jobs",
    "added": "2026-12-02",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-02",
    "last_ok": "2026-12-23"
@@ -2864,7 +3889,7 @@
    "company": "MindWave",
    "origin": "via Hidden Jobs",
    "added": "2026-12-03",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-03",
    "last_ok": "2026-12-23"
@@ -2912,7 +3937,7 @@
    "company": "AMPLUS Technologies",
    "origin": "via Hidden Jobs",
    "added": "2026-12-04",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-04",
    "last_ok": "2026-12-23"
@@ -2921,7 +3946,7 @@
    "company": "QuantumLoopAI",
    "origin": "via Hidden Jobs",
    "added": "2026-12-04",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-04",
    "last_ok": "2026-12-23"
@@ -2930,7 +3955,7 @@
    "company": "Little Journey",
    "origin": "search",
    "added": "2026-12-05",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-05",
    "last_ok": "2026-12-23"
@@ -2966,7 +3991,7 @@
    "company": "Propeller",
    "origin": "via UX Jobs",
    "added": "2026-12-07",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-07",
    "last_ok": "2026-12-23"
@@ -2984,7 +4009,7 @@
    "company": "Biglight",
    "origin": "via Hidden Jobs",
    "added": "2026-12-11",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-11",
    "last_ok": "2026-12-23"
@@ -3090,7 +4115,7 @@
    "company": "Vaes Consultancy",
    "origin": "via UX Jobs",
    "added": "2026-12-16",
-   "fails": 0,
+   "fails": 1,
    "tags": [],
    "site_checked": "2026-12-16",
    "last_ok": "2026-12-23"
@@ -3163,7 +4188,7 @@
    "company": "Nesta",
    "origin": "via a jobs roundup",
    "added": "2026-12-22",
-   "fails": 2,
+   "fails": 3,
    "tags": [
     "impact"
    ],
