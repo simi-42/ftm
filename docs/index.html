@@ -342,14 +342,14 @@ const LABELS = {
   src: {ats:"Company job board", board:"Job board", search:"Search engine", gig:"Gig and tender boards"},
   type: {}, cat: {}, region: {}, backer: {},
   live: {verified:"On company board today", "page live":"Page checked", listed:"Listed on a board", unverified:"Couldn't check", closed:"Closed"},
-  has: {yes:"Has openings (as filtered on the Openings tab)", no:"No openings"},
+  has: {any:"Any open role", doable:"Doable from Hungary or fully remote", none:"No open roles"},
   stage: {Early:"Early (pre-seed, seed)", Growth:"Growth (Series A–B)", Scale:"Scale (Series C+)", none:"No round found"},
   other: {funded:"Recently funded", noflags:"Hide ones needing another language", closed:"Show closed openings"},
 };
 // Facets per view. Openings filters also decide which openings a company counts as "matching".
 const FACETS = {
   open: [["place","Where"],["kind","Kind"],["age","Posted"],["tag","Company list"],["cat","Category"],["wp","Workplace"],["emp","Employment type"],["sen","Seniority"],["fam","Role"],["src","Found on"],["other","Other"]],
-  cos:  [["tag","Company list"],["has","Openings"],["region","Location"],["cat","Category"],["stage","Funding stage"],["backer","Backed by"],["type","Type"],["other","Other"]],
+  cos:  [["tag","Company list"],["has","Open roles"],["region","Location"],["cat","Category"],["stage","Funding stage"],["backer","Backed by"],["type","Type"],["other","Other"]],
 };
 const SINGLE = new Set(["age"]);
 const GROUPS = {
@@ -358,7 +358,7 @@ const GROUPS = {
 };
 const SORTS = {
   open: {new:"Newest first", rel:"Most relevant"},
-  cos:  {openings:"Most matching openings", funded:"Recently funded first", name:"Name"},
+  cos:  {openings:"Most open roles", doable:"Most roles doable from Hungary/remote", newest:"Newest open role", funded:"Recently funded first", name:"Name"},
 };
 const DEFAULTS = {q:"", place:["hungary","remote"], kind:["job","gig"], age:["3"], tag:[], ctag:["ftm"], has:[], stage:[], backer:[], cat:[], region:[], type:[], wp:[], emp:[],
   sen:["senior","lead","staff","principal","head","unspecified"], fam:[], src:[], other:[], cother:[], newonly:false,
@@ -466,8 +466,17 @@ function matchMap(override){
   for (const it of ITEMS) if (passItem(it, null, {ignoreSearch: true, override})){ const k = normCo(it.company); if (!m.has(k)) m.set(k, []); m.get(k).push(it); }
   return m;
 }
-function computeMatches(){ MATCH = matchMap(); }
+// Companies tab: every open role of the company (the Openings tab filters don't apply here).
+function computeMatches(){
+  MATCH = new Map();
+  for (const it of ITEMS){
+    if (it.live === "closed" || HIDJOBS[it.key] || !it.company) continue;
+    const k = normCo(it.company); if (!MATCH.has(k)) MATCH.set(k, []); MATCH.get(k).push(it);
+  }
+}
 const matchesOf = c => MATCH.get(normCo(c.n)) || [];
+const doable = it => placesOf(it).some(p => p === "hungary" || p === "remote");
+const doableOf = c => matchesOf(c).filter(doable);
 const CO_TESTS = {
   tag: (c, v) => (c.tags || []).some(t => v.includes(t)),
   cat: (c, v) => (c.cats || []).some(x => v.includes(x)),
@@ -475,7 +484,8 @@ const CO_TESTS = {
   stage: (c, v) => v.includes((c.round && c.round.s) || "none"),
   backer: (c, v) => (c.backers || []).some(b => v.includes(b)),
   type: (c, v) => v.includes(c.type || "Not stated"),
-  has: (c, v, m = MATCH) => v.includes((m.get(normCo(c.n)) || []).length ? "yes" : "no"),
+  has: (c, v) => { const n = matchesOf(c).length, d = n && doableOf(c).length;
+    return (v.includes("any") && n > 0) || (v.includes("doable") && d > 0) || (v.includes("none") && !n); },
   other: (c, v) => !v.includes("funded") || !!c.recent,
 };
 function passCo(c, skip, m = MATCH){
@@ -554,9 +564,9 @@ function coRow(c){
   const matches = matchesOf(c);
   const open = COPEN.has(c.n);
   const jobsCell = (matches.length
-    ? `<button class="btn" type="button" data-co="${esc(c.n)}" aria-expanded="${open}">${matches.length} ${matches.length === 1 ? "opening" : "openings"}</button>`
+    ? `<button class="btn" type="button" data-co="${esc(c.n)}" aria-expanded="${open}">${matches.length} open ${matches.length === 1 ? "role" : "roles"}${(n => n ? ` · ${n} from Hungary/remote` : "")(doableOf(c).length)}</button>`
     : c.careers ? `<a class="small mute" href="${esc(c.careers)}" target="_blank" rel="noopener">Careers page ↗</a>`
-    : `<span class="small mute">${c.jobs ? "No matching openings" : c.board ? "No design openings" : "No job board found"}</span>`)
+    : `<span class="small mute">${c.board ? "No open design roles" : "No job board found"}</span>`)
     + `<button class="btn nope" type="button" data-hide="${esc(c.n)}" title="Hide this company and all its openings" aria-label="Not interested in ${esc(c.n)}">✕</button>`;
   const lists = (c.tags || []).filter(t => LABELS.tag[t]).sort((a, b) => (b === "ftm") - (a === "ftm"));
   const via = [(c.tags || []).includes("funding-news") ? "found in funding news" : "", c.backers ? "backed by " + c.backers.join(", ") : ""].filter(Boolean).join(" · ");
@@ -574,7 +584,7 @@ function coRow(c){
     ${via ? `<p class="small">${esc(via.charAt(0).toUpperCase() + via.slice(1))}</p>` : ""}
     ${c.news ? `<ul class="news">${c.news.slice(0, 3).map(n => `<li><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a> <span class="mute small">${esc(n.d || "")}</span></li>`).join("")}</ul>` : ""}
     <div class="chips">${chips.join("")}</div>
-    ${open && matches.length ? `<div class="open">${sortOpen(matches.slice()).map(m => `<div><a href="${esc(m.apply || m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a> <span class="small mute">${esc([m.huw || LABELS.place[placesOf(m)[0]], m.loc, ago(ageDays(m))].filter(Boolean).join(" · "))}</span></div>`).join("")}</div>` : ""}
+    ${open && matches.length ? `<div class="open">${matches.slice().sort((a, b) => doable(b) - doable(a) || seenAt(b) - seenAt(a)).map(m => `<div><a href="${esc(m.apply || m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a> <span class="small mute">${esc([m.huw || LABELS.place[placesOf(m)[0]], m.loc, ago(ageDays(m))].filter(Boolean).join(" · "))}</span></div>`).join("")}</div>` : ""}
   </article>`;
 }
 
@@ -589,8 +599,11 @@ function sortCos(rows){
   const s = F.sort.cos;
   return rows.sort((a, b) => s === "name" ? a.n.localeCompare(b.n)
     : s === "funded" ? (b.recent ? 1 : 0) - (a.recent ? 1 : 0) || matchesOf(b).length - matchesOf(a).length || a.n.localeCompare(b.n)
+    : s === "doable" ? doableOf(b).length - doableOf(a).length || matchesOf(b).length - matchesOf(a).length || a.n.localeCompare(b.n)
+    : s === "newest" ? newestOf(b) - newestOf(a) || a.n.localeCompare(b.n)
     : matchesOf(b).length - matchesOf(a).length || (b.recent ? 1 : 0) - (a.recent ? 1 : 0) || a.n.localeCompare(b.n));
 }
+const newestOf = c => Math.max(0, ...matchesOf(c).map(seenAt));
 function weekLabel(it){ const n = ageDays(it); return n >= 999 ? "Date unknown" : n < 7 ? "This week" : n < 14 ? "Last week" : n < 31 ? "This month" : "Older"; }
 function groupOf(x){
   const g = F.group[TAB];
@@ -731,6 +744,7 @@ function buildLabels(){
   LABELS.type = Object.fromEntries([...new Set(COS.map(c => c.type || "Not stated"))].sort((a, b) => (a === "Not stated") - (b === "Not stated") || a.localeCompare(b)).map(r => [r, r]));
   const present = new Set(COS.flatMap(c => c.tags || []));
   for (const t of Object.keys(LABELS.tag)) if (!present.has(t)) delete LABELS.tag[t];
+  F.has = F.has.filter(v => LABELS.has[v]);
   F.ctag = F.ctag.filter(t => LABELS.tag[t]); F.tag = F.tag.filter(t => LABELS.tag[t]);
   $("#q").value = F.q;
 }
