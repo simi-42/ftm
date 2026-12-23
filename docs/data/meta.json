@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-23T14:31:47+00:00",
- "duration_s": 411,
- "full": true,
+ "updated": "2026-12-23T15:05:33+00:00",
+ "duration_s": 148,
+ "full": false,
  "counts": {
-  "open": 4531,
-  "new_today": 20,
-  "hu_yes": 124,
+  "open": 4586,
+  "new_today": 25,
+  "hu_yes": 127,
   "alerts": 0,
-  "closed_recent": 1861
+  "closed_recent": 1805
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 294,
+   "count": 288,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 26,
+   "count": 23,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 10,
+   "count": 8,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 22,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": false,
@@ -613,7 +613,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 20,
+   "count": 8,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2183 pages, 8 design, 8 opened"
+   "via": "sitemap: 2181 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -2214,8 +2214,8 @@
   "on": true
  },
  "boards": {
-  "tracked": 315,
-  "ok": 296,
+  "tracked": 308,
+  "ok": 294,
   "failed": [
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
@@ -2268,6 +2268,11 @@
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
    },
    {
+    "key": "generic:https://chameleon-smarthome.com/karrier",
+    "company": "Chameleon SmartHome",
+    "error": "FetchError: URLError https://chameleon-smarthome.com/karrier"
+   },
+   {
     "key": "greenhouse:piclo",
     "company": "Piclo",
     "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/piclo/jobs"
@@ -2276,41 +2281,6 @@
     "key": "greenhouse-eu:doccla",
     "company": "Doccla",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/doccla/jobs"
-   },
-   {
-    "key": "ashby:alpaca",
-    "company": "alpaca research",
-    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/alpaca?includeCompensation=true"
-   },
-   {
-    "key": "teamtailor:na",
-    "company": "Hybrid",
-    "error": "FetchError: 404 Not Found https://na.teamtailor.com/jobs.rss"
-   },
-   {
-    "key": "greenhouse-eu:finom",
-    "company": "Finom",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/finom/jobs"
-   },
-   {
-    "key": "greenhouse-eu:larkinlanefilmsbudapest",
-    "company": "Larkin Lane Films Budapest Kft.",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/larkinlanefilmsbudapest/jobs"
-   },
-   {
-    "key": "ashby:mastodon",
-    "company": "Mastodon",
-    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/mastodon?includeCompensation=true"
-   },
-   {
-    "key": "ashby:Alpaca",
-    "company": "Alpaca",
-    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/Alpaca?includeCompensation=true"
-   },
-   {
-    "key": "greenhouse-eu:sahajsoftware",
-    "company": "Sahaj Software",
-    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/sahajsoftware/jobs"
    },
    {
     "key": "greenhouse-eu:nesta",
@@ -2332,10 +2302,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 57,
-  "results": 262,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 38,
+  "jobs": 0,
   "errors": 0
  },
  "leads": {
@@ -2482,9 +2452,9 @@
   }
  },
  "tidy": {
-  "merged": 169,
-  "stale": 59,
-  "nameless": 14
+  "merged": 23,
+  "stale": 0,
+  "nameless": 3
  },
  "hidden": [],
  "hidden_jobs": []
