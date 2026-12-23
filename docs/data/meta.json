@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-23T15:50:59+00:00",
- "duration_s": 112,
+ "updated": "2026-12-23T17:04:10+00:00",
+ "duration_s": 119,
  "full": false,
  "counts": {
-  "open": 4204,
-  "new_today": 151,
+  "open": 4205,
+  "new_today": 154,
   "hu_yes": 125,
   "alerts": 0,
   "closed_recent": 1756
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 23,
+   "count": 25,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 20,
+   "count": 22,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2185 pages, 8 design, 8 opened"
+   "via": "sitemap: 2178 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -2442,8 +2442,8 @@
   }
  },
  "tidy": {
-  "merged": 23,
-  "stale": 0,
+  "merged": 25,
+  "stale": 1,
   "nameless": 3
  },
  "hidden": [],
