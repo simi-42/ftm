@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-22T17:06:30+00:00",
- "duration_s": 203,
+ "updated": "2026-12-23T05:09:14+00:00",
+ "duration_s": 211,
  "full": false,
  "counts": {
-  "open": 4552,
-  "new_today": 141,
-  "hu_yes": 127,
+  "open": 4587,
+  "new_today": 13,
+  "hu_yes": 128,
   "alerts": 0,
-  "closed_recent": 1848
+  "closed_recent": 1792
  },
  "sources": [
   {
@@ -145,7 +145,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 7,
+   "count": 6,
    "error": null,
    "note": null,
    "impact": false,
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 43,
+   "count": 42,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 25,
+   "count": 27,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 11,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 151,
+   "count": 149,
    "error": null,
    "note": null,
    "impact": true,
@@ -727,8 +727,8 @@
    "impact": true,
    "direct": "https://veganjobs.com/remote-vegan-jobs/",
    "closed": false,
-   "why": "no_match",
-   "via": "feed"
+   "why": "blocked",
+   "via": "page"
   },
   {
    "id": "4dayweek",
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 41,
+   "count": 42,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2118 pages, 8 design, 8 opened"
+   "via": "sitemap: 2184 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -1333,14 +1333,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 14,
+   "count": 13,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8662 pages, 27 design, 27 opened"
+   "via": "sitemap: 8694 pages, 26 design, 26 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1603,13 +1603,13 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://nofluffjobs.com/hu/ux",
    "closed": false,
-   "why": "no_match",
+   "why": "ok",
    "via": "page"
   },
   {
@@ -1939,13 +1939,13 @@
    "avature": 41,
    "gem": 35
   },
-  "covered_boards": 70081,
-  "skipped_boards": 219,
+  "covered_boards": 72000,
+  "skipped_boards": 227,
   "on": true
  },
  "boards": {
-  "tracked": 287,
-  "ok": 279,
+  "tracked": 232,
+  "ok": 221,
   "failed": [
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
@@ -1958,6 +1958,11 @@
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/orbisk/jobs"
    },
    {
+    "key": "ashby:raycast",
+    "company": "Raycast",
+    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/raycast?includeCompensation=true"
+   },
+   {
     "key": "ashby:toggl",
     "company": "Toggl",
     "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/toggl?includeCompensation=true"
@@ -1966,6 +1971,11 @@
     "key": "greenhouse:grammarly",
     "company": "Grammarly",
     "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/grammarly/jobs"
+   },
+   {
+    "key": "ashby:deel",
+    "company": "Deel",
+    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/deel?includeCompensation=true"
    },
    {
     "key": "recruitee:livestorm",
@@ -1993,7 +2003,7 @@
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/nesta/jobs"
    }
   ],
-  "discovered": 107
+  "discovered": 59
  },
  "companies": {
   "total": 529,
@@ -2001,19 +2011,19 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 21,
+  "results": 149,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 13,
   "errors": 0
  },
  "leads": {
-  "funding": 17,
-  "gigs": 33,
+  "funding": 19,
+  "gigs": 35,
   "sources": {
    "Google News (en): Supply-chain transparency": {
     "ok": true,
-    "count": 2,
+    "count": 3,
     "error": null
    },
    "Google News (en): Worker rights": {
@@ -2023,7 +2033,7 @@
    },
    "Google News (en): Fashion & textiles": {
     "ok": true,
-    "count": 5,
+    "count": 6,
     "error": null
    },
    "Google News (en): Fair trade & sourcing": {
@@ -2033,12 +2043,12 @@
    },
    "Google News (en): Repair, resale & rental": {
     "ok": true,
-    "count": 6,
+    "count": 5,
     "error": null
    },
    "Google News (en): Recycling & waste": {
     "ok": true,
-    "count": 10,
+    "count": 8,
     "error": null
    },
    "Google News (en): Digital minimalism": {
@@ -2048,12 +2058,12 @@
    },
    "Google News (en): Mobility": {
     "ok": true,
-    "count": 5,
+    "count": 7,
     "error": null
    },
    "Google News (en): NGO & civic platforms": {
     "ok": true,
-    "count": 6,
+    "count": 8,
     "error": null
    },
    "Google News (en): Food & alt protein": {
@@ -2063,7 +2073,7 @@
    },
    "Google News (en): Climate & nature": {
     "ok": true,
-    "count": 25,
+    "count": 19,
     "error": null
    },
    "Google News (en): Impact & social": {
@@ -2073,22 +2083,22 @@
    },
    "Google News (en): (Hungarian OR Budapest) startup (raises ": {
     "ok": true,
-    "count": 5,
+    "count": 7,
     "error": null
    },
    "Google News (en): (CEE OR \"Central Europe\" OR Poland OR Cz": {
     "ok": true,
-    "count": 11,
+    "count": 12,
     "error": null
    },
    "Google News (hu): startup (befektetés OR tőkebevonás OR mi": {
     "ok": true,
-    "count": 31,
+    "count": 36,
     "error": null
    },
    "Google News (hu): Climate & nature": {
     "ok": true,
-    "count": 3,
+    "count": 5,
     "error": null
    },
    "EU-Startups funding": {
@@ -2131,27 +2141,27 @@
     "count": 20,
     "error": null
    },
+   "Design Gigs for Good": {
+    "ok": true,
+    "count": 19,
+    "error": null
+   },
    "ReliefWeb": {
     "ok": true,
     "count": 2,
     "error": null
    },
-   "Design Gigs for Good": {
-    "ok": true,
-    "count": 20,
-    "error": null
-   },
    "EU tenders (TED)": {
     "ok": true,
-    "count": 11,
+    "count": 13,
     "error": null
    }
   }
  },
  "tidy": {
-  "merged": 170,
-  "stale": 58,
-  "nameless": 5
+  "merged": 22,
+  "stale": 0,
+  "nameless": 10
  },
  "hidden": [],
  "hidden_jobs": []
