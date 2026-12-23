@@ -3694,7 +3694,7 @@
    "company": "Valis",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
    "last_ok": "2026-12-23"
@@ -3721,7 +3721,7 @@
    "company": "Raydar",
    "origin": "via Hidden Jobs",
    "added": "2026-11-25",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-25",
    "last_ok": "2026-12-23"
@@ -3775,7 +3775,7 @@
    "company": "alpaca research",
    "origin": "via Hidden Jobs",
    "added": "2026-11-26",
-   "fails": 15,
+   "fails": 16,
    "tags": [],
    "site_checked": "2026-11-26"
   },
@@ -3792,7 +3792,7 @@
    "company": "Multiplicaa",
    "origin": "via UX Jobs",
    "added": "2026-11-27",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-27",
    "last_ok": "2026-12-23"
@@ -3810,7 +3810,7 @@
    "company": "Friends From The City",
    "origin": "search",
    "added": "2026-11-29",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-11-29",
    "last_ok": "2026-12-23"
@@ -3819,7 +3819,7 @@
    "company": "Hybrid",
    "origin": "via UX Jobs",
    "added": "2026-11-29",
-   "fails": 12,
+   "fails": 13,
    "tags": [],
    "site_checked": "2026-11-29"
   },
@@ -3863,7 +3863,7 @@
    "company": "Finom",
    "origin": "via Hidden Jobs",
    "added": "2026-12-02",
-   "fails": 12,
+   "fails": 13,
    "tags": [],
    "site_checked": "2026-12-02",
    "site": "finom.co"
@@ -3872,7 +3872,7 @@
    "company": "Stride Health",
    "origin": "via Hidden Jobs",
    "added": "2026-12-02",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-12-02",
    "last_ok": "2026-12-23"
@@ -3881,7 +3881,7 @@
    "company": "Larkin Lane Films Budapest Kft.",
    "origin": "via Hidden Jobs",
    "added": "2026-12-02",
-   "fails": 12,
+   "fails": 13,
    "tags": [],
    "site_checked": "2026-12-02"
   },
@@ -3889,7 +3889,7 @@
    "company": "MindWave",
    "origin": "via Hidden Jobs",
    "added": "2026-12-03",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-12-03",
    "last_ok": "2026-12-23"
@@ -3937,7 +3937,7 @@
    "company": "AMPLUS Technologies",
    "origin": "via Hidden Jobs",
    "added": "2026-12-04",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-12-04",
    "last_ok": "2026-12-23"
@@ -3946,7 +3946,7 @@
    "company": "QuantumLoopAI",
    "origin": "via Hidden Jobs",
    "added": "2026-12-04",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-12-04",
    "last_ok": "2026-12-23"
@@ -3955,7 +3955,7 @@
    "company": "Little Journey",
    "origin": "search",
    "added": "2026-12-05",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-12-05",
    "last_ok": "2026-12-23"
@@ -3964,7 +3964,7 @@
    "company": "Mastodon",
    "origin": "via Digital Rights Community",
    "added": "2026-12-06",
-   "fails": 10,
+   "fails": 11,
    "tags": [
     "impact"
    ],
@@ -3974,7 +3974,7 @@
    "company": "Alpaca",
    "origin": "search",
    "added": "2026-12-07",
-   "fails": 10,
+   "fails": 11,
    "tags": [],
    "site_checked": "2026-12-07"
   },
@@ -3991,7 +3991,7 @@
    "company": "Propeller",
    "origin": "via UX Jobs",
    "added": "2026-12-07",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-12-07",
    "last_ok": "2026-12-23"
@@ -4009,7 +4009,7 @@
    "company": "Biglight",
    "origin": "via Hidden Jobs",
    "added": "2026-12-11",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-12-11",
    "last_ok": "2026-12-23"
@@ -4058,7 +4058,7 @@
    "company": "Sahaj Software",
    "origin": "via Hidden Jobs",
    "added": "2026-12-13",
-   "fails": 8,
+   "fails": 9,
    "tags": [],
    "site_checked": "2026-12-13",
    "site": "sahaj.ai"
@@ -4115,7 +4115,7 @@
    "company": "Vaes Consultancy",
    "origin": "via UX Jobs",
    "added": "2026-12-16",
-   "fails": 1,
+   "fails": 0,
    "tags": [],
    "site_checked": "2026-12-16",
    "last_ok": "2026-12-23"
@@ -4188,7 +4188,7 @@
    "company": "Nesta",
    "origin": "via a jobs roundup",
    "added": "2026-12-22",
-   "fails": 3,
+   "fails": 4,
    "tags": [
     "impact"
    ],
