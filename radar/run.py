@@ -16,7 +16,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import alert, classify, dedup, detect, geo, http, leads, verify
+from . import alert, classify, dedup, detect, geo, http, leads, portfolio, verify
 from .adapters import ats, boards, search, stapply
 from .model import TODAY, canonical_job_url, company_domain, is_bad_company, job_key, norm_company
 
@@ -98,6 +98,42 @@ class Run:
         self.excluded = {norm_company(c) for c in self.profile.get("exclude_companies", [])} | self.hidden
         self.site_url = os.environ.get("SITE_URL", "")
         self.known_domains = {norm_company(c["name"]): company_domain(c.get("site")) for c in self.companies if c.get("site")}
+        self.funders = load(CFG / "funders.json", {"funders": []})["funders"]
+        self.pstate = load(DATA / "portfolio.json", {})
+        self.port = portfolio.Portfolios(self.pstate, self.funders, log=log)
+
+    # ---------- 0. VC portfolios: European companies backed by the funds you follow join the company list ----------
+    def portfolios(self):
+        if self.time_left() > 1800:
+            self.port.read_funds(limit=25)
+            self.port.read_homepages(limit=400)
+        rules = leads.Rules(self.profile, load(CFG / "leads.json"), [], [])
+        by_dom = {company_domain(c.get("site")): c for c in self.companies if c.get("site")}
+        by_name = {norm_company(c["name"]): c for c in self.companies}
+        added = 0
+        for p in self.port.companies():
+            dom = company_domain(p["site"])
+            if norm_company(p["name"]) in self.excluded:
+                continue
+            c = by_dom.get(dom) or by_name.get(norm_company(p["name"]))
+            if c:   # already followed: note who backs it; VC-backed companies belong to Follow the Money
+                c["backers"] = sorted(set(c.get("backers", [])) | set(p["backers"]))
+                c["tags"] = c.get("tags", []) + [t for t in ("ftm", "vc-portfolio") if t not in c.get("tags", [])]
+                continue
+            p["cats"] = rules.categories(p.get("about") or "") or None
+            self.companies.append(p)
+            by_dom[dom] = by_name[norm_company(p["name"])] = p
+            added += 1
+        log(f"portfolios: {added} European portfolio companies on the company list")
+
+    # ---------- latest funding round for Follow the Money companies without funding news ----------
+    def rounds(self):
+        news = [x for x in load(PUB / "leads.json", {"leads": []}).get("leads", []) if x.get("type") == "funding"]
+        covered = {n for x in news for n in x.get("known") or []}
+        names = [c["name"] for c in self.companies if "ftm" in c.get("tags", []) and c["name"] not in covered
+                 and norm_company(c["name"]) not in self.hidden]
+        if self.time_left() > 300:
+            self.port.look_up_rounds(names, limit=40)
 
     def time_left(self):
         return self.budget - (time.time() - self.t0)
@@ -869,7 +905,7 @@ class Run:
     # ---------- 10. publish ----------
     def publish_companies(self, open_jobs):
         news = [x for x in load(PUB / "leads.json", {"leads": []}).get("leads", []) if x.get("type") == "funding"]
-        rows = _company_rows(self.companies, self.bstate["companies"], open_jobs, news, self.hidden)
+        rows = _company_rows(self.companies, self.bstate["companies"], open_jobs, news, self.hidden, self.pstate.get("rounds", {}))
         save(PUB / "companies.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "count": len(rows), "companies": rows})
 
     def publish(self):
@@ -892,6 +928,9 @@ class Run:
                              "impact": bool(s.get("impact")), "direct": s.get("direct") or s["url"], "closed": bool(s.get("closed")),
                              "why": (h.get("why") or {}).get("reason") or ("paused" if not s.get("enabled", True) else None),
                              "via": (h.get("why") or {}).get("via")})
+        for i, m in enumerate(self.port.manual()):   # portfolio pages that can't be read automatically
+            src_rows.append({"id": f"vc{i}:{m['name']}", "name": m["name"], "url": m["url"], "direct": m["url"], "why": m["why"],
+                             "impact": True, "enabled": True, "count": 0})
         comp = self.bstate["companies"]
         open_jobs = [j for j in jobs if j.get("live") != "closed"]
         meta = {
@@ -907,6 +946,10 @@ class Run:
             "boards": {"tracked": len(self.board_health), "ok": len(self.ok_boards),
                        "failed": [{"key": k, "company": h["company"], "error": h["error"]} for k, h in self.board_health.items() if not h["ok"]][:80],
                        "discovered": len(self.bstate["discovered"])},
+            "portfolios": {"funds_read": sum(1 for x in self.pstate.get("funds", {}).values() if x.get("status") == "ok"),
+                           "funds": len(self.pstate.get("funds", {})),
+                           "companies_found": len(self.pstate.get("companies", {})),
+                           "european": sum(1 for x in self.pstate.get("companies", {}).values() if x.get("eu"))},
             "companies": {"total": len(self.companies), "with_board": sum(1 for c in self.companies if (comp.get(c["name"]) or {}).get("board"))},
             "search": self.search_stats,
             "leads": getattr(self, "lead_stats", {}),
@@ -924,6 +967,7 @@ class Run:
         self.state["runs"] = (self.state.get("runs", []) + [{"date": TODAY, "s": meta["duration_s"], **meta["counts"]}])[-60:]
         save(DATA / "state.json", self.state)
         save(DATA / "boards.json", self.bstate, pretty=True)
+        save(DATA / "portfolio.json", self.pstate, pretty=True)
         log(f"published {len(jobs)} jobs ({meta['counts']['open']} open, {meta['counts']['new_today']} new, {meta['counts']['hu_yes']} doable from Hungary)")
 
 
@@ -944,7 +988,7 @@ def _same_title(a, b):
     return len(wa & wb) / len(wa | wb) >= 0.6
 
 
-def _company_rows(companies, comp_state, open_jobs, news=(), hidden=frozenset()):
+def _company_rows(companies, comp_state, open_jobs, news=(), hidden=frozenset(), rounds=None):
     """One row per followed company for the site's Companies tab (the site shows Follow the Money and newly funded
     companies by default): what it does, funding news, open design jobs. Hidden companies are left out.
     Funding news feeds the list: a story about a followed company is attached to it (and marks it recently
@@ -952,7 +996,9 @@ def _company_rows(companies, comp_state, open_jobs, news=(), hidden=frozenset())
     recent = (date.fromisoformat(TODAY) - timedelta(days=90)).isoformat()
     by_name, extra = {}, {}
     for x in news:
-        item = {"t": x["title"], "u": x["url"], "d": x.get("date"), "a": x.get("amount") or None}
+        r, _ = portfolio.round_of(x["title"])
+        stage, est = portfolio.stage_of(r, x.get("amount"))
+        item = {"t": x["title"], "u": x["url"], "d": x.get("date"), "a": x.get("amount") or None, "r": r, "s": stage, "e": est or None}
         for n in x.get("known") or []:
             by_name.setdefault(n, []).append(item)
         if not x.get("known") and x.get("co") and not x.get("fund") and norm_company(x["co"]) not in hidden:
@@ -973,8 +1019,15 @@ def _company_rows(companies, comp_state, open_jobs, news=(), hidden=frozenset())
         row = {"n": c["name"], "site": c.get("site"), "careers": c.get("careers") or None, "tags": c.get("tags", []),
                "cats": c.get("cats"), "region": c.get("region"), "loc": c.get("loc"), "type": c.get("type"), "offer": c.get("offer"),
                "about": c.get("about"), "funding": c.get("funding"), "bcorp": c.get("bcorp"), "board": bool(st.get("board")),
-               "jobs": count.get(norm_company(c["name"]), 0), "dom": company_domain(c.get("site"))}
+               "jobs": count.get(norm_company(c["name"]), 0), "dom": company_domain(c.get("site")), "backers": c.get("backers")}
         items = sorted(by_name.get(c["name"], []), key=lambda i: i.get("d") or "", reverse=True)[:5]
+        lr = (rounds or {}).get(c["name"]) or {}
+        if not items and lr.get("t"):   # funding news found by the per-company lookup
+            items = [{"t": lr["t"], "u": lr["u"], "d": lr.get("d"), "a": lr.get("amount"), "r": lr.get("round"), "s": lr.get("stage"),
+                      "e": lr.get("est") or None}]
+        last = next((i for i in items if i.get("s")), None)
+        if last:
+            row["round"] = {"r": last.get("r"), "s": last["s"], "a": last.get("a"), "d": last.get("d"), "e": last.get("e")}
         if items:
             row["news"] = items
             row["recent"] = (items[0].get("d") or "") >= recent
@@ -982,7 +1035,9 @@ def _company_rows(companies, comp_state, open_jobs, news=(), hidden=frozenset())
         rows.append({k: v for k, v in row.items() if v not in (None, "", [], False)} | {"jobs": row["jobs"]})
     for k, e in extra.items():
         items = sorted(e["news"], key=lambda i: i.get("d") or "", reverse=True)[:5]
-        rows.append({"n": e["n"], "tags": ["funding-news"] + (["hungary"] if e["hu"] else []), "cats": e["cats"], "news": items,
+        last = next((i for i in items if i.get("s")), None)
+        rows.append({"n": e["n"], "tags": ["ftm", "funding-news"] + (["hungary"] if e["hu"] else []), "cats": e["cats"], "news": items,
+                     "round": {"r": last.get("r"), "s": last["s"], "a": last.get("a"), "d": last.get("d"), "e": last.get("e")} if last else None,
                      "recent": (items[0].get("d") or "") >= recent, "region": "Hungary" if e["hu"] else None, "jobs": count.get(k, 0)})
         rows[-1] = {k2: v for k2, v in rows[-1].items() if v not in (None, "", [], False)} | {"jobs": rows[-1]["jobs"]}
     return rows
@@ -995,13 +1050,13 @@ def main(argv=None):
     ap.add_argument("--no-boards", action="store_true")
     args = ap.parse_args(argv)
     r = Run(full=args.full)
-    steps = [("detect", r.detect_companies), ("stapply", r.read_stapply), ("sources", r.run_sources)]
+    steps = [("portfolios", r.portfolios), ("detect", r.detect_companies), ("stapply", r.read_stapply), ("sources", r.run_sources)]
     if not args.no_search:
         steps.append(("search", r.run_search))
     steps.append(("harvest", r.harvest))
     if not args.no_boards:
         steps += [("sites", r.find_sites), ("boards", r.run_boards)]
-    steps += [("process", r.process), ("lifecycle", r.lifecycle), ("verify", r.verify), ("dedup", r.dedup), ("leads", r.leads), ("alerts", r.alerts), ("publish", r.publish)]
+    steps += [("process", r.process), ("lifecycle", r.lifecycle), ("verify", r.verify), ("dedup", r.dedup), ("leads", r.leads), ("rounds", r.rounds), ("alerts", r.alerts), ("publish", r.publish)]
     for name, fn in steps:
         t = time.time()
         try:
