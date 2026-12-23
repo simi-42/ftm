@@ -340,16 +340,16 @@ const LABELS = {
   sen: {senior:"Senior", lead:"Lead / manager", staff:"Staff", principal:"Principal", head:"Head / director", mid:"Mid", unspecified:"Not stated"},
   fam: {core:"Product / UX / design systems", leadership:"Design leadership", adjacent:"Nearby (UI, design engineer…)", other:"Other design work"},
   src: {ats:"Company job board", board:"Job board", search:"Search engine", gig:"Gig and tender boards"},
-  type: {}, cat: {}, region: {},
+  type: {}, cat: {}, region: {}, backer: {},
   live: {verified:"On company board today", "page live":"Page checked", listed:"Listed on a board", unverified:"Couldn't check", closed:"Closed"},
-  has: {yes:"Has matching openings", no:"No matching openings"},
+  has: {yes:"Has openings (as filtered on the Openings tab)", no:"No openings"},
   stage: {Early:"Early (pre-seed, seed)", Growth:"Growth (Series A–B)", Scale:"Scale (Series C+)", none:"No round found"},
   other: {funded:"Recently funded", noflags:"Hide ones needing another language", closed:"Show closed openings"},
 };
 // Facets per view. Openings filters also decide which openings a company counts as "matching".
 const FACETS = {
   open: [["place","Where"],["kind","Kind"],["age","Posted"],["tag","Company list"],["cat","Category"],["wp","Workplace"],["emp","Employment type"],["sen","Seniority"],["fam","Role"],["src","Found on"],["other","Other"]],
-  cos:  [["tag","Company list"],["cat","Category"],["region","Region"],["type","Type"],["has","Openings"],["stage","Funding stage"],["place","Openings: where"],["kind","Openings: kind"],["age","Openings: posted"],["other","Other"]],
+  cos:  [["tag","Company list"],["has","Openings"],["region","Location"],["cat","Category"],["stage","Funding stage"],["backer","Backed by"],["type","Type"],["other","Other"]],
 };
 const SINGLE = new Set(["age"]);
 const GROUPS = {
@@ -360,10 +360,10 @@ const SORTS = {
   open: {new:"Newest first", rel:"Most relevant"},
   cos:  {openings:"Most matching openings", funded:"Recently funded first", name:"Name"},
 };
-const DEFAULTS = {q:"", place:["hungary","remote"], kind:["job","gig"], age:["3"], tag:[], ctag:["ftm"], has:["yes"], stage:[], cat:[], region:[], type:[], wp:[], emp:[],
+const DEFAULTS = {q:"", place:["hungary","remote"], kind:["job","gig"], age:["3"], tag:[], ctag:["ftm"], has:[], stage:[], backer:[], cat:[], region:[], type:[], wp:[], emp:[],
   sen:["senior","lead","staff","principal","head","unspecified"], fam:[], src:[], other:[], cother:[], newonly:false,
   sort:{open:"new", cos:"openings"}, group:{open:"none", cos:"cat"}};
-let F = Object.assign(JSON.parse(JSON.stringify(DEFAULTS)), store.get("ftm-filters2", {}));
+let F = Object.assign(JSON.parse(JSON.stringify(DEFAULTS)), store.get("ftm-filters3", {}));
 F.age = DEFAULTS.age.slice();   // every visit starts on the last 3 days
 let TAB = location.hash === "#companies" ? "cos" : store.get("ftm-tab", "open");
 let JOBS = [], LEADS = [], COS = [], ITEMS = [], META = {}, SHOWN = 40, OPEN = new Set(), COPEN = new Set(), MOREOPTS = new Set();
@@ -473,6 +473,7 @@ const CO_TESTS = {
   cat: (c, v) => (c.cats || []).some(x => v.includes(x)),
   region: (c, v) => v.includes(c.region || "Not stated"),
   stage: (c, v) => v.includes((c.round && c.round.s) || "none"),
+  backer: (c, v) => (c.backers || []).some(b => v.includes(b)),
   type: (c, v) => v.includes(c.type || "Not stated"),
   has: (c, v, m = MATCH) => v.includes((m.get(normCo(c.n)) || []).length ? "yes" : "no"),
   other: (c, v) => !v.includes("funded") || !!c.recent,
@@ -626,6 +627,7 @@ function optionValues(k){
   if (k === "other") return TAB === "cos" ? ["funded"] : ["funded","noflags","closed"];
   if (k === "cat") return Object.keys(LABELS.cat);
   if (k === "region") return Object.keys(LABELS.region);
+  if (k === "backer") return Object.keys(LABELS.backer);
   if (k === "type") return Object.keys(LABELS.type);
   return Object.keys(LABELS[k]);
 }
@@ -647,7 +649,7 @@ function renderSide(){
   const gsel = $("#groupby");
   gsel.innerHTML = Object.entries(GROUPS[TAB]).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
   gsel.value = F.group[TAB];
-  const openState = store.get("ftm-facets-open", {place:1, kind:1, age:1, tag:1, cat:1, has:1});
+  const openState = store.get("ftm-facets-open2", {place:1, kind:1, age:1, tag:1, cat:1, has:1, region:1, stage:1});
   let html = "";
   for (const [k, title] of FACETS[TAB]){
     const vals = optionValues(k), chosen = sel(k);
@@ -687,7 +689,7 @@ function activeChips(){
   $("#active").innerHTML = out.map(([k, v, l]) => `<button type="button" data-unset="${k}" data-v="${esc(v)}">${esc(l)}</button>`).join("");
 }
 function render(){
-  store.set("ftm-filters2", F);
+  store.set("ftm-filters3", F);
   computeMatches();
   document.querySelectorAll("[role=tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === TAB)));
   $("#sort").innerHTML = Object.entries(SORTS[TAB]).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
@@ -712,7 +714,7 @@ function render(){
     html += `<div class="list">${items.slice(0, left).map(TAB === "open" ? card : coRow).join("")}</div>`;
     left -= items.length;
   }
-  $("#list").innerHTML = rows.length ? html : `<div class="empty">${TAB === "cos" ? "No company matches. Tick “No matching openings” under Openings to see companies without openings." : "Nothing matches. Remove a filter, or add “Probably remote”."}</div>`;
+  $("#list").innerHTML = rows.length ? html : `<div class="empty">${TAB === "cos" ? "No company matches. Remove a filter, or untick “Has openings”." : "Nothing matches. Remove a filter, or add “Probably remote”."}</div>`;
   $("#b-more").hidden = rows.length <= SHOWN;
   const nNew = TAB === "open" ? ITEMS.filter(it => it.live !== "closed" && isNew(it) && passItem(it, null, {countingNew: true})).length : 0;
   const nb = $("#b-new"); nb.hidden = TAB !== "open" || (!nNew && !F.newonly);
@@ -723,7 +725,9 @@ function render(){
 function buildLabels(){
   const cats = [...new Set(COS.flatMap(c => c.cats || []).concat(LEADS.flatMap(l => l.cats || [])))].sort();
   LABELS.cat = Object.fromEntries(cats.map(c => [c, c]));
-  LABELS.region = Object.fromEntries([...new Set(COS.map(c => c.region || "Not stated"))].sort((a, b) => (a === "Not stated") - (b === "Not stated") || a.localeCompare(b)).map(r => [r, r]));
+  LABELS.region = Object.fromEntries([...new Set(COS.map(c => c.region || "Not stated"))].sort((a, b) => (b === "Hungary") - (a === "Hungary") || (a === "Not stated") - (b === "Not stated") || a.localeCompare(b)).map(r => [r, r]));
+  const nb = {}; COS.forEach(c => (c.backers || []).forEach(b => nb[b] = (nb[b] || 0) + 1));
+  LABELS.backer = Object.fromEntries(Object.keys(nb).sort((a, b) => nb[b] - nb[a] || a.localeCompare(b)).map(b => [b, b]));
   LABELS.type = Object.fromEntries([...new Set(COS.map(c => c.type || "Not stated"))].sort((a, b) => (a === "Not stated") - (b === "Not stated") || a.localeCompare(b)).map(r => [r, r]));
   const present = new Set(COS.flatMap(c => c.tags || []));
   for (const t of Object.keys(LABELS.tag)) if (!present.has(t)) delete LABELS.tag[t];
@@ -921,7 +925,7 @@ $("#facets").addEventListener("click", e => {
 });
 $("#facets").addEventListener("toggle", e => {
   const d = e.target.closest("details.facet"); if (!d) return;
-  const s = store.get("ftm-facets-open", {place:1, kind:1, age:1, tag:1, cat:1, has:1}); s[d.dataset.facet] = d.open ? 1 : 0; store.set("ftm-facets-open", s);
+  const s = store.get("ftm-facets-open2", {place:1, kind:1, age:1, tag:1, cat:1, has:1, region:1, stage:1}); s[d.dataset.facet] = d.open ? 1 : 0; store.set("ftm-facets-open2", s);
 }, true);
 $("#active").addEventListener("click", e => {
   const b = e.target.closest("[data-unset]"); if (!b) return;

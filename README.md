@@ -6,7 +6,7 @@ It runs twice a day (05:17 and 17:17 Budapest time) on GitHub Actions, which is 
 
 ## The page
 
-A shop-style layout: filters in a sidebar on the left (a slide-in panel on a phone), results on the right. Each filter option shows how many results it would give.
+A shop-style layout: filters in a sidebar on the left, different per tab (a slide-in panel on a phone), results on the right. Each filter option shows how many results it would give.
 
 - **Group by** at the top of the sidebar: openings by company, category, place, kind, company list or week; companies by category, region, type or company list.
 - **Where**: Hungary, Fully remote, Probably remote (remote, but the country is limited or not stated), Elsewhere. Hungary and Fully remote are on by default.
@@ -18,7 +18,7 @@ A shop-style layout: filters in a sidebar on the left (a slide-in panel on a pho
 Two tabs:
 
 - **Openings**: jobs from company boards, job boards and search, plus gigs from ReliefWeb, Design Gigs for Good and EU tenders (TED).
-- **Companies**: opens on your Follow the Money companies and newly funded ones, grouped by category. Clear the Company list filter to see every followed company. The openings filters (Where, Kind, Posted) filter companies too: by default only companies with matching openings show; tick "No matching openings" under Openings to see the whole list. Each shows what it does, its funding news, and its openings that match the Openings filters (click to list them). A story about a followed company marks it "Recently funded" for 90 days; a newly funded company that isn't followed yet is added as "Found in funding news".
+- **Companies** has its own filters: company list, openings ("Has openings" = openings that pass the Openings tab filters), location, category, funding stage, backer, type, recently funded. It opens on your Follow the Money companies and newly funded ones, grouped by category. Clear the Company list filter to see every followed company. The openings filters (Where, Kind, Posted) filter companies too: by default only companies with matching openings show; tick "No matching openings" under Openings to see the whole list. Each shows what it does, its funding news, and its openings that match the Openings filters (click to list them). A story about a followed company marks it "Recently funded" for 90 days; a newly funded company that isn't followed yet is added as "Found in funding news".
 
 **Follow the Money** is one company list made of three sources:
 
