@@ -569,6 +569,10 @@ class Run:
             if jid in self.cur:
                 continue
             m = meta.get(jid, {})
+            if not classify.title_family(old.get("title", "")):   # role rules changed since it was collected
+                dropped += 1
+                meta.pop(jid, None)
+                continue
             if old.get("live") == "closed":
                 if days_between(old.get("closed"), TODAY) <= 14:
                     self.cur[jid] = old
