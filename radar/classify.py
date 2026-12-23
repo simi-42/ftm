@@ -17,12 +17,23 @@ _PHYSICAL = ("industrial", "furniture", "jewel", "footwear", "apparel", "mechani
              "landscape", "kitchen", "bathroom", "hardware", "cad designer", "cad drafter", "electrical", "circuit", "toy ", "lighting designer")
 
 
+# "Design engineer" in hardware, chips, aerospace, energy plants: engineering work, not product design.
+_HW_ENGINEER = re.compile(
+    r"\b(?:cad|emc|emi|mechanism|mechanical|thermal|rf|pcb|asic|fpga|analog|analogue|silicon|chip|soc|circuit|structural|civil|"
+    r"piping|hvac|propulsion|avionics|optical|photonic|mechatronic|firmware|electronics?|power|battery|cell|process|tool(?:ing)?|"
+    r"mou?ld|verification|layout|hardware|electrical|systems? engineering|satellite|spacecraft|vehicle|automotive|chassis|"
+    r"powertrain|turbine|wind|solar|pv|grid|substation|reactor|nuclear|hydrogen|chemical|piping|instrumentation|controls?)\b", re.I)
+_UI_WORDS = re.compile(r"\b(?:ui|ux|design systems?|product design|front-?end|web|interface|interaction|user)\b", re.I)
+
+
 def title_family(title):
     """'core' | 'leadership' | 'adjacent' | None. Uses the profile's title lists."""
     t = " " + (title or "").lower().replace("–", "-") + " "
     t = re.sub(r"\s+", " ", t)
     tl = PROFILE["titles"]
     if any(x in t for x in _PHYSICAL):
+        return None
+    if "design engineer" in t and _HW_ENGINEER.search(t) and not _UI_WORDS.search(t):
         return None
     if any(x in t for x in tl["exclude"]):
         # 'ux researcher' etc. are out, but 'product designer' with 'graphic' in a long title is rare enough
