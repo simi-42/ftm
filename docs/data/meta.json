@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-23T17:04:10+00:00",
- "duration_s": 119,
+ "updated": "2026-12-24T05:10:37+00:00",
+ "duration_s": 207,
  "full": false,
  "counts": {
-  "open": 4205,
-  "new_today": 154,
-  "hu_yes": 125,
+  "open": 4187,
+  "new_today": 8,
+  "hu_yes": 122,
   "alerts": 0,
-  "closed_recent": 1756
+  "closed_recent": 1578
  },
  "sources": [
   {
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 25,
+   "count": 31,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 152,
+   "count": 154,
    "error": null,
    "note": null,
    "impact": true,
@@ -721,14 +721,14 @@
    "search": false,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://veganjobs.com/remote-vegan-jobs/",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "blocked",
+   "via": "page"
   },
   {
    "id": "4dayweek",
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2178 pages, 8 design, 8 opened"
+   "via": "sitemap: 2213 pages, 7 design, 7 opened"
   },
   {
    "id": "impactroles",
@@ -883,7 +883,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 2,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": true,
@@ -1231,7 +1231,7 @@
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "no_match",
+   "why": "unclear",
    "via": "feed"
   },
   {
@@ -1340,7 +1340,7 @@
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8694 pages, 26 design, 26 opened"
+   "via": "sitemap: 8753 pages, 24 design, 24 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -2292,17 +2292,17 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 21,
+  "results": 143,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 12,
   "errors": 0
  },
  "leads": {
   "funding": 19,
-  "gigs": 36,
-  "dates_checked": 20,
-  "old_stories_dropped": 1,
+  "gigs": 39,
+  "dates_checked": 1,
+  "old_stories_dropped": 0,
   "sources": {
    "Google News (en): Supply-chain transparency": {
     "ok": true,
@@ -2316,7 +2316,7 @@
    },
    "Google News (en): Fashion & textiles": {
     "ok": true,
-    "count": 5,
+    "count": 4,
     "error": null
    },
    "Google News (en): Fair trade & sourcing": {
@@ -2331,7 +2331,7 @@
    },
    "Google News (en): Recycling & waste": {
     "ok": true,
-    "count": 10,
+    "count": 9,
     "error": null
    },
    "Google News (en): Digital minimalism": {
@@ -2341,27 +2341,27 @@
    },
    "Google News (en): Mobility": {
     "ok": true,
-    "count": 10,
+    "count": 9,
     "error": null
    },
    "Google News (en): NGO & civic platforms": {
     "ok": true,
-    "count": 9,
+    "count": 7,
     "error": null
    },
    "Google News (en): Food & alt protein": {
     "ok": true,
-    "count": 4,
+    "count": 5,
     "error": null
    },
    "Google News (en): Climate & nature": {
     "ok": true,
-    "count": 19,
+    "count": 17,
     "error": null
    },
    "Google News (en): Impact & social": {
     "ok": true,
-    "count": 1,
+    "count": 0,
     "error": null
    },
    "Google News (en): (Hungarian OR Budapest) startup (raises ": {
@@ -2371,17 +2371,17 @@
    },
    "Google News (en): (CEE OR \"Central Europe\" OR Poland OR Cz": {
     "ok": true,
-    "count": 10,
+    "count": 11,
     "error": null
    },
    "Google News (hu): startup (befektetés OR tőkebevonás OR mi": {
     "ok": true,
-    "count": 31,
+    "count": 26,
     "error": null
    },
    "Google News (hu): Climate & nature": {
     "ok": true,
-    "count": 3,
+    "count": 2,
     "error": null
    },
    "EU-Startups funding": {
@@ -2426,25 +2426,25 @@
    },
    "Design Gigs for Good": {
     "ok": true,
-    "count": 19,
-    "error": null
-   },
-   "EU tenders (TED)": {
-    "ok": true,
-    "count": 13,
+    "count": 20,
     "error": null
    },
    "ReliefWeb": {
     "ok": true,
     "count": 3,
     "error": null
+   },
+   "EU tenders (TED)": {
+    "ok": true,
+    "count": 14,
+    "error": null
    }
   }
  },
  "tidy": {
-  "merged": 25,
+  "merged": 26,
   "stale": 1,
-  "nameless": 3
+  "nameless": 9
  },
  "hidden": [],
  "hidden_jobs": []
