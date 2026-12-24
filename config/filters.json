@@ -240,5 +240,11 @@
     ]
   },
   "hidden_companies": [],
-  "hidden_jobs": []
+  "hidden_jobs": [
+    {
+      "id": "j1600b40f6535",
+      "title": "Global Design Manager, Digital Learning Solutions (12-month Fixed-term/Remote)",
+      "company": "Generation"
+    }
+  ]
 }
