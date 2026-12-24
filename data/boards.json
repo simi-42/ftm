@@ -4212,6 +4212,15 @@
    "tags": [],
    "site_checked": "2026-12-23",
    "last_ok": "2026-12-24"
+  },
+  "workday:bpinternational|wd3|bpPrivateExternalCareersSite": {
+   "company": "BP",
+   "origin": "via UX Jobs",
+   "added": "2026-12-24",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-24",
+   "last_ok": "2026-12-24"
   }
  }
 }
