@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-25T11:39:51+00:00",
- "duration_s": 224,
+ "updated": "2026-12-25T21:25:11+00:00",
+ "duration_s": 240,
  "full": false,
  "counts": {
-  "open": 4177,
-  "new_today": 7,
-  "hu_yes": 119,
+  "open": 4160,
+  "new_today": 79,
+  "hu_yes": 117,
   "alerts": 0,
-  "closed_recent": 1518
+  "closed_recent": 1605
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 297,
+   "count": 290,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 33,
+   "count": 34,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 15,
+   "count": 13,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 161,
+   "count": 162,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 38,
+   "count": 39,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2123 pages, 7 design, 7 opened"
+   "via": "sitemap: 2082 pages, 7 design, 7 opened"
   },
   {
    "id": "impactroles",
@@ -2172,42 +2172,42 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-24T14:30:02.827868+00:00",
+  "generated_at": "2026-12-25T14:30:03.000352+00:00",
   "ok": true,
-  "read": "2026-12-24",
-  "jobs": 5150,
-  "rows": 73382,
-  "seconds": 51,
+  "read": "2026-12-25",
+  "jobs": 5167,
+  "rows": 75013,
+  "seconds": 60,
   "sources": [
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "eures": 563,
-   "ashby": 518,
-   "builtin": 509,
-   "workday": 454,
-   "smartrecruiters": 385,
-   "greenhouse": 328,
-   "successfactors": 304,
-   "teamtailor": 246,
-   "workable": 203,
+   "eures": 552,
+   "ashby": 517,
+   "builtin": 498,
+   "workday": 451,
+   "smartrecruiters": 384,
+   "greenhouse": 324,
+   "successfactors": 308,
+   "teamtailor": 290,
+   "workable": 202,
    "oracle": 141,
    "wellfound": 133,
-   "zoho_recruit": 105,
+   "zoho_recruit": 104,
    "lever": 99,
    "recruitee": 94,
-   "phenom": 91,
-   "manatal": 78,
+   "phenom": 90,
+   "manatal": 79,
+   "bamboohr": 76,
    "personio": 75,
-   "bamboohr": 75,
    "breezy": 73,
    "jazzhr": 48,
    "join_com": 47,
-   "pinpoint": 44,
+   "pinpoint": 45,
    "eightfold": 42,
    "gem": 36,
-   "avature": 33
+   "avature": 30
   },
   "covered_boards": 72059,
   "skipped_boards": 280,
@@ -2241,6 +2241,11 @@
     "key": "greenhouse:grammarly",
     "company": "Grammarly",
     "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/grammarly/jobs"
+   },
+   {
+    "key": "generic:https://nextcloud.com/jobs/",
+    "company": "Nextcloud",
+    "error": "FetchError: URLError https://nextcloud.com/jobs/"
    },
    {
     "key": "ashby:deel",
@@ -2292,10 +2297,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 21,
-  "results": 142,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 9,
+  "jobs": 0,
   "errors": 0
  },
  "leads": {
@@ -2442,9 +2447,9 @@
   }
  },
  "tidy": {
-  "merged": 27,
-  "stale": 0,
-  "nameless": 6
+  "merged": 149,
+  "stale": 39,
+  "nameless": 2
  },
  "hidden": [],
  "hidden_jobs": [
