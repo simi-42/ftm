@@ -3677,7 +3677,7 @@
    "origin": "via Hidden Jobs",
    "added": "2026-11-23",
    "fails": 0,
-   "last_ok": "2026-12-25",
+   "last_ok": "2026-12-26",
    "site_checked": "2026-11-23",
    "site": "letly.ai"
   },
@@ -3688,7 +3688,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-25",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workable:valis": {
    "company": "Valis",
@@ -3697,7 +3697,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-25",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workday:onepoint|wd3|WepointCA": {
    "company": "Onepoint",
@@ -3706,7 +3706,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-25",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workday:zrg|wd3|jobs": {
    "company": "ZRG Partners",
@@ -3715,7 +3715,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-25",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workable:raydar": {
    "company": "Raydar",
@@ -3724,7 +3724,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-25",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "recruitee:picqer": {
    "company": "Picqer",
@@ -3733,7 +3733,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-25",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "oracle:fa-ewdg-saasfaprod1.fa.ocs.oraclecloud.com|CX": {
    "company": "Cyncly",
@@ -3742,7 +3742,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-25",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "oracle:fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001": {
    "company": "Atruvia",
@@ -3751,7 +3751,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-25",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "oracle:fa-exhj-saasfaprod1.fa.ocs.oraclecloud.com|CX": {
    "company": "Virtuos",
@@ -3760,7 +3760,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-25",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "oracle:ebet.fa.em3.oraclecloud.com|CX": {
    "company": "Compare the Market",
@@ -3769,7 +3769,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-25",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "ashby:alpaca": {
    "company": "alpaca research",
@@ -3777,7 +3777,7 @@
    "added": "2026-11-26",
    "fails": 16,
    "tags": [],
-   "site_checked": "2026-11-26"
+   "site_checked": "2026-12-26"
   },
   "workday:quickbase|wd504|External": {
    "company": "Quickbase",
@@ -3786,7 +3786,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-27",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workable:multiplicaa": {
    "company": "Multiplicaa",
@@ -3795,7 +3795,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-27",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workday:havas|wd3|GroupExternalCareerSite": {
    "company": "Havas",
@@ -3804,7 +3804,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-28",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workable:friends-from-the-city": {
    "company": "Friends From The City",
@@ -3813,7 +3813,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-29",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "teamtailor:na": {
    "company": "Hybrid",
@@ -3830,7 +3830,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-11-30",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "greenhouse:mapprojectoffice": {
    "company": "Map Project Office",
@@ -3839,7 +3839,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-01",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "personio:personio|com": {
    "company": "Personio",
@@ -3848,7 +3848,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-01",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workday:expedia|wd108|private": {
    "company": "Workday",
@@ -3857,7 +3857,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-01",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "greenhouse-eu:finom": {
    "company": "Finom",
@@ -3875,7 +3875,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-02",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "greenhouse-eu:larkinlanefilmsbudapest": {
    "company": "Larkin Lane Films Budapest Kft.",
@@ -3892,7 +3892,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-03",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "ashby:refractal": {
    "company": "Refractal",
@@ -3902,7 +3902,7 @@
    "tags": [],
    "site_checked": "2026-12-03",
    "site": "refractal-ai.com",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "ashby:cypress-labs": {
    "company": "Cypress Labs",
@@ -3912,7 +3912,7 @@
    "tags": [],
    "site_checked": "2026-12-03",
    "site": "workwithcypress.com",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "oracle:eeho.fa.us2.oraclecloud.com|jobearch": {
    "company": "OPOWER",
@@ -3921,7 +3921,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-03",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "teamtailor:stim": {
    "company": "Teamtailor",
@@ -3931,7 +3931,7 @@
    "tags": [],
    "site_checked": "2026-12-04",
    "site": "teamtailor-cdn.com",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workable:amplus": {
    "company": "AMPLUS Technologies",
@@ -3940,7 +3940,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-04",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workable:quantumloopai": {
    "company": "QuantumLoopAI",
@@ -3949,7 +3949,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-04",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workable:little-journey": {
    "company": "Little Journey",
@@ -3958,7 +3958,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-05",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "ashby:mastodon": {
    "company": "Mastodon",
@@ -3985,7 +3985,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-07",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workable:propeller": {
    "company": "Propeller",
@@ -3994,7 +3994,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-07",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "oracle:fa-evxn-saasfaukgovprod1.fa.ocs.oraclecloud.com|CX": {
    "company": "Scottish Government",
@@ -4003,7 +4003,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-10",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workable:biglight": {
    "company": "Biglight",
@@ -4012,7 +4012,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-11",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "teamtailor:txgroupag-demo": {
    "company": "Tamedia",
@@ -4022,7 +4022,7 @@
    "tags": [],
    "site_checked": "2026-12-11",
    "site": "tamedia.ch",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "recruitee:counseluniverse": {
    "company": "Manila - LawAdvisor Ventures",
@@ -4032,7 +4032,7 @@
    "tags": [],
    "site_checked": "2026-12-11",
    "site": "lawadvisor.ventures",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "pinpoint:luminwealth": {
    "company": "Luminwealth",
@@ -4042,7 +4042,7 @@
    "tags": [],
    "site_checked": "2026-12-12",
    "site": "luminwealth.co.uk",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "ashby:sanovio": {
    "company": "Sanovio",
@@ -4052,7 +4052,7 @@
    "tags": [],
    "site_checked": "2026-12-12",
    "site": "sanovio.de",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "greenhouse-eu:sahajsoftware": {
    "company": "Sahaj Software",
@@ -4071,7 +4071,7 @@
    "tags": [],
    "site_checked": "2026-12-14",
    "site": "lg2.com",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "oracle:fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com|CX": {
    "company": "Oracle Cloud",
@@ -4080,7 +4080,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-14",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "oracle:fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com|CX_2001": {
    "company": "Entry-level",
@@ -4089,7 +4089,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-14",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "smartrecruiters:INDEGENELIMITED": {
    "company": "INDEGENE",
@@ -4099,7 +4099,7 @@
    "tags": [],
    "site_checked": "2026-12-15",
    "site": "indegene.com",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "ashby:seloger": {
    "company": "SeLoger",
@@ -4109,7 +4109,7 @@
    "tags": [],
    "site_checked": "2026-12-16",
    "site": "seloger.com",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workable:vaesconsultancy": {
    "company": "Vaes Consultancy",
@@ -4118,7 +4118,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-16",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "oracle:ialmme.fa.ocs.oraclecloud.com|CX": {
    "company": "Ciklum",
@@ -4127,7 +4127,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-18",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workday:morningstar|wd5|morningstar": {
    "company": "Morningstar",
@@ -4136,7 +4136,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-18",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "ashby:loop-earplugs": {
    "company": "Loop Earplugs",
@@ -4146,7 +4146,7 @@
    "tags": [],
    "site_checked": "2026-12-20",
    "site": "loopearplugs.com",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "bamboohr:plusminusone": {
    "company": "İstanbul, İstanbul",
@@ -4155,7 +4155,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-20",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "recruitee:interrail": {
    "company": "Interrail",
@@ -4164,7 +4164,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-21",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workday:bayer|wd103|Bayer_External_Career_Site": {
    "company": "Bayer",
@@ -4173,7 +4173,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-21",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX": {
    "company": "Oracle Cloud",
@@ -4182,7 +4182,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-22",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "greenhouse-eu:nesta": {
    "company": "Nesta",
@@ -4202,7 +4202,7 @@
    "tags": [],
    "site_checked": "2026-12-23",
    "site": "powerus.de",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "bamboohr:cronoslabs": {
    "company": "Cronoslabs",
@@ -4211,7 +4211,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-23",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "workday:bpinternational|wd3|bpPrivateExternalCareersSite": {
    "company": "BP",
@@ -4220,7 +4220,7 @@
    "fails": 0,
    "tags": [],
    "site_checked": "2026-12-24",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   },
   "personio:peter-park|com": {
    "company": "Peter Park",
@@ -4230,7 +4230,7 @@
    "tags": [],
    "site_checked": "2026-12-25",
    "site": "peter-park.de",
-   "last_ok": "2026-12-25"
+   "last_ok": "2026-12-26"
   }
  }
 }
