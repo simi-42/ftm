@@ -4231,6 +4231,178 @@
    "site_checked": "2026-12-25",
    "site": "peter-park.de",
    "last_ok": "2026-12-26"
+  },
+  "workday:salesforce|wd12|External_Career_Site": {
+   "company": "Salesforce",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:dowjones|wd1|Dow_Jones_Career": {
+   "company": "Dowjones",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:monolithicpower|wd12|MPS_Careers": {
+   "company": "Monolithicpower",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:sky|wd3|TUX": {
+   "company": "Sky",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:cyrusone|wd1|CyrusOneCareerPortal": {
+   "company": "Cyrusone",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:jbtm|wd108|JBT_Marel_Career_Site": {
+   "company": "JBTM",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:corelab|wd12|CLB": {
+   "company": "Corelab",
+   "origin": "via Hidden Jobs",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:lbg|wd3|broadbean_external": {
+   "company": "Lloyds Banking Group",
+   "origin": "via UX Jobs",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:jiostar|wd102|JioStar": {
+   "company": "JioStar",
+   "origin": "via UX Jobs",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:accenture|wd103|AccentureCareers": {
+   "company": "Accenture",
+   "origin": "via UX Jobs",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:barclays|wd3|External_Career_Site_Barclays": {
+   "company": "BPL - Barclays",
+   "origin": "via UX Jobs",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:wk|wd3|External": {
+   "company": "Wolters Kluwer",
+   "origin": "via UX Jobs",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:clio|wd3|ClioCareerSite": {
+   "company": "Clio",
+   "origin": "via Point Nine portfolio jobs",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:osfglobal|wd5|OSF": {
+   "company": "Open Society Foundation",
+   "origin": "via a jobs roundup",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [
+    "impact"
+   ],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:ceh|wd3|CEH_Careers": {
+   "company": "UK Centre for Ecology & Hydrology",
+   "origin": "via a jobs roundup",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [
+    "impact"
+   ],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:macfound|wd1|MAC_FOUND_EXT_CAREERS": {
+   "company": "MacArthur Foundation",
+   "origin": "via a jobs roundup",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [
+    "impact"
+   ],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:fordfoundation|wd1|FordFoundationCareerPage": {
+   "company": "Ford Foundation",
+   "origin": "via a jobs roundup",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [
+    "impact"
+   ],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
+  },
+  "workday:audubon|wd503|Audubon": {
+   "company": "National Audubon Society",
+   "origin": "via a jobs roundup",
+   "added": "2026-12-26",
+   "fails": 0,
+   "tags": [
+    "impact"
+   ],
+   "site_checked": "2026-12-26",
+   "last_ok": "2026-12-26"
   }
  }
 }

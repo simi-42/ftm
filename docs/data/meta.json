@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-26T11:06:37+00:00",
- "duration_s": 298,
+ "updated": "2026-12-26T20:15:42+00:00",
+ "duration_s": 317,
  "full": false,
  "counts": {
-  "open": 4192,
-  "new_today": 5,
-  "hu_yes": 116,
+  "open": 4202,
+  "new_today": 66,
+  "hu_yes": 118,
   "alerts": 0,
-  "closed_recent": 1405
+  "closed_recent": 1455
  },
  "sources": [
   {
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 28,
+   "count": 24,
    "error": null,
    "note": null,
    "impact": false,
@@ -451,13 +451,13 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 0,
+   "count": 10,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://jobs.norrsken.org/jobs?q=designer",
    "closed": false,
-   "why": "no_match",
+   "why": "ok",
    "via": null
   },
   {
@@ -577,13 +577,13 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 30,
+   "count": 0,
    "error": null,
    "note": "Moved to talent.seedcamp.com",
    "impact": false,
    "direct": "https://talent.seedcamp.com/jobs?q=designer",
    "closed": false,
-   "why": "ok",
+   "why": "no_match",
    "via": null
   },
   {
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 157,
+   "count": 158,
    "error": null,
    "note": null,
    "impact": true,
@@ -1231,7 +1231,7 @@
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "unclear",
+   "why": "no_match",
    "via": "feed"
   },
   {
@@ -2172,50 +2172,50 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-25T14:30:03.000352+00:00",
+  "generated_at": "2026-12-26T14:30:03.742046+00:00",
   "ok": true,
-  "read": "2026-12-25",
-  "jobs": 5167,
-  "rows": 75013,
-  "seconds": 60,
+  "read": "2026-12-26",
+  "jobs": 5224,
+  "rows": 75176,
+  "seconds": 90,
   "sources": [
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "eures": 552,
+   "eures": 541,
    "ashby": 517,
-   "builtin": 498,
-   "workday": 451,
+   "builtin": 484,
+   "workday": 453,
    "smartrecruiters": 384,
    "greenhouse": 324,
-   "successfactors": 308,
-   "teamtailor": 290,
+   "successfactors": 316,
+   "teamtailor": 315,
    "workable": 202,
    "oracle": 141,
    "wellfound": 133,
-   "zoho_recruit": 104,
-   "lever": 99,
-   "recruitee": 94,
-   "phenom": 90,
+   "zoho_recruit": 107,
+   "lever": 100,
+   "recruitee": 99,
+   "phenom": 89,
    "manatal": 79,
-   "bamboohr": 76,
-   "personio": 75,
+   "bamboohr": 79,
+   "personio": 76,
    "breezy": 73,
    "jazzhr": 48,
    "join_com": 47,
-   "pinpoint": 45,
-   "eightfold": 42,
+   "pinpoint": 44,
+   "eightfold": 41,
    "gem": 36,
    "avature": 30
   },
-  "covered_boards": 72059,
-  "skipped_boards": 280,
+  "covered_boards": 66696,
+  "skipped_boards": 272,
   "on": true
  },
  "boards": {
-  "tracked": 309,
-  "ok": 297,
+  "tracked": 335,
+  "ok": 324,
   "failed": [
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
@@ -2278,7 +2278,7 @@
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/doccla/jobs"
    }
   ],
-  "discovered": 61
+  "discovered": 79
  },
  "portfolios": {
   "funds_read": 24,
@@ -2292,10 +2292,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 57,
-  "results": 250,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 30,
+  "jobs": 0,
   "errors": 0
  },
  "leads": {
@@ -2442,9 +2442,9 @@
   }
  },
  "tidy": {
-  "merged": 24,
-  "stale": 0,
-  "nameless": 11
+  "merged": 150,
+  "stale": 39,
+  "nameless": 2
  },
  "hidden": [],
  "hidden_jobs": [
