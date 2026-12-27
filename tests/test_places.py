@@ -22,6 +22,13 @@ class PlacesTest(unittest.TestCase):
         self.assertEqual(geo.countries_in("🇯🇵 港区, 東京都"), ["JP"])
         self.assertEqual(geo.countries_in(places.tidy("🇯🇵 港区, 東京都")), ["JP"])
 
+    def test_place_leaves_the_company_name(self):
+        self.assertEqual(places.split_company("Netrolynx AI — United States - Jobs"), ("Netrolynx AI", "United States"))
+        self.assertEqual(places.split_company("BJAK — Greater Dublin"), ("BJAK", "Greater Dublin"))
+        self.assertEqual(places.split_company("Rocket — Michigan, United States"), ("Rocket", "Michigan, United States"))
+        self.assertEqual(places.split_company("Frays.ai - Coalition Intelligence"), ("Frays.ai - Coalition Intelligence", ""))
+        self.assertEqual(places.split_company("Open Home Foundation"), ("Open Home Foundation", ""))
+
     def test_badge(self):
         self.assertEqual(places.badge("Office in Germany", "Munich, Germany", ["DE"]), "Office in Munich, Germany")
         self.assertEqual(places.badge("In Germany, not listed as remote", "Köln, Germany", ["DE"]), "In Köln, Germany, not listed as remote")

@@ -149,6 +149,11 @@ class SearchAndVerify(unittest.TestCase):
     def test_to_job(self):
         k, j = search.to_job({"title": "Acme hiring Senior Product Designer in Budapest, Hungary | LinkedIn", "url": "https://www.linkedin.com/jobs/view/123?x=1", "snippet": "s"})
         self.assertEqual((k, j["company"], j["title"], j["locations"]), (None, "Acme", "Senior Product Designer", ["Budapest, Hungary"]))
+        for title, want in (("Mobile UI Designer at BJAK — Greater Dublin", ("BJAK", "Mobile UI Designer", ["Greater Dublin"])),
+                            ("UI/UX Designer at Netrolynx AI — United States - Jobs", ("Netrolynx AI", "UI/UX Designer", ["United States"])),
+                            ("UX Designer at Twine | LinkedIn", ("Twine", "UX Designer", []))):
+            j = search.to_job({"title": title, "url": "https://www.linkedin.com/jobs/view/1", "snippet": ""})[1]
+            self.assertEqual((j["company"], j["title"], j["locations"]), want)
         k, j = search.to_job({"title": "Product Designer - Acme", "url": "https://jobs.ashbyhq.com/acme/1"})
         self.assertEqual((k, j), ("ashby:acme", None))
 
