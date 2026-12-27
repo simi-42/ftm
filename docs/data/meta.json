@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-27T10:44:54+00:00",
- "duration_s": 120,
+ "updated": "2026-12-27T11:15:08+00:00",
+ "duration_s": 128,
  "full": false,
  "counts": {
-  "open": 4219,
+  "open": 4221,
   "new_today": 2,
   "hu_yes": 120,
   "alerts": 0,
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 41,
+   "count": 42,
    "error": null,
    "note": null,
    "impact": false,
@@ -559,13 +559,13 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 0,
+   "count": 32,
    "error": null,
    "note": "Moved to careers.speedinvest.com",
    "impact": false,
    "direct": "https://careers.speedinvest.com/jobs?q=designer",
    "closed": false,
-   "why": "no_match",
+   "why": "ok",
    "via": null
   },
   {
@@ -2442,7 +2442,7 @@
   }
  },
  "tidy": {
-  "merged": 28,
+  "merged": 18,
   "stale": 0,
   "nameless": 4
  },
