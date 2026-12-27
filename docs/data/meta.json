@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-27T11:15:08+00:00",
- "duration_s": 128,
+ "updated": "2026-12-27T20:46:11+00:00",
+ "duration_s": 218,
  "full": false,
  "counts": {
-  "open": 4221,
-  "new_today": 2,
-  "hu_yes": 120,
+  "open": 4175,
+  "new_today": 6,
+  "hu_yes": 121,
   "alerts": 0,
-  "closed_recent": 1321
+  "closed_recent": 1374
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 290,
+   "count": 286,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 21,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 17,
+   "count": 19,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2075 pages, 7 design, 7 opened"
+   "via": "sitemap: 2074 pages, 7 design, 7 opened"
   },
   {
    "id": "impactroles",
@@ -1603,13 +1603,13 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://nofluffjobs.com/hu/ux",
    "closed": false,
-   "why": "no_match",
+   "why": "ok",
    "via": "page"
   },
   {
@@ -2172,28 +2172,28 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-26T14:30:03.742046+00:00",
+  "generated_at": "2026-12-27T14:30:03.190952+00:00",
   "ok": true,
-  "read": "2026-12-26",
-  "jobs": 5224,
-  "rows": 75176,
-  "seconds": 90,
+  "read": "2026-12-27",
+  "jobs": 5219,
+  "rows": 75217,
+  "seconds": 72,
   "sources": [
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "eures": 541,
+   "eures": 537,
    "ashby": 517,
-   "builtin": 484,
-   "workday": 453,
-   "smartrecruiters": 384,
+   "builtin": 486,
+   "workday": 451,
+   "smartrecruiters": 382,
    "greenhouse": 324,
    "successfactors": 316,
    "teamtailor": 315,
    "workable": 202,
-   "oracle": 141,
-   "wellfound": 133,
+   "oracle": 140,
+   "wellfound": 134,
    "zoho_recruit": 107,
    "lever": 100,
    "recruitee": 99,
@@ -2203,11 +2203,11 @@
    "personio": 76,
    "breezy": 73,
    "jazzhr": 48,
-   "join_com": 47,
+   "join_com": 46,
    "pinpoint": 44,
-   "eightfold": 41,
+   "eightfold": 40,
    "gem": 36,
-   "avature": 30
+   "avature": 33
   },
   "covered_boards": 72038,
   "skipped_boards": 280,
@@ -2215,7 +2215,7 @@
  },
  "boards": {
   "tracked": 309,
-  "ok": 297,
+  "ok": 298,
   "failed": [
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
@@ -2442,8 +2442,8 @@
   }
  },
  "tidy": {
-  "merged": 18,
-  "stale": 0,
+  "merged": 148,
+  "stale": 40,
   "nameless": 4
  },
  "hidden": [],
