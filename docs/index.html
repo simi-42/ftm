@@ -94,8 +94,8 @@ fieldset{border:0;margin:0;padding:0}legend{font-size:13px;color:var(--mute);mar
 .when{color:var(--ink);margin-top:2px}
 .when .mute{color:var(--mute)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;grid-column:2}
-.chip{font-size:12.5px;line-height:1;padding:6px 8px;border-radius:7px;background:var(--soft);white-space:nowrap}
-.chip.yes,.chip.maybe,.chip.no{white-space:normal;line-height:1.25;max-width:100%}
+.chip{display:inline-flex;align-items:center;font-size:12.5px;line-height:1.25;padding:5px 8px;border-radius:7px;background:var(--soft);white-space:nowrap}
+.chip.yes,.chip.maybe,.chip.no{white-space:normal;max-width:100%}
 .chip.yes{background:var(--ink);color:var(--bg)}.chip.maybe{background:transparent;box-shadow:inset 0 0 0 1px var(--ink)}
 .chip.no{color:var(--mute)}.chip.new{background:var(--acc);color:var(--acc-ink)}.chip.flag{color:var(--warn);background:transparent;box-shadow:inset 0 0 0 1px currentColor}
 .chip.imp{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);font-weight:500}
@@ -520,6 +520,8 @@ function when(j){
   return `First seen ${seen}`;
 }
 const PLACE_CLS = {hungary: "yes", remote: "yes", probably: "maybe", elsewhere: "no"};
+// One place per job: the verdict with the town in it. What the boards wrote is under Details.
+const placeText = j => j.place || j.huw || LABELS.place[placesOf(j)[0]];
 function card(j){
   const co = coOf(j);
   const chips = [];
@@ -529,8 +531,7 @@ function card(j){
   if (co && co.recent) chips.push(`<span class="chip funded" title="${esc((co.news || [])[0]?.t || "")}">Recently funded</span>`);
   if (co && co.round) chips.push(`<span class="chip stage" title="Latest round found in the news">${esc(co.round.r)}${co.round.d ? " · " + esc(roundDate(co.round.d)) : ""}</span>`);
   const pl = placesOf(j)[0];
-  chips.push(`<span class="chip ${PLACE_CLS[pl]}" title="${esc(LABELS.place[pl])}">${esc(j.huw || LABELS.place[pl])}</span>`);
-  if (j.loc && j.loc !== j.huw) chips.push(`<span class="chip">${esc(j.loc)}</span>`);
+  chips.push(`<span class="chip ${PLACE_CLS[pl]}" title="${esc(j.loc ? "Listed as: " + j.loc : LABELS.place[pl])}">${esc(placeText(j))}</span>`);
   (j.emp || []).forEach(e => chips.push(`<span class="chip">${esc(LABELS.emp[e] || e)}</span>`));
   if (j.salary) chips.push(`<span class="chip num">${esc(j.salary)}</span>`);
   if (j.deadline) chips.push(`<span class="chip">Deadline ${esc(j.deadline)}</span>`);
@@ -542,6 +543,7 @@ function card(j){
   (j.flags || []).forEach(f => chips.push(`<span class="chip flag">${esc(f)}</span>`));
   const open = OPEN.has(j.key);
   const why = open ? `<div class="why">
+      ${j.loc ? `<p class="small"><b>Place as listed:</b> ${esc(j.loc)}</p>` : ""}
       ${j.senw ? `<p class="small"><b>Level:</b> ${esc(LABELS.sen[j.sen] || j.sen)} (${esc(j.senw.charAt(0).toLowerCase() + j.senw.slice(1))})</p>` : ""}
       ${j.imp ? `<p class="small"><b>Impact:</b> ${esc(j.imp)}</p>` : ""}
       ${co && co.about ? `<p class="small"><b>${esc(co.n)}:</b> ${esc(co.about)}</p>` : ""}
@@ -584,7 +586,7 @@ function coRow(c){
     ${via ? `<p class="small">${esc(via.charAt(0).toUpperCase() + via.slice(1))}</p>` : ""}
     ${c.news ? `<ul class="news">${c.news.slice(0, 3).map(n => `<li><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a> <span class="mute small">${esc(n.d || "")}</span></li>`).join("")}</ul>` : ""}
     <div class="chips">${chips.join("")}</div>
-    ${open && matches.length ? `<div class="open">${matches.slice().sort((a, b) => doable(b) - doable(a) || seenAt(b) - seenAt(a)).map(m => `<div><a href="${esc(m.apply || m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a> <span class="small mute">${esc([m.huw || LABELS.place[placesOf(m)[0]], m.loc, ago(ageDays(m))].filter(Boolean).join(" · "))}</span></div>`).join("")}</div>` : ""}
+    ${open && matches.length ? `<div class="open">${matches.slice().sort((a, b) => doable(b) - doable(a) || seenAt(b) - seenAt(a)).map(m => `<div><a href="${esc(m.apply || m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a> <span class="small mute">${esc([placeText(m), ago(ageDays(m))].filter(Boolean).join(" · "))}</span></div>`).join("")}</div>` : ""}
   </article>`;
 }
 

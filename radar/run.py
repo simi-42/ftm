@@ -16,7 +16,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import alert, classify, dedup, detect, geo, http, leads, portfolio, verify
+from . import alert, classify, dedup, detect, geo, http, leads, places, portfolio, verify
 from .adapters import ats, boards, search, stapply
 from .model import TODAY, canonical_job_url, company_domain, is_bad_company, job_key, norm_company
 
@@ -813,7 +813,8 @@ class Run:
         1. The same company posting the same title more than once (other regions, other boards) becomes one card.
         2. A copy from a job board or search is closed when the company's own job board was read fine this run
            and no longer lists that title.
-        3. Board and search listings that still have no company name after research are dropped."""
+        3. Board and search listings that still have no company name after research are dropped.
+        4. The listed places are cleaned (repeats, misread places) and joined with the verdict into one place text."""
         meta = self.state["jobs"]
         # 1. same company + same title
         groups = {}
@@ -863,8 +864,20 @@ class Run:
                     and (r.get("_researched") or r.get("res") or r.get("live") == "unverified")]
         for jid in nameless:
             self.cur.pop(jid)
+        # 4. one readable place per job; a country only visible in the listed place still counts for the verdict
+        replaced = 0
+        for r in self.cur.values():
+            listed = [p for p in places.parts(r.get("loc")) if not places.misread(p)]
+            if not r.get("cc") and r.get("live") != "closed" and any(geo.countries_in(p) for p in listed):
+                text = (r.get("title", "") + "\n" + (r.get("_desc") or r.get("snip") or "")).lower()
+                g = classify.geo_and_eligibility({"locations": listed, "geo_hint": r.get("_hints")}, text, r.get("wp") or "unknown")
+                r.update(hu=g["hu"], huw=g["hu_why"], region=g["region"], cc=g["countries"])
+                replaced += 1
+            r["loc"] = places.tidy(r.get("loc"))
+            r["place"] = places.badge(r.get("huw"), r["loc"], r.get("cc"))
         self.tidy_stats = {"merged": merged, "stale": stale, "nameless": len(nameless)}
-        log(f"tidy: {merged} repeat postings merged, {stale} stale board copies closed, {len(nameless)} listings without a company dropped")
+        log(f"tidy: {merged} repeat postings merged, {stale} stale board copies closed, {len(nameless)} listings without a company dropped, "
+            f"{replaced} verdicts corrected from the listed place")
 
     # ---------- 8. leads: funding news and gigs ----------
     def leads(self):
