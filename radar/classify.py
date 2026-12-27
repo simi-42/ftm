@@ -447,7 +447,7 @@ def geo_and_eligibility(job, text_low, wp):
             return dict(countries=countries, region=region, hu="no", hu_why="Remote, US only")
         return dict(countries=countries, region="Worldwide" if region in ("Not stated", "Other", "North America") else region,
                     hu="yes", hu_why="Remote, worldwide")
-    if europe_word or _EUROPE_REMOTE.search(desc) or (auth_eu and home.get("eu_citizen")):
+    if europe_word or _EUROPE_REMOTE.search(desc) or auth_eu:   # Hungary is in the EU
         return dict(countries=countries, region="Europe" if region in ("Not stated", "Other") else region,
                     hu="yes", hu_why="Remote, Europe" + (" (EU work rights)" if auth_eu and not europe_word else ""))
     if tz_ok is True:
@@ -517,9 +517,9 @@ def language_flags(text_low):
     flags = []
     m = _LANG_RE.search(text_low)
     if m:
-        flags.append(("needs " + (m.group(1) or m.group(2)).title(), PROFILE["language_penalty"]))
+        flags.append("needs " + (m.group(1) or m.group(2)).title())
     if _GER_HIGH.search(text_low):
-        flags.append(("asks for fluent German (you have B2)", 4))
+        flags.append("needs German")
     sample = " " + text_low[:3000] + " "
     if len(sample) > 400:
         en = sum(sample.count(w) for w in _EN)
@@ -529,10 +529,7 @@ def language_flags(text_low):
             if n > best_n:
                 best, best_n = lang, n
         if best and best_n > en * 1.3 and best_n > 12:
-            if best.lower() in PROFILE["language_ok"]:
-                flags.append((f"ad written in {best}", 0 if best == "Hungarian" else 2))
-            else:
-                flags.append((f"ad written in {best}", PROFILE["language_penalty"]))
+            flags.append(f"ad written in {best}")
     return flags
 
 
@@ -566,7 +563,7 @@ def impact_text(text_low):
 
 def flags(text_low, lang_flags):
     """Short warnings shown on a job: a language it needs, or a topic you'd rather avoid. They never hide a job."""
-    out = [label for label, _ in lang_flags]
+    out = list(lang_flags)
     for k in PROFILE.get("avoid", []):
         if re.search(r"(?<![a-z0-9])" + re.escape(k) + r"(?![a-z0-9])", text_low):
             out.append(f"mentions {k}")

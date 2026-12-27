@@ -22,6 +22,14 @@ class PlacesTest(unittest.TestCase):
         self.assertEqual(geo.countries_in("🇯🇵 港区, 東京都"), ["JP"])
         self.assertEqual(geo.countries_in(places.tidy("🇯🇵 港区, 東京都")), ["JP"])
 
+    def test_the_country_of_an_address_is_at_its_end(self):
+        for text, want in (("Berlin, BE, DE", ["DE"]), ("München, BY, Germany", ["DE"]), ("Cork, CO, IE", ["IE"]), ("Ulm, DE, 89077", ["DE"]),
+                           ("Budapest, PE, HU, 1062", ["HU"]), ("London, GB, EC4M 7NG", ["GB"]), ("San Jose, San José, CRI", ["CR"]),
+                           ("Cambridge, MA, USA", ["US"]), ("New Mexico, USA", ["US"]), ("Toronto, ON, CAN", ["CA"]), ("DEU", ["DE"]),
+                           ("Playa Vista, CA 90094", ["US"]), ("London, Paris, Vienna", ["AT", "FR", "GB"]), ("Vilnius, Warsaw, Poland", ["LT", "PL"]),
+                           ("DE / AT / CH", ["DE", "AT", "CH"]), ("Noushi, Dilolo, Lualaba, COD", [])):
+            self.assertEqual(sorted(geo.countries_in(text)), sorted(want), text)
+
     def test_place_leaves_the_company_name(self):
         self.assertEqual(places.split_company("Netrolynx AI — United States - Jobs"), ("Netrolynx AI", "United States"))
         self.assertEqual(places.split_company("BJAK — Greater Dublin"), ("BJAK", "Greater Dublin"))

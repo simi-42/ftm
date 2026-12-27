@@ -186,6 +186,7 @@ details.facet summary .on{font:500 12px "Geist Mono",monospace;color:var(--acc);
 .opt input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
 .opt .c{font:500 12px "Geist Mono",monospace;color:var(--mute)}
 .opt.zero{opacity:.45}
+.opts select{width:100%;margin-top:6px}
 .opts .more{background:none;border:0;padding:4px 0;text-align:left;font-size:13px;color:var(--mute);cursor:pointer;text-decoration:underline}
 .mainhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .mainhead input[type=search]{flex:1 1 260px}
@@ -352,6 +353,7 @@ const FACETS = {
   cos:  [["tag","Company list"],["has","Open roles"],["region","Location"],["cat","Category"],["stage","Funding stage"],["backer","Backed by"],["type","Type"],["other","Other"]],
 };
 const SINGLE = new Set(["age"]);
+const PLACES = Object.keys(LABELS.place);   // the four fixed options under Where; picked countries (two-letter codes) join them
 const GROUPS = {
   open: {none:"No grouping", company:"Company", cat:"Category", place:"Where", kind:"Kind", tag:"Company list", week:"Week posted"},
   cos:  {cat:"Category", stage:"Funding stage", region:"Region", type:"Type", tag:"Company list", none:"No grouping"},
@@ -400,7 +402,7 @@ function fromLead(l){
   return {key: "l" + l.id, id: "l" + l.id, kind: l.emp === "full-time" ? "job" : "gig", title: l.title, company: l.org || "", url: l.url,
     posted: l.date, first: l.first || l.date, seen: (l.first || l.date) + "T00:00:00Z", deadline: l.deadline, loc: l.where, where: l.where,
     hu: l.hu, huw: l.emp === "tender" ? `Public tender${l.where ? " in " + l.where : ""}` : null, wp: l.emp === "tender" ? "unknown" : (remote ? "remote" : "unknown"),
-    emp: l.emp ? [l.emp] : [], cats: l.cats || [], tags: [], sources: [{n: l.via, u: l.url, k: "gig"}], srcKinds: ["gig"], snip: l.snip, live: "listed", fam: "other", sen: "unspecified"};
+    emp: l.emp ? [l.emp] : [], cats: l.cats || [], tags: [], sources: [{n: l.via, u: l.url, k: "gig"}], srcKinds: ["gig"], snip: l.snip, live: "listed", fam: "other", sen: "unspecified", cc: l.cc || []};
 }
 const coOf = it => CO_BY.get(normCo(it.company)) || null;
 const tagsOf = it => { const co = coOf(it); return [...new Set([...(it.tags || []), ...((co && co.tags) || [])])]; };
@@ -430,7 +432,7 @@ function relevance(it){
 
 /* Every opening filter as one test, so a facet's counts can leave out its own selection (like a shop). */
 const OPEN_TESTS = {
-  place: (it, v) => placesOf(it).some(p => v.includes(p)),
+  place: (it, v) => placesOf(it).some(p => v.includes(p)) || (it.cc || []).some(c => v.includes(c)),
   kind: (it, v) => v.includes(it.kind),
   age: (it, v) => !+v[0] || F.newonly || ageDays(it) <= +v[0],
   tag: (it, v) => tagsOf(it).some(t => v.includes(t)),
@@ -440,7 +442,7 @@ const OPEN_TESTS = {
   sen: (it, v) => it.kind !== "job" || v.includes(it.sen),
   fam: (it, v) => v.includes(it.fam || "other"),
   src: (it, v) => (it.srcKinds || []).some(k => v.includes(k)),
-  other: (it, v) => (!v.includes("funded") || !!(coOf(it) || {}).recent) && (!v.includes("noflags") || !(it.flags || []).some(f => /^needs |written in (?!German|Hungarian)/.test(f))),
+  other: (it, v) => (!v.includes("funded") || !!(coOf(it) || {}).recent) && (!v.includes("noflags") || !(it.flags || []).some(f => /^needs |written in (?!Hungarian)/.test(f))),
 };
 function passItem(it, skip, opts = {}){
   if (hiddenCo(it.company) || HIDJOBS[it.key]) return false;
@@ -640,6 +642,7 @@ function grouped(rows){
 /* ---------- sidebar ---------- */
 function optionValues(k){
   if (k === "other") return TAB === "cos" ? ["funded"] : ["funded","noflags","closed"];
+  if (k === "place") return PLACES.concat(F.place.filter(v => !PLACES.includes(v)));
   if (k === "cat") return Object.keys(LABELS.cat);
   if (k === "region") return Object.keys(LABELS.region);
   if (k === "backer") return Object.keys(LABELS.backer);
@@ -660,6 +663,14 @@ function facetCount(k, v){
   const test = OPEN_TESTS[k];
   return ITEMS.filter(it => passItem(it, k) && test(it, [v])).length;
 }
+// Every country in the list, with how many openings it has under the other filters.
+function countrySelect(){
+  const n = {};
+  for (const it of ITEMS) if (passItem(it, "place")) for (const c of it.cc || []) n[c] = (n[c] || 0) + 1;
+  const codes = Object.keys(LABELS.place).filter(c => !PLACES.includes(c) && !F.place.includes(c));
+  return `<select id="add-country" aria-label="Add a country"><option value="">Add a country…</option>`
+    + codes.map(c => `<option value="${c}">${esc(LABELS.place[c])} (${n[c] || 0})</option>`).join("") + `</select>`;
+}
 function renderSide(){
   const gsel = $("#groupby");
   gsel.innerHTML = Object.entries(GROUPS[TAB]).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
@@ -670,13 +681,13 @@ function renderSide(){
     const vals = optionValues(k), chosen = sel(k);
     const lbl = LABELS[k] || {};
     const counts = vals.map(v => [v, facetCount(k, v)]);
-    const showAll = MOREOPTS.has(k) || vals.length <= 8;
+    const showAll = MOREOPTS.has(k) || vals.length <= 8 || k === "place";
     const shown = showAll ? counts : counts.slice(0, 7);
     const isOn = SINGLE.has(k) ? chosen[0] !== "0" : chosen.length > 0;
     html += `<details class="facet" data-facet="${k}" ${openState[k] || isOn ? "open" : ""}><summary>${esc(title)}${isOn ? `<span class="on">${SINGLE.has(k) ? "●" : chosen.length}</span>` : ""}</summary><div class="opts">`
       + shown.map(([v, n]) => `<label class="opt ${n === 0 ? "zero" : ""}"><input type="${SINGLE.has(k) ? "radio" : "checkbox"}" name="f-${k}" value="${esc(v)}" ${chosen.includes(v) ? "checked" : ""}><span>${esc(lbl[v] || v)}</span><span class="c">${n == null ? "" : n}</span></label>`).join("")
       + (showAll ? "" : `<button class="more" type="button" data-moreopts="${k}">Show all ${vals.length}</button>`)
-      + `</div></details>`;
+      + (k === "place" ? countrySelect() : "") + `</div></details>`;
   }
   const hj = Object.entries(HIDJOBS);
   html += `<details class="facet" ${hj.length && openState.hiddenjobs ? "open" : ""} data-facet="hiddenjobs"><summary>Hidden jobs${hj.length ? `<span class="on">${hj.length}</span>` : ""}</summary><div class="hidden-list">`
@@ -744,6 +755,10 @@ function buildLabels(){
   const nb = {}; COS.forEach(c => (c.backers || []).forEach(b => nb[b] = (nb[b] || 0) + 1));
   LABELS.backer = Object.fromEntries(Object.keys(nb).sort((a, b) => nb[b] - nb[a] || a.localeCompare(b)).map(b => [b, b]));
   LABELS.type = Object.fromEntries([...new Set(COS.map(c => c.type || "Not stated"))].sort((a, b) => (a === "Not stated") - (b === "Not stated") || a.localeCompare(b)).map(r => [r, r]));
+  const names = META.countries || {};
+  const codes = [...new Set(ITEMS.filter(it => it.live !== "closed").flatMap(it => it.cc || []))].filter(c => c !== "HU" && names[c]);
+  for (const c of codes.sort((a, b) => names[a].localeCompare(names[b]))) LABELS.place[c] = names[c];
+  F.place = F.place.filter(p => LABELS.place[p]);
   const present = new Set(COS.flatMap(c => c.tags || []));
   for (const t of Object.keys(LABELS.tag)) if (!present.has(t)) delete LABELS.tag[t];
   F.has = F.has.filter(v => LABELS.has[v]);
@@ -928,7 +943,12 @@ $("#q").addEventListener("input", (() => { let t; return e => { clearTimeout(t);
 $("#sort").addEventListener("change", e => { F.sort[TAB] = e.target.value; render(); });
 $("#groupby").addEventListener("change", e => { F.group[TAB] = e.target.value; SHOWN = 40; render(); });
 $("#facets").addEventListener("change", e => {
-  const i = e.target; if (!i.name || !i.name.startsWith("f-")) return;
+  const i = e.target;
+  if (i.id === "add-country"){   // a picked country replaces "Elsewhere", which means every country
+    if (i.value) F.place = F.place.filter(p => p !== "elsewhere" && p !== i.value).concat(i.value);
+    SHOWN = 40; render(); $("#add-country").focus(); return;
+  }
+  if (!i.name || !i.name.startsWith("f-")) return;
   const k = i.name.slice(2), kk = key(k);
   if (SINGLE.has(k)) F[kk] = [i.value];
   else F[kk] = i.checked ? F[kk].concat(i.value) : F[kk].filter(x => x !== i.value);
