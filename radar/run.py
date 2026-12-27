@@ -25,6 +25,7 @@ CFG, DATA, PUB = ROOT / "config", ROOT / "data", ROOT / "docs" / "data"
 KIND_RANK = {"ats": 0, "board": 1, "search": 2}
 HU_RANK = {"yes": 0, "maybe": 1, "no": 2}
 RESEARCH_VERSION = 2
+PLACES_VERSION = 2   # raise when geo.countries_in reads places differently
 _VAGUE_LOC = re.compile(r"^(?:[🌍🌎🌏📍]\s*)?(?:remote(?:\s+job)?|multiple locations|various locations|anywhere|worldwide|global|flexible|not stated|n/a)$", re.I)
 
 
@@ -61,6 +62,24 @@ _PAY_TAIL = re.compile(r"\s*(?:[|·•]|\s-\s)\s*[^|·•]*?[$€£]\s?\d[^|·�
 def clean_title(t):
     """'Design Systems Specialist - Fully Remote | Upto $80/hr' -> 'Design Systems Specialist - Fully Remote'."""
     return _PAY_TAIL.sub("", t or "").strip(" -|·") or t
+
+
+def _with_countries(leads):
+    """Country codes for gigs and tenders, so the site's country filter covers them too."""
+    for l in leads:
+        if l.get("type") == "gig":
+            l["cc"] = geo.countries_in(l.get("where"))
+    return leads
+
+
+def _usable(res):
+    """Saved page research counts for a week, unless its countries came from an older way of reading the same places."""
+    if not isinstance(res, dict) or res.get("v") != RESEARCH_VERSION or days_between(res.get("at"), TODAY) >= 7:
+        return False
+    if res.get("live") == "closed" or res.get("pv") == PLACES_VERSION:
+        return True
+    now = {c for l in res.get("locs") or [] for c in geo.countries_in(l)}
+    return not now or now == set(res.get("cc") or [])
 
 
 def loc_label(locs, cc):
@@ -559,7 +578,7 @@ class Run:
                 if r["first"] <= start:
                     r["undated"] = True
             res = m.get("res")
-            if isinstance(res, dict) and res.get("v") == RESEARCH_VERSION and days_between(res.get("at"), TODAY) < 7:
+            if _usable(res):
                 self._apply_cached_research(r, res)
             elif r["kind"] != "ats" and m.get("live") and days_between(m.get("checked"), TODAY) < 3 and r.get("hu") == "no":
                 r["live"], r["checked"] = m["live"], m["checked"]
@@ -590,7 +609,7 @@ class Run:
                 else:
                     carried += 1
                 res = m.get("res")
-                if isinstance(res, dict) and res.get("v") == RESEARCH_VERSION and days_between(res.get("at"), TODAY) < 7:
+                if _usable(res):
                     self._apply_cached_research(old, res)
                 self.cur[jid] = old
             else:
@@ -602,7 +621,7 @@ class Run:
                     meta.pop(jid, None)
                     continue
                 res = m.get("res")
-                if isinstance(res, dict) and res.get("v") == RESEARCH_VERSION and days_between(res.get("at"), TODAY) < 7:
+                if _usable(res):
                     self._apply_cached_research(old, res)
                 self.cur[jid] = old
                 carried += 1
@@ -678,7 +697,7 @@ class Run:
         log(f"  research: {reclassified} eligibility changes, {closed} closed")
 
     def _save_research(self, m, r, ok=False):
-        rec = {"v": RESEARCH_VERSION, "at": TODAY, "live": r.get("live"), "ok": ok}
+        rec = {"v": RESEARCH_VERSION, "pv": PLACES_VERSION, "at": TODAY, "live": r.get("live"), "ok": ok}
         for k in ("company", "dom", "loc", "cc", "region", "wp", "hu", "huw", "emp", "sen", "senw",
                   "flags", "posted", "imp", "snip", "rq"):
             v = r.get(k)
@@ -876,7 +895,11 @@ class Run:
         replaced = 0
         for r in self.cur.values():
             listed = [p for p in places.parts(r.get("loc")) if not places.misread(p)]
-            if not r.get("cc") and r.get("live") != "closed" and any(geo.countries_in(p) for p in listed):
+            here = {c for p in listed for c in geo.countries_in(p)}
+            # An office job is where its places are. A remote job's countries can also come from the ad text, so those stay.
+            vague = re.search(r"\d+ (?:other )?places\b", r.get("loc") or "") or geo.has_any((r.get("loc") or "").lower(), geo.WORLDWIDE)
+            misread = r.get("wp") != "remote" and set(r.get("cc") or []) != here and not vague
+            if here and r.get("live") != "closed" and (not r.get("cc") or misread):
                 text = (r.get("title", "") + "\n" + (r.get("_desc") or r.get("snip") or "")).lower()
                 g = classify.geo_and_eligibility({"locations": listed, "geo_hint": r.get("_hints")}, text, r.get("wp") or "unknown")
                 r.update(hu=g["hu"], huw=g["hu_why"], region=g["region"], cc=g["countries"])
@@ -895,10 +918,12 @@ class Run:
         if st.get("last") == TODAY and not self.full and prev.get("leads"):
             self.lead_stats = st.get("stats", {})
             log("leads: already read today")
+            if any(l.get("type") == "gig" and "cc" not in l for l in prev["leads"]):
+                save(PUB / "leads.json", dict(prev, leads=_with_countries(prev["leads"])))
             return
         funders = [x["name"] for x in load(CFG / "funders.json", {"funders": []})["funders"]]
         items, stats = leads.collect(self.profile, load(CFG / "leads.json"), self.companies, prev.get("leads", []), funders, log=log)
-        save(PUB / "leads.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "count": len(items), "leads": items})
+        save(PUB / "leads.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "count": len(items), "leads": _with_countries(items)})
         st.update(last=TODAY, stats=stats)
         self.lead_stats = stats
 
@@ -979,6 +1004,7 @@ class Run:
             "search": self.search_stats,
             "leads": getattr(self, "lead_stats", {}),
             "tidy": getattr(self, "tidy_stats", {}),
+            "countries": geo.COUNTRY_NAMES,
             "hidden": self.profile.get("hidden_companies", []),
             "hidden_jobs": self.profile.get("hidden_jobs", []),
         }

@@ -98,7 +98,7 @@ _ALL_ISO = set(EUROPE) | set(OTHER)
 _ISO_ONLY = _ALL_ISO - US_STATES
 # Match ", XX" uppercase state/country suffix even when followed by " or Remote", ";", "|", "(", etc.
 _FLAG = re.compile("([\U0001F1E6-\U0001F1FF])([\U0001F1E6-\U0001F1FF])")
-_COMMA_CODE = re.compile(r",\s*([A-Z]{2})(?=$|[\s,;|/)\-–—0-9])")
+_COMMA_CODE = re.compile(r",\s*([A-Z]{2})(?=$|[\s,;|/)\-–—])")
 _TRAILING_LOW_ISO = re.compile(r",\s*(" + "|".join(sorted(c.lower() for c in ("US", "GB", "UK", "DE", "FR", "NL", "PL", "ES", "IT", "CH", "AT", "SE", "IE", "HU", "CA", "AU", "PT", "BE", "DK", "NO", "FI", "CZ", "RO"))) + r")\s*$")
 _ISO_LIST_SEP = re.compile(r"\s*[|/,;]\s*")
 
@@ -114,8 +114,59 @@ def _word_re(w):
     return pat
 
 
+ISO3 = {"ALB": "AL", "AND": "AD", "AUT": "AT", "BLR": "BY", "BEL": "BE", "BIH": "BA", "BGR": "BG", "HRV": "HR", "CYP": "CY", "CZE": "CZ", "DNK": "DK",
+        "EST": "EE", "FIN": "FI", "FRA": "FR", "DEU": "DE", "GRC": "GR", "HUN": "HU", "ISL": "IS", "IRL": "IE", "ITA": "IT", "LVA": "LV", "LIE": "LI",
+        "LTU": "LT", "LUX": "LU", "MLT": "MT", "MDA": "MD", "MCO": "MC", "MNE": "ME", "NLD": "NL", "MKD": "MK", "NOR": "NO", "POL": "PL", "PRT": "PT",
+        "ROU": "RO", "SRB": "RS", "SVK": "SK", "SVN": "SI", "ESP": "ES", "SWE": "SE", "CHE": "CH", "UKR": "UA", "GBR": "GB", "TUR": "TR", "USA": "US",
+        "CAN": "CA", "IND": "IN", "ISR": "IL", "SGP": "SG", "AUS": "AU", "NZL": "NZ", "JPN": "JP", "ARE": "AE", "BRA": "BR", "MEX": "MX", "ARG": "AR",
+        "COL": "CO", "CHL": "CL", "ZAF": "ZA", "NGA": "NG", "KEN": "KE", "EGY": "EG", "PHL": "PH", "KOR": "KR", "CHN": "CN", "HKG": "HK", "TWN": "TW",
+        "GEO": "GE", "ARM": "AM", "PAK": "PK", "GHA": "GH", "VNM": "VN", "IDN": "ID", "THA": "TH", "MYS": "MY", "PER": "PE", "URY": "UY", "CRI": "CR",
+        "MAR": "MA", "SAU": "SA", "QAT": "QA", "LKA": "LK", "BGD": "BD", "TUN": "TN", "ECU": "EC", "PAN": "PA", "JOR": "JO", "LBN": "LB", "SEN": "SN"}
+_PLACE_SEP = re.compile(r"\s*(?:[;|\n]|\s/\s|\s·\s)\s*")
+_POSTCODE = re.compile(r"^(?=.*\d)[A-Za-z0-9 -]{3,10}$")
+_NAMES = {n.lower(): c for c, n in COUNTRY_NAMES.items()}
+_NAMES.update({"deutschland": "DE", "nederland": "NL", "the netherlands": "NL", "españa": "ES", "italia": "IT", "united states of america": "US",
+               "brasil": "BR", "méxico": "MX", "czech republic": "CZ", "schweiz": "CH", "österreich": "AT", "sverige": "SE", "danmark": "DK", "polska": "PL"})
+
+
+def _address_country(place):
+    """(country, how it is written: 'code' or 'name') when a comma-separated address ends in its country, else (None, None).
+    'Berlin, BE, DE' is in Germany: BE is the state. ', DE' is Germany, not Delaware, unless the address goes on with the US."""
+    segs = [s.strip() for s in place.split(",") if s.strip()]
+    while len(segs) > 1 and _POSTCODE.match(segs[-1]):
+        segs.pop()
+    if len(segs) < 2 or re.fullmatch(r"[A-Z]{2}", segs[0]):   # "MK, RO, HR" is a list of countries
+        return None, None
+    last = segs[-1]
+    if last in ISO3:
+        return ISO3[last], "code"
+    if last == "UK" or (re.fullmatch(r"[A-Z]{2}", last) and last in _ALL_ISO and (last not in US_STATES or last == "DE")):
+        return ("GB" if last == "UK" else last), "code"
+    if last.lower() in _NAMES:
+        return _NAMES[last.lower()], "name"
+    return None, None
+
+
 def countries_in(text):
     """Return ordered unique ISO2 codes found in a location string."""
+    found = []
+    for place in _PLACE_SEP.split(text or ""):
+        code, how = _address_country(place)
+        segs = [s.strip() for s in place.split(",")]
+        if how == "code" and not any(s.lower() in _NAMES for s in segs[:-1]):
+            got = [code]
+        elif how == "name":   # a list of towns may come before it, but two-letter parts are states
+            got = _scan(", ".join(s for s in segs if not re.fullmatch(r"[A-Z]{2}", s)))
+        else:
+            got = [ISO3[place.strip()]] if place.strip() in ISO3 else _scan(place)
+        found += [c for c in got if c not in found]
+    if len(found) < 2 and text and _ISO_LIST_SEP.search(text):   # "DE / AT / CH"
+        found += [c for c in _scan(text) if c not in found] if re.fullmatch(r"[A-Z]{2}(?:\s*[|/,;]\s*[A-Z]{2})+", text.strip()) else []
+    return found
+
+
+def _scan(text):
+    """Every country a text names, by name, town, flag or two-letter code."""
     if not text:
         return []
     low = text.lower()

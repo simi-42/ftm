@@ -187,9 +187,10 @@ class Employment(unittest.TestCase):
 class Languages(unittest.TestCase):
     def test_flags(self):
         f = classify.language_flags("we need someone with fluent french and english")
-        self.assertTrue(any("French" in x[0] for x in f))
+        self.assertTrue(any("French" in x for x in f))
         f = classify.language_flags("english is our working language. german is a plus.")
         self.assertEqual(f, [])
+        self.assertEqual(classify.language_flags("you bring fluent german and english"), ["needs German"])
 
 
 class MergedEligibility(unittest.TestCase):

@@ -36,6 +36,14 @@ class TidyRun(unittest.TestCase):
         self.assertEqual(list(cur), ["a"])
         self.assertEqual((cur["a"]["posts"], cur["a"]["first"], [s["n"] for s in cur["a"]["sources"]]), (2, "2026-12-18", ["Company board", "LinkedIn (search)"]))
 
+    def test_misread_countries_are_corrected_for_office_jobs(self):
+        base = {"title": "UX Designer", "company": "X", "kind": "ats", "live": "verified", "hu": "no", "huw": "", "snip": ""}
+        cur = self.tidy(dict(base, id="a", wp="hybrid", loc="Berlin, BE, DE", cc=["DE", "BE"], url="https://x.test/1"),
+                        dict(base, id="b", title="UX Lead", wp="unknown", loc="🇩🇪 Global", cc=["ES"], url="https://x.test/2"),
+                        dict(base, id="c", title="UI Designer", wp="remote", loc="Berlin, DE", cc=["DE", "FR"], url="https://x.test/3"))
+        self.assertEqual((cur["a"]["cc"], cur["a"]["place"]), (["DE"], "Hybrid in Berlin, Germany"))
+        self.assertEqual((cur["b"]["cc"], cur["c"]["cc"]), (["ES"], ["DE", "FR"]))
+
     def test_place_in_the_company_name_reaches_the_verdict(self):
         j = self.tidy({"id": "c", "title": "UI/UX Designer", "company": "Netrolynx AI — United States - Jobs", "kind": "search", "live": "unverified", "hu": "maybe",
                        "huw": "Location and remote policy not stated", "wp": "unknown", "url": "https://www.linkedin.com/jobs/view/2", "snip": ""})["c"]
