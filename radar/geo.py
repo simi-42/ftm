@@ -97,6 +97,7 @@ for code, words in list(EUROPE.items()) + list(OTHER.items()):
 _ALL_ISO = set(EUROPE) | set(OTHER)
 _ISO_ONLY = _ALL_ISO - US_STATES
 # Match ", XX" uppercase state/country suffix even when followed by " or Remote", ";", "|", "(", etc.
+_FLAG = re.compile("([\U0001F1E6-\U0001F1FF])([\U0001F1E6-\U0001F1FF])")
 _COMMA_CODE = re.compile(r",\s*([A-Z]{2})(?=$|[\s,;|/)\-–—0-9])")
 _TRAILING_LOW_ISO = re.compile(r",\s*(" + "|".join(sorted(c.lower() for c in ("US", "GB", "UK", "DE", "FR", "NL", "PL", "ES", "IT", "CH", "AT", "SE", "IE", "HU", "CA", "AU", "PT", "BE", "DK", "NO", "FI", "CZ", "RO"))) + r")\s*$")
 _ISO_LIST_SEP = re.compile(r"\s*[|/,;]\s*")
@@ -119,6 +120,10 @@ def countries_in(text):
         return []
     low = text.lower()
     found = []
+    for a, b in _FLAG.findall(text):   # "🇺🇸 US", "🇯🇵 港区"
+        code = chr(ord(a) - 0x1F1E6 + 65) + chr(ord(b) - 0x1F1E6 + 65)
+        if code in _ALL_ISO and code not in found:
+            found.append(code)
     for pat, code in _PAT:
         if code in found:
             continue
