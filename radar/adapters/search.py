@@ -4,7 +4,7 @@ import re
 import time
 from urllib.parse import quote_plus, unquote, urlparse, parse_qs
 
-from .. import http
+from .. import http, places
 from ..classify import title_family
 from ..detect import parse_ats_url
 from ..model import make_job
@@ -108,8 +108,9 @@ def to_job(r):
         for pat in _LI:
             m = pat.match(title)
             if m and title_family(m.group("title")):
-                loc = m.groupdict().get("loc") or ""
-                return None, make_job(title=m.group("title"), company=m.group("company"), url=url.split("?")[0], source="linkedin",
+                company, place = places.split_company(m.group("company"))
+                loc = m.groupdict().get("loc") or place
+                return None, make_job(title=m.group("title"), company=company, url=url.split("?")[0], source="linkedin",
                                       kind="search", board="LinkedIn", locations=[loc], description=r.get("snippet", ""))
         return None, None
     if _SOCIAL.search(host):

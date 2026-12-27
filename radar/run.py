@@ -816,6 +816,13 @@ class Run:
         3. Board and search listings that still have no company name after research are dropped.
         4. The listed places are cleaned (repeats, misread places) and joined with the verdict into one place text."""
         meta = self.state["jobs"]
+        # 0. a search result's page title in the company field: the place in it belongs to the location
+        for r in self.cur.values():
+            r.pop("posts", None)   # counted again below
+            if r.get("kind") == "search" and r.get("company"):
+                r["company"], place = places.split_company(r["company"])
+                if place and not r.get("loc"):
+                    r["loc"] = place
         # 1. same company + same title
         groups = {}
         for r in self.cur.values():
@@ -827,7 +834,8 @@ class Run:
             if len(g) < 2:
                 continue
             primary, dropped = dedup.merge_records(g)
-            primary["posts"] = len(g)
+            self.cur[primary["id"]] = primary   # merge_records returns a new record
+            primary["posts"] = len({dedup.canonical_job_url(r.get("url")) for r in g})   # the same page found twice is one posting
             for did in dropped:
                 self.cur.pop(did, None)
                 dm = meta.get(did) or {}

@@ -43,6 +43,22 @@ def _city(part):
     return head.title() if head.isupper() else head
 
 
+_TITLE_TAIL = re.compile(r"\s+[-–—|]\s+(?:jobs?|careers?|linkedin)\s*$", re.I)
+_NAME_SPLIT = re.compile(r"\s+[-–—|·]\s+")
+
+
+def split_company(name):
+    """Search results carry whole page titles: 'BJAK — Greater Dublin', 'Pro Integrate — United States - Jobs'.
+    Returns (company, place); the place is '' when the part after the dash is not a known place."""
+    name = (name or "").strip()
+    while _TITLE_TAIL.search(name):
+        name = _TITLE_TAIL.sub("", name)
+    bits = _NAME_SPLIT.split(name, maxsplit=1)
+    if len(bits) == 2 and bits[0].strip() and geo.countries_in(bits[1]):
+        return bits[0].strip(), bits[1].strip()
+    return name, ""
+
+
 def tidy(loc):
     """The listed places without repeats and misread ones; the fullest spelling of each town is kept."""
     keep = [p for p in parts(loc) if not misread(p)]

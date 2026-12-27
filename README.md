@@ -40,7 +40,7 @@ Before publishing, each run:
 2. Closes a board or search copy when the company's own job board was read fine that run and no longer lists it, or when the page says the job is closed.
 3. Merges repeats: the same company with the same title (other regions, other boards) becomes one card listing every source.
 4. Drops board and search listings that still have no company name after the page check.
-5. Writes one place per job: the Hungary verdict with the town in it ("Office in Munich, Germany"). Repeated spellings of the same place are collapsed, places that boards misread from other words are dropped ("Remote Office" became "Office, Machaze, Manica, MOZ" on Built In), and a country shown only as a flag counts for the verdict. The cleaned list of places is under Details.
+5. Writes one place per job: the Hungary verdict with the town in it ("Office in Munich, Germany"). Repeated spellings of the same place are collapsed, places that boards misread from other words are dropped ("Remote Office" became "Office, Machaze, Manica, MOZ" on Built In), a country shown only as a flag counts for the verdict, and a place that search results put in the company name ("BJAK — Greater Dublin") moves to the location. The cleaned list of places is under Details.
 
 ## Where jobs come from
 
