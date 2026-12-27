@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-27T10:25:10+00:00",
- "duration_s": 393,
+ "updated": "2026-12-27T10:44:54+00:00",
+ "duration_s": 120,
  "full": false,
  "counts": {
-  "open": 4221,
+  "open": 4219,
   "new_today": 2,
   "hu_yes": 120,
   "alerts": 0,
-  "closed_recent": 1322
+  "closed_recent": 1321
  },
  "sources": [
   {
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 42,
+   "count": 41,
    "error": null,
    "note": null,
    "impact": false,
@@ -342,14 +342,14 @@
    "enabled": true,
    "search": false,
    "adapter": "rss",
-   "ok": false,
-   "count": 0,
-   "error": "FetchError: 403 Forbidden https://jobspresso.co/?feed=job_feed&search_keywords=designer",
+   "ok": true,
+   "count": 4,
+   "error": null,
    "note": null,
    "impact": false,
    "direct": "https://jobspresso.co/?feed=job_feed&search_keywords=designer",
    "closed": false,
-   "why": "blocked",
+   "why": "ok",
    "via": null
   },
   {
@@ -559,13 +559,13 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 32,
+   "count": 0,
    "error": null,
    "note": "Moved to careers.speedinvest.com",
    "impact": false,
    "direct": "https://careers.speedinvest.com/jobs?q=designer",
    "closed": false,
-   "why": "ok",
+   "why": "no_match",
    "via": null
   },
   {
@@ -721,14 +721,14 @@
    "search": false,
    "adapter": "generic",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://veganjobs.com/remote-vegan-jobs/",
    "closed": false,
-   "why": "blocked",
-   "via": "page"
+   "why": "ok",
+   "via": "page links"
   },
   {
    "id": "4dayweek",
@@ -900,15 +900,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 403 Forbidden https://www.devex.com/jobs/search?query=designer",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://www.devex.com/jobs/search?query=product%20designer",
    "closed": false,
    "why": "blocked",
-   "via": null
+   "via": "page"
   },
   {
    "id": "developmentaid",
@@ -936,15 +936,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 403 Forbidden https://unjobs.org/search/designer",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://unjobs.org/search/designer",
    "closed": false,
-   "why": "blocked",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "devnetjobs",
@@ -990,15 +990,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 403 Forbidden https://climate.jobs/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://climate.jobs/",
    "closed": false,
-   "why": "blocked",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "conservationcareers",
@@ -1062,15 +1062,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 403 Forbidden https://nextbillion.net/jobs/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://nextbillion.net/jobs/",
    "closed": false,
-   "why": "blocked",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "impactinvestingcareers",
@@ -1494,15 +1494,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 403 Forbidden https://greenjobs.net/",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://greenjobs.net/",
    "closed": false,
-   "why": "blocked",
-   "via": null
+   "why": "no_match",
+   "via": "page"
   },
   {
    "id": "impactopportunity",
@@ -1836,15 +1836,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: URLError https://allas.dmu.gov.hu/DataCenter/Registration/JobAdvertisements/allasok",
+   "error": null,
    "note": null,
    "impact": false,
    "direct": "https://allas.dmu.gov.hu/DataCenter/Registration/JobAdvertisements/allasok",
    "closed": false,
-   "why": "error",
-   "via": null
+   "why": "needs_js",
+   "via": "js:page"
   },
   {
    "id": "idomsoft",
@@ -1854,15 +1854,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
-   "count": 0,
-   "error": "FetchError: URLError https://career.idomsoft.hu/jobs/budapest/",
+   "ok": true,
+   "count": 1,
+   "error": null,
    "note": null,
    "impact": false,
    "direct": "https://career.idomsoft.hu/jobs/budapest/",
    "closed": false,
-   "why": "error",
-   "via": null
+   "why": "ok",
+   "via": "page links"
   },
   {
    "id": "greenpeace-ly64",
@@ -2215,7 +2215,7 @@
  },
  "boards": {
   "tracked": 309,
-  "ok": 290,
+  "ok": 297,
   "failed": [
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
@@ -2223,34 +2223,9 @@
     "error": "FetchError: 403 Forbidden https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web"
    },
    {
-    "key": "generic:https://zerowasteeurope.eu/join-us/donate/",
-    "company": "Zero Waste Europe",
-    "error": "FetchError: 403 Forbidden https://zerowasteeurope.eu/join-us/donate/"
-   },
-   {
-    "key": "generic:https://niok.hu/karrier/",
-    "company": "NIOK",
-    "error": "FetchError: 403 Forbidden https://niok.hu/karrier/"
-   },
-   {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/orbisk/jobs"
-   },
-   {
-    "key": "generic:https://cascale.org/about-us/careers/",
-    "company": "Better Buying Institute",
-    "error": "FetchError: RemoteDisconnected https://cascale.org/about-us/careers/"
-   },
-   {
-    "key": "generic:https://wwf.hu/karrier/",
-    "company": "WWF Hungary",
-    "error": "FetchError: 403 Forbidden https://wwf.hu/karrier/"
-   },
-   {
-    "key": "generic:https://ultinous.com/careers/",
-    "company": "Ultinous",
-    "error": "FetchError: 403 Forbidden https://ultinous.com/careers/"
    },
    {
     "key": "ashby:raycast",
@@ -2293,16 +2268,6 @@
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
    },
    {
-    "key": "generic:https://linistry.com/about-us/career/",
-    "company": "Linistry",
-    "error": "FetchError: 403 Forbidden https://linistry.com/about-us/career/"
-   },
-   {
-    "key": "generic:https://www.prnewswire.com/news-releases/financial-services-latest-news/joint-ventures-list/",
-    "company": "Prnewswire",
-    "error": "FetchError: 403 Forbidden https://www.prnewswire.com/news-releases/financial-services-latest-news/joint-ventures-list/"
-   },
-   {
     "key": "greenhouse:piclo",
     "company": "Piclo",
     "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/piclo/jobs"
@@ -2327,10 +2292,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 21,
-  "results": 131,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 8,
+  "jobs": 0,
   "errors": 0
  },
  "leads": {
@@ -2477,9 +2442,9 @@
   }
  },
  "tidy": {
-  "merged": 26,
+  "merged": 28,
   "stale": 0,
-  "nameless": 7
+  "nameless": 4
  },
  "hidden": [],
  "hidden_jobs": [
