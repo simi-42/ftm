@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-27T22:11:41+00:00",
- "duration_s": 135,
- "full": false,
+ "updated": "2026-12-28T13:23:33+00:00",
+ "duration_s": 468,
+ "full": true,
  "counts": {
-  "open": 4215,
-  "new_today": 6,
-  "hu_yes": 123,
+  "open": 4176,
+  "new_today": 8,
+  "hu_yes": 124,
   "alerts": 0,
-  "closed_recent": 1335
+  "closed_recent": 1355
  },
  "sources": [
   {
@@ -145,7 +145,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 6,
+   "count": 5,
    "error": null,
    "note": null,
    "impact": false,
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 42,
+   "count": 41,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 20,
+   "count": 17,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 19,
+   "count": 18,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 22,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 155,
+   "count": 154,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 39,
+   "count": 40,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2073 pages, 8 design, 8 opened"
+   "via": "sitemap: 2060 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -1340,7 +1340,7 @@
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8757 pages, 21 design, 21 opened"
+   "via": "sitemap: 8741 pages, 21 design, 21 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -1603,13 +1603,13 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://nofluffjobs.com/hu/ux",
    "closed": false,
-   "why": "ok",
+   "why": "no_match",
    "via": "page"
   },
   {
@@ -1844,7 +1844,7 @@
    "direct": "https://allas.dmu.gov.hu/DataCenter/Registration/JobAdvertisements/allasok",
    "closed": false,
    "why": "needs_js",
-   "via": "page"
+   "via": "js:page"
   },
   {
    "id": "idomsoft",
@@ -2174,10 +2174,10 @@
  "stapply": {
   "generated_at": "2026-12-27T14:30:03.190952+00:00",
   "ok": true,
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "jobs": 5219,
   "rows": 75217,
-  "seconds": 72,
+  "seconds": 68,
   "sources": [
    "wwr",
    "ycjobs"
@@ -2214,18 +2214,98 @@
   "on": true
  },
  "boards": {
-  "tracked": 309,
-  "ok": 297,
+  "tracked": 324,
+  "ok": 261,
   "failed": [
+   {
+    "key": "workable:trustrace",
+    "company": "TrusTrace",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/trustrace?details=true"
+   },
+   {
+    "key": "workable:teemill",
+    "company": "Teemill",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/teemill?details=true"
+   },
+   {
+    "key": "workable:andwider",
+    "company": "&Wider",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/andwider?details=true"
+   },
+   {
+    "key": "workable:circularise",
+    "company": "Circularise",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/circularise?details=true"
+   },
+   {
+    "key": "workable:provenance",
+    "company": "Provenance",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/provenance?details=true"
+   },
+   {
+    "key": "workable:meridia",
+    "company": "Meridia",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/meridia?details=true"
+   },
+   {
+    "key": "workable:material-exchange",
+    "company": "Material Exchange",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/material-exchange?details=true"
+   },
+   {
+    "key": "workable:munch",
+    "company": "Munch",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/munch?details=true"
+   },
+   {
+    "key": "workable:saveyourwardrobe",
+    "company": "Save Your Wardrobe",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/saveyourwardrobe?details=true"
+   },
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
     "company": "Vinted",
     "error": "FetchError: 403 Forbidden https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web"
    },
    {
+    "key": "workable:sojo",
+    "company": "Sojo",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/sojo?details=true"
+   },
+   {
+    "key": "workable:seam",
+    "company": "The Seam",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/seam?details=true"
+   },
+   {
+    "key": "workable:flyp",
+    "company": "Flyp",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/flyp?details=true"
+   },
+   {
+    "key": "workable:loop",
+    "company": "Loop",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/loop?details=true"
+   },
+   {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/orbisk/jobs"
+   },
+   {
+    "key": "workable:transcend",
+    "company": "Transcend",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/transcend?details=true"
+   },
+   {
+    "key": "workable:codecool",
+    "company": "Codecool",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/codecool?details=true"
+   },
+   {
+    "key": "workable:docler-holding",
+    "company": "Docler Holding",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/docler-holding?details=true"
    },
    {
     "key": "ashby:raycast",
@@ -2243,9 +2323,34 @@
     "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/grammarly/jobs"
    },
    {
+    "key": "workable:element",
+    "company": "Element",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/element?details=true"
+   },
+   {
+    "key": "workable:cal",
+    "company": "Cal.com",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/cal?details=true"
+   },
+   {
     "key": "ashby:deel",
     "company": "Deel",
     "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/deel?includeCompensation=true"
+   },
+   {
+    "key": "workable:canva",
+    "company": "Canva",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/canva?details=true"
+   },
+   {
+    "key": "workable:revolut",
+    "company": "Revolut",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/revolut?details=true"
+   },
+   {
+    "key": "workable:personio",
+    "company": "Personio",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/personio?details=true"
    },
    {
     "key": "recruitee:livestorm",
@@ -2263,9 +2368,64 @@
     "error": "FetchError: 403 Forbidden https://careers-analytics.recruitee.com/api/offers/"
    },
    {
+    "key": "workable:picnic",
+    "company": "Picnic",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/picnic?details=true"
+   },
+   {
     "key": "teamtailor:tt",
     "company": "Oda",
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
+   },
+   {
+    "key": "workable:manomano",
+    "company": "ManoMano",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/manomano?details=true"
+   },
+   {
+    "key": "workable:bloomandwild",
+    "company": "Bloom & Wild",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/bloomandwild?details=true"
+   },
+   {
+    "key": "workable:memrise",
+    "company": "Memrise",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/memrise?details=true"
+   },
+   {
+    "key": "workable:cogo",
+    "company": "Cogo",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/cogo?details=true"
+   },
+   {
+    "key": "workable:the-freedom-fund",
+    "company": "The Freedom Fund",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/the-freedom-fund?details=true"
+   },
+   {
+    "key": "workable:solar-monkey",
+    "company": "Solar Monkey",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/solar-monkey?details=true"
+   },
+   {
+    "key": "workable:tvarit",
+    "company": "Tvarit",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/tvarit?details=true"
+   },
+   {
+    "key": "workable:equalture",
+    "company": "Equalture",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/equalture?details=true"
+   },
+   {
+    "key": "workable:nth",
+    "company": "NTH",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/nth?details=true"
+   },
+   {
+    "key": "workable:arsenale-bioyards",
+    "company": "Arsenale Bioyards",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/arsenale-bioyards?details=true"
    },
    {
     "key": "greenhouse:piclo",
@@ -2276,9 +2436,109 @@
     "key": "greenhouse-eu:doccla",
     "company": "Doccla",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/doccla/jobs"
+   },
+   {
+    "key": "workable:valis",
+    "company": "Valis",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/valis?details=true"
+   },
+   {
+    "key": "workable:raydar",
+    "company": "Raydar",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/raydar?details=true"
+   },
+   {
+    "key": "ashby:alpaca",
+    "company": "alpaca research",
+    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/alpaca?includeCompensation=true"
+   },
+   {
+    "key": "workable:multiplicaa",
+    "company": "Multiplicaa",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/multiplicaa?details=true"
+   },
+   {
+    "key": "workable:friends-from-the-city",
+    "company": "Friends From The City",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/friends-from-the-city?details=true"
+   },
+   {
+    "key": "teamtailor:na",
+    "company": "Hybrid",
+    "error": "FetchError: 404 Not Found https://na.teamtailor.com/jobs.rss"
+   },
+   {
+    "key": "greenhouse-eu:finom",
+    "company": "Finom",
+    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/finom/jobs"
+   },
+   {
+    "key": "workable:stride-health-1",
+    "company": "Stride Health",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/stride-health-1?details=true"
+   },
+   {
+    "key": "greenhouse-eu:larkinlanefilmsbudapest",
+    "company": "Larkin Lane Films Budapest Kft.",
+    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/larkinlanefilmsbudapest/jobs"
+   },
+   {
+    "key": "workable:mindwave-1",
+    "company": "MindWave",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/mindwave-1?details=true"
+   },
+   {
+    "key": "workable:amplus",
+    "company": "AMPLUS Technologies",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/amplus?details=true"
+   },
+   {
+    "key": "workable:quantumloopai",
+    "company": "QuantumLoopAI",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/quantumloopai?details=true"
+   },
+   {
+    "key": "workable:little-journey",
+    "company": "Little Journey",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/little-journey?details=true"
+   },
+   {
+    "key": "ashby:mastodon",
+    "company": "Mastodon",
+    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/mastodon?includeCompensation=true"
+   },
+   {
+    "key": "ashby:Alpaca",
+    "company": "Alpaca",
+    "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/Alpaca?includeCompensation=true"
+   },
+   {
+    "key": "workable:propeller",
+    "company": "Propeller",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/propeller?details=true"
+   },
+   {
+    "key": "workable:biglight",
+    "company": "Biglight",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/biglight?details=true"
+   },
+   {
+    "key": "greenhouse-eu:sahajsoftware",
+    "company": "Sahaj Software",
+    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/sahajsoftware/jobs"
+   },
+   {
+    "key": "workable:vaesconsultancy",
+    "company": "Vaes Consultancy",
+    "error": "FetchError: 429 Too Many Requests https://apply.workable.com/api/v1/widget/accounts/vaesconsultancy?details=true"
+   },
+   {
+    "key": "greenhouse-eu:nesta",
+    "company": "Nesta",
+    "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/nesta/jobs"
    }
   ],
-  "discovered": 61
+  "discovered": 63
  },
  "portfolios": {
   "funds_read": 24,
@@ -2288,101 +2548,101 @@
  },
  "companies": {
   "total": 734,
-  "with_board": 537
+  "with_board": 542
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 57,
+  "results": 228,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 38,
   "errors": 0
  },
  "leads": {
-  "funding": 22,
+  "funding": 23,
   "gigs": 39,
   "dates_checked": 1,
   "old_stories_dropped": 0,
   "sources": {
    "Google News (en): Supply-chain transparency": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=%28traceability+OR+%22supply+chain+transparency%22+OR+%22pr"
+    "ok": true,
+    "count": 1,
+    "error": null
    },
    "Google News (en): Worker rights": {
-    "ok": false,
+    "ok": true,
     "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=%28%22worker+voice%22+OR+%22forced+labour%22+OR+%22living+w"
+    "error": null
    },
    "Google News (en): Fashion & textiles": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=%28fashion+OR+textile%29+%28circular+OR+resale+OR+traceabil"
+    "ok": true,
+    "count": 2,
+    "error": null
    },
    "Google News (en): Fair trade & sourcing": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=%28%22fair+trade%22+OR+%22ethical+sourcing%22+OR+%22respons"
+    "ok": true,
+    "count": 2,
+    "error": null
    },
    "Google News (en): Repair, resale & rental": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=%28repair+OR+resale+OR+refurbished+OR+rental+OR+recommerce%"
+    "ok": true,
+    "count": 9,
+    "error": null
    },
    "Google News (en): Recycling & waste": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=%28%22circular+economy%22+OR+recycling+OR+%22zero+waste%22%"
+    "ok": true,
+    "count": 7,
+    "error": null
    },
    "Google News (en): Digital minimalism": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=%28%22digital+wellbeing%22+OR+%22screen+time%22+OR+%22digit"
+    "ok": true,
+    "count": 5,
+    "error": null
    },
    "Google News (en): Mobility": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=%28%22public+transport%22+OR+cycling+OR+%22shared+mobility%"
+    "ok": true,
+    "count": 8,
+    "error": null
    },
    "Google News (en): NGO & civic platforms": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=%28nonprofit+OR+civic+OR+fundraising+OR+volunteering%29+pla"
+    "ok": true,
+    "count": 2,
+    "error": null
    },
    "Google News (en): Food & alt protein": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=%28%22food+waste%22+OR+%22alternative+protein%22+OR+%22plan"
+    "ok": true,
+    "count": 5,
+    "error": null
    },
    "Google News (en): Climate & nature": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=%28climate+OR+biodiversity+OR+carbon%29+software+startup+Eu"
+    "ok": true,
+    "count": 12,
+    "error": null
    },
    "Google News (en): Impact & social": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=%28%22impact+startup%22+OR+%22tech+for+good%22+OR+%22social"
+    "ok": true,
+    "count": 1,
+    "error": null
    },
    "Google News (en): (Hungarian OR Budapest) startup (raises ": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=%28Hungarian+OR+Budapest%29+startup+%28raises+OR+funding+OR"
+    "ok": true,
+    "count": 14,
+    "error": null
    },
    "Google News (en): (CEE OR \"Central Europe\" OR Poland OR Cz": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=%28CEE+OR+%22Central+Europe%22+OR+Poland+OR+Czech+OR+Romani"
+    "ok": true,
+    "count": 2,
+    "error": null
    },
    "Google News (hu): startup (befektetés OR tőkebevonás OR mi": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=startup+%28befektet%C3%A9s+OR+t%C5%91kebevon%C3%A1s+OR+mill"
+    "ok": true,
+    "count": 9,
+    "error": null
    },
    "Google News (hu): Climate & nature": {
-    "ok": false,
+    "ok": true,
     "count": 0,
-    "error": "FetchError: 503 Service Unavailable https://news.google.com/rss/search?q=%28fenntarthat%C3%B3+OR+z%C3%B6ld+OR+kl%C3%ADma+OR+k%C3%B6r"
+    "error": null
    },
    "EU-Startups funding": {
     "ok": true,
@@ -2390,9 +2650,9 @@
     "error": null
    },
    "Tech.eu": {
-    "ok": true,
-    "count": 20,
-    "error": null
+    "ok": false,
+    "count": 0,
+    "error": "FetchError: 403 Forbidden https://tech.eu/feed/"
    },
    "Sifted": {
     "ok": true,
@@ -2410,9 +2670,9 @@
     "error": null
    },
    "Green Queen": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 403 Forbidden https://www.greenqueen.com.hk/feed/"
+    "ok": true,
+    "count": 20,
+    "error": null
    },
    "BBJ": {
     "ok": true,
@@ -2424,11 +2684,6 @@
     "count": 20,
     "error": null
    },
-   "ReliefWeb": {
-    "ok": false,
-    "count": 0,
-    "error": "ParseError: no element found: line 1, column 0"
-   },
    "EU tenders (TED)": {
     "ok": true,
     "count": 13,
@@ -2438,13 +2693,18 @@
     "ok": true,
     "count": 20,
     "error": null
+   },
+   "ReliefWeb": {
+    "ok": true,
+    "count": 3,
+    "error": null
    }
   }
  },
  "tidy": {
-  "merged": 18,
-  "stale": 0,
-  "nameless": 5
+  "merged": 147,
+  "stale": 42,
+  "nameless": 14
  },
  "countries": {
   "AL": "Albania",
