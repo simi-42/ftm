@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-29T12:42:35+00:00",
- "duration_s": 136,
+ "updated": "2026-12-29T22:17:49+00:00",
+ "duration_s": 177,
  "full": false,
  "counts": {
-  "open": 4198,
-  "new_today": 33,
-  "hu_yes": 124,
+  "open": 3924,
+  "new_today": 82,
+  "hu_yes": 110,
   "alerts": 0,
-  "closed_recent": 1293
+  "closed_recent": 1619
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 282,
+   "count": 275,
    "error": null,
    "note": null,
    "impact": false,
@@ -271,7 +271,7 @@
    "search": false,
    "adapter": "himalayas",
    "ok": true,
-   "count": 41,
+   "count": 43,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 15,
+   "count": 16,
    "error": null,
    "note": null,
    "impact": false,
@@ -343,7 +343,7 @@
    "search": false,
    "adapter": "rss",
    "ok": true,
-   "count": 6,
+   "count": 5,
    "error": null,
    "note": null,
    "impact": false,
@@ -577,7 +577,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 30,
+   "count": 32,
    "error": null,
    "note": "Moved to talent.seedcamp.com",
    "impact": false,
@@ -595,13 +595,13 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 32,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://jobs.pointnine.com/jobs?q=designer",
    "closed": false,
-   "why": "ok",
+   "why": "no_match",
    "via": null
   },
   {
@@ -721,14 +721,14 @@
    "search": false,
    "adapter": "generic",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null,
    "note": null,
    "impact": true,
    "direct": "https://veganjobs.com/remote-vegan-jobs/",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "no_match",
+   "via": "feed"
   },
   {
    "id": "4dayweek",
@@ -739,14 +739,14 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 40,
+   "count": 41,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://4dayweek.io/remote-jobs/design",
    "closed": false,
    "why": "ok",
-   "via": "page links"
+   "via": "feed + page links"
   },
   {
    "id": "remoteclimate",
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2092 pages, 8 design, 8 opened"
+   "via": "sitemap: 2114 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -2172,44 +2172,44 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-28T14:30:04.376014+00:00",
+  "generated_at": "2026-12-29T14:30:03.530016+00:00",
   "ok": true,
   "read": "2026-12-29",
-  "jobs": 5205,
-  "rows": 75237,
-  "seconds": 70,
+  "jobs": 4733,
+  "rows": 71905,
+  "seconds": 36,
   "sources": [
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "eures": 530,
+   "eures": 536,
    "ashby": 517,
-   "builtin": 486,
-   "workday": 453,
-   "smartrecruiters": 380,
-   "greenhouse": 321,
-   "successfactors": 316,
-   "teamtailor": 314,
+   "workday": 459,
+   "smartrecruiters": 379,
+   "greenhouse": 320,
+   "successfactors": 319,
+   "teamtailor": 318,
    "workable": 202,
-   "oracle": 140,
-   "wellfound": 132,
-   "zoho_recruit": 108,
-   "lever": 100,
+   "oracle": 141,
+   "wellfound": 133,
+   "zoho_recruit": 106,
+   "lever": 99,
    "recruitee": 98,
    "phenom": 89,
-   "bamboohr": 80,
+   "bamboohr": 79,
    "manatal": 77,
    "personio": 76,
-   "breezy": 73,
-   "jazzhr": 48,
-   "join_com": 46,
-   "pinpoint": 44,
+   "breezy": 74,
+   "jazzhr": 50,
+   "join_com": 47,
+   "pinpoint": 46,
    "eightfold": 40,
    "gem": 36,
-   "avature": 33
+   "avature": 31,
+   "career_site": 28
   },
-  "covered_boards": 72015,
+  "covered_boards": 72009,
   "skipped_boards": 280,
   "on": true
  },
@@ -2266,6 +2266,11 @@
     "key": "teamtailor:tt",
     "company": "Oda",
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
+   },
+   {
+    "key": "greenhouse:mojio",
+    "company": "Mojio",
+    "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/mojio/jobs"
    },
    {
     "key": "greenhouse:piclo",
@@ -2442,8 +2447,8 @@
   }
  },
  "tidy": {
-  "merged": 18,
-  "stale": 0,
+  "merged": 145,
+  "stale": 45,
   "nameless": 3
  },
  "countries": {
