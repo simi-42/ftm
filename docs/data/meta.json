@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-30T22:13:40+00:00",
- "duration_s": 173,
+ "updated": "2026-12-31T12:28:34+00:00",
+ "duration_s": 218,
  "full": false,
  "counts": {
-  "open": 3935,
-  "new_today": 46,
-  "hu_yes": 110,
+  "open": 3997,
+  "new_today": 24,
+  "hu_yes": 111,
   "alerts": 0,
-  "closed_recent": 1518
+  "closed_recent": 1281
  },
  "sources": [
   {
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 20,
+   "count": 23,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 16,
+   "count": 18,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 22,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 153,
+   "count": 160,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 39,
+   "count": 40,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2096 pages, 8 design, 8 opened"
+   "via": "sitemap: 2088 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -1231,7 +1231,7 @@
    "impact": true,
    "direct": "https://www.humanrightscareers.com/jobs/",
    "closed": false,
-   "why": "unclear",
+   "why": "no_match",
    "via": "feed"
   },
   {
@@ -1333,14 +1333,14 @@
    "search": true,
    "adapter": "sitemap",
    "ok": true,
-   "count": 10,
+   "count": 11,
    "error": null,
    "note": "Read through its job sitemap (design roles only)",
    "impact": true,
    "direct": "https://www.escapethecity.org/search/jobs",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 8836 pages, 20 design, 20 opened"
+   "via": "sitemap: 8918 pages, 23 design, 23 opened"
   },
   {
    "id": "socialenterpriseuk",
@@ -2214,9 +2214,14 @@
   "on": true
  },
  "boards": {
-  "tracked": 317,
+  "tracked": 319,
   "ok": 305,
   "failed": [
+   {
+    "key": "generic:https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs",
+    "company": "Good On You",
+    "error": "FetchError: 429 Too Many Requests https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs"
+   },
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
     "company": "Vinted",
@@ -2283,7 +2288,7 @@
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/doccla/jobs"
    }
   ],
-  "discovered": 64
+  "discovered": 66
  },
  "portfolios": {
   "funds_read": 24,
@@ -2297,21 +2302,21 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
-  "boards_found": 0,
-  "jobs": 0,
+  "queries": 57,
+  "results": 210,
+  "boards_found": 1,
+  "jobs": 71,
   "errors": 0
  },
  "leads": {
-  "funding": 24,
+  "funding": 26,
   "gigs": 39,
-  "dates_checked": 1,
+  "dates_checked": 2,
   "old_stories_dropped": 0,
   "sources": {
    "Google News (en): Supply-chain transparency": {
     "ok": true,
-    "count": 1,
+    "count": 2,
     "error": null
    },
    "Google News (en): Worker rights": {
@@ -2321,27 +2326,27 @@
    },
    "Google News (en): Fashion & textiles": {
     "ok": true,
-    "count": 1,
+    "count": 3,
     "error": null
    },
    "Google News (en): Fair trade & sourcing": {
     "ok": true,
-    "count": 2,
+    "count": 3,
     "error": null
    },
    "Google News (en): Repair, resale & rental": {
     "ok": true,
-    "count": 8,
+    "count": 11,
     "error": null
    },
    "Google News (en): Recycling & waste": {
     "ok": true,
-    "count": 4,
+    "count": 3,
     "error": null
    },
    "Google News (en): Digital minimalism": {
     "ok": true,
-    "count": 6,
+    "count": 7,
     "error": null
    },
    "Google News (en): Mobility": {
@@ -2351,37 +2356,37 @@
    },
    "Google News (en): NGO & civic platforms": {
     "ok": true,
-    "count": 13,
+    "count": 11,
     "error": null
    },
    "Google News (en): Food & alt protein": {
     "ok": true,
-    "count": 2,
+    "count": 1,
     "error": null
    },
    "Google News (en): Climate & nature": {
     "ok": true,
-    "count": 7,
+    "count": 8,
     "error": null
    },
    "Google News (en): Impact & social": {
     "ok": true,
-    "count": 1,
+    "count": 0,
     "error": null
    },
    "Google News (en): (Hungarian OR Budapest) startup (raises ": {
     "ok": true,
-    "count": 7,
+    "count": 2,
     "error": null
    },
    "Google News (en): (CEE OR \"Central Europe\" OR Poland OR Cz": {
     "ok": true,
-    "count": 0,
+    "count": 1,
     "error": null
    },
    "Google News (hu): startup (befektetés OR tőkebevonás OR mi": {
     "ok": true,
-    "count": 5,
+    "count": 9,
     "error": null
    },
    "Google News (hu): Climate & nature": {
@@ -2395,9 +2400,9 @@
     "error": null
    },
    "Tech.eu": {
-    "ok": true,
-    "count": 20,
-    "error": null
+    "ok": false,
+    "count": 0,
+    "error": "FetchError: 403 Forbidden https://tech.eu/feed/"
    },
    "Sifted": {
     "ok": true,
@@ -2415,9 +2420,9 @@
     "error": null
    },
    "Green Queen": {
-    "ok": false,
-    "count": 0,
-    "error": "FetchError: 403 Forbidden https://www.greenqueen.com.hk/feed/"
+    "ok": true,
+    "count": 20,
+    "error": null
    },
    "BBJ": {
     "ok": true,
@@ -2429,14 +2434,14 @@
     "count": 20,
     "error": null
    },
-   "ReliefWeb": {
-    "ok": false,
-    "count": 0,
-    "error": "ParseError: no element found: line 1, column 0"
-   },
    "Design Gigs for Good": {
     "ok": true,
     "count": 20,
+    "error": null
+   },
+   "ReliefWeb": {
+    "ok": true,
+    "count": 3,
     "error": null
    },
    "EU tenders (TED)": {
@@ -2447,9 +2452,9 @@
   }
  },
  "tidy": {
-  "merged": 148,
-  "stale": 46,
-  "nameless": 3
+  "merged": 19,
+  "stale": 0,
+  "nameless": 27
  },
  "countries": {
   "AL": "Albania",
