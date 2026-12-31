@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31T12:28:34+00:00",
- "duration_s": 218,
+ "updated": "2026-12-31T21:57:40+00:00",
+ "duration_s": 241,
  "full": false,
  "counts": {
-  "open": 3997,
-  "new_today": 24,
-  "hu_yes": 111,
+  "open": 3952,
+  "new_today": 48,
+  "hu_yes": 109,
   "alerts": 0,
-  "closed_recent": 1281
+  "closed_recent": 1352
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 273,
+   "count": 274,
    "error": null,
    "note": null,
    "impact": false,
@@ -253,13 +253,13 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null,
    "note": null,
    "impact": false,
    "direct": "https://remoteok.com/api",
    "closed": false,
-   "why": "no_match",
+   "why": "ok",
    "via": null
   },
   {
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 23,
+   "count": 21,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 18,
+   "count": 19,
    "error": null,
    "note": null,
    "impact": false,
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 20,
+   "count": 22,
    "error": null,
    "note": null,
    "impact": false,
@@ -433,7 +433,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 32,
+   "count": 34,
    "error": null,
    "note": null,
    "impact": false,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 40,
+   "count": 43,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2088 pages, 8 design, 8 opened"
+   "via": "sitemap: 2040 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -900,15 +900,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 403 Forbidden https://www.devex.com/jobs/search?query=designer",
    "note": null,
    "impact": true,
    "direct": "https://www.devex.com/jobs/search?query=product%20designer",
    "closed": false,
    "why": "blocked",
-   "via": "page"
+   "via": null
   },
   {
    "id": "developmentaid",
@@ -2172,42 +2172,42 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-30T14:30:03.851109+00:00",
+  "generated_at": "2026-12-31T14:30:04.556360+00:00",
   "ok": true,
-  "read": "2026-12-30",
-  "jobs": 4730,
-  "rows": 71773,
-  "seconds": 31,
+  "read": "2026-12-31",
+  "jobs": 4716,
+  "rows": 71498,
+  "seconds": 43,
   "sources": [
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "eures": 530,
-   "ashby": 517,
-   "workday": 457,
-   "smartrecruiters": 380,
-   "teamtailor": 321,
-   "successfactors": 320,
-   "greenhouse": 319,
-   "workable": 199,
-   "oracle": 141,
-   "wellfound": 135,
+   "eures": 536,
+   "ashby": 520,
+   "workday": 447,
+   "smartrecruiters": 378,
+   "greenhouse": 325,
+   "teamtailor": 323,
+   "successfactors": 312,
+   "workable": 196,
+   "oracle": 140,
+   "wellfound": 133,
    "zoho_recruit": 107,
-   "lever": 100,
+   "lever": 99,
    "recruitee": 99,
-   "phenom": 89,
-   "bamboohr": 80,
+   "phenom": 88,
+   "bamboohr": 79,
    "manatal": 76,
-   "personio": 76,
-   "breezy": 74,
-   "jazzhr": 49,
-   "join_com": 47,
+   "personio": 75,
+   "breezy": 75,
+   "jazzhr": 48,
+   "join_com": 46,
    "pinpoint": 46,
-   "eightfold": 39,
+   "eightfold": 37,
    "gem": 36,
-   "avature": 31,
-   "bundesagentur": 28
+   "avature": 30,
+   "career_site": 28
   },
   "covered_boards": 71993,
   "skipped_boards": 280,
@@ -2217,11 +2217,6 @@
   "tracked": 319,
   "ok": 305,
   "failed": [
-   {
-    "key": "generic:https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs",
-    "company": "Good On You",
-    "error": "FetchError: 429 Too Many Requests https://www.linkedin.com/jobs/search?trk=organization_guest_guest_nav_menu_jobs"
-   },
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
     "company": "Vinted",
@@ -2248,6 +2243,11 @@
     "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/grammarly/jobs"
    },
    {
+    "key": "generic:https://nextcloud.com/jobs/",
+    "company": "Nextcloud",
+    "error": "FetchError: URLError https://nextcloud.com/jobs/"
+   },
+   {
     "key": "ashby:deel",
     "company": "Deel",
     "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/deel?includeCompensation=true"
@@ -2271,6 +2271,11 @@
     "key": "teamtailor:tt",
     "company": "Oda",
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
+   },
+   {
+    "key": "generic:https://linistry.com/about-us/career/",
+    "company": "Linistry",
+    "error": "FetchError: URLError https://linistry.com/about-us/career/"
    },
    {
     "key": "greenhouse:mojio",
@@ -2302,10 +2307,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 57,
-  "results": 210,
-  "boards_found": 1,
-  "jobs": 71,
+  "queries": 0,
+  "results": 0,
+  "boards_found": 0,
+  "jobs": 0,
   "errors": 0
  },
  "leads": {
@@ -2452,9 +2457,9 @@
   }
  },
  "tidy": {
-  "merged": 19,
-  "stale": 0,
-  "nameless": 27
+  "merged": 146,
+  "stale": 47,
+  "nameless": 4
  },
  "countries": {
   "AL": "Albania",
