@@ -1,13 +1,13 @@
 {
- "updated": "2027-01-01T12:56:15+00:00",
- "duration_s": 169,
+ "updated": "2027-01-01T22:22:40+00:00",
+ "duration_s": 246,
  "full": false,
  "counts": {
-  "open": 3995,
-  "new_today": 7,
-  "hu_yes": 107,
+  "open": 3919,
+  "new_today": 15,
+  "hu_yes": 106,
   "alerts": 0,
-  "closed_recent": 1204
+  "closed_recent": 1288
  },
  "sources": [
   {
@@ -19,7 +19,7 @@
    "search": false,
    "adapter": "hiddenjobs",
    "ok": true,
-   "count": 274,
+   "count": 285,
    "error": null,
    "note": null,
    "impact": false,
@@ -253,7 +253,7 @@
    "search": false,
    "adapter": "remoteok",
    "ok": true,
-   "count": 1,
+   "count": 2,
    "error": null,
    "note": null,
    "impact": false,
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 23,
+   "count": 21,
    "error": null,
    "note": null,
    "impact": false,
@@ -307,7 +307,7 @@
    "search": false,
    "adapter": "jobicy",
    "ok": true,
-   "count": 19,
+   "count": 17,
    "error": null,
    "note": null,
    "impact": false,
@@ -342,14 +342,14 @@
    "enabled": true,
    "search": false,
    "adapter": "rss",
-   "ok": true,
-   "count": 5,
-   "error": null,
+   "ok": false,
+   "count": 0,
+   "error": "FetchError: 403 Forbidden https://jobspresso.co/?feed=job_feed&search_keywords=designer",
    "note": null,
    "impact": false,
    "direct": "https://jobspresso.co/?feed=job_feed&search_keywords=designer",
    "closed": false,
-   "why": "ok",
+   "why": "blocked",
    "via": null
   },
   {
@@ -415,7 +415,7 @@
    "search": false,
    "adapter": "getro",
    "ok": true,
-   "count": 22,
+   "count": 20,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 161,
+   "count": 137,
    "error": null,
    "note": null,
    "impact": true,
@@ -727,8 +727,8 @@
    "impact": true,
    "direct": "https://veganjobs.com/remote-vegan-jobs/",
    "closed": false,
-   "why": "no_match",
-   "via": "feed"
+   "why": "blocked",
+   "via": "page"
   },
   {
    "id": "4dayweek",
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2013 pages, 8 design, 8 opened"
+   "via": "sitemap: 1947 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -900,15 +900,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 403 Forbidden https://www.devex.com/jobs/search?query=designer",
    "note": null,
    "impact": true,
    "direct": "https://www.devex.com/jobs/search?query=product%20designer",
    "closed": false,
    "why": "blocked",
-   "via": "page"
+   "via": null
   },
   {
    "id": "developmentaid",
@@ -936,15 +936,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 403 Forbidden https://unjobs.org/search/designer",
    "note": null,
    "impact": true,
    "direct": "https://unjobs.org/search/designer",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "devnetjobs",
@@ -990,15 +990,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 403 Forbidden https://climate.jobs/",
    "note": null,
    "impact": true,
    "direct": "https://climate.jobs/",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "conservationcareers",
@@ -1062,15 +1062,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 403 Forbidden https://nextbillion.net/jobs/",
    "note": null,
    "impact": true,
    "direct": "https://nextbillion.net/jobs/",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "impactinvestingcareers",
@@ -1494,15 +1494,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: 403 Forbidden https://greenjobs.net/",
    "note": null,
    "impact": true,
    "direct": "https://greenjobs.net/",
    "closed": false,
-   "why": "no_match",
-   "via": "page"
+   "why": "blocked",
+   "via": null
   },
   {
    "id": "impactopportunity",
@@ -1836,15 +1836,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "error": null,
+   "error": "FetchError: URLError https://allas.dmu.gov.hu/DataCenter/Registration/JobAdvertisements/allasok",
    "note": null,
    "impact": false,
    "direct": "https://allas.dmu.gov.hu/DataCenter/Registration/JobAdvertisements/allasok",
    "closed": false,
-   "why": "needs_js",
-   "via": "js:page"
+   "why": "error",
+   "via": null
   },
   {
    "id": "idomsoft",
@@ -1854,15 +1854,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": true,
-   "count": 1,
-   "error": null,
+   "ok": false,
+   "count": 0,
+   "error": "FetchError: URLError https://career.idomsoft.hu/jobs/budapest/",
    "note": null,
    "impact": false,
    "direct": "https://career.idomsoft.hu/jobs/budapest/",
    "closed": false,
-   "why": "ok",
-   "via": "page links"
+   "why": "error",
+   "via": null
   },
   {
    "id": "greenpeace-ly64",
@@ -2172,41 +2172,41 @@
   }
  ],
  "stapply": {
-  "generated_at": "2026-12-31T14:30:04.556360+00:00",
+  "generated_at": "2027-01-01T14:30:04.327916+00:00",
   "ok": true,
-  "read": "2026-12-31",
-  "jobs": 4716,
-  "rows": 71498,
-  "seconds": 43,
+  "read": "2027-01-01",
+  "jobs": 4669,
+  "rows": 70683,
+  "seconds": 26,
   "sources": [
    "wwr",
    "ycjobs"
   ],
   "by_source": {
-   "eures": 536,
+   "eures": 528,
    "ashby": 520,
-   "workday": 447,
-   "smartrecruiters": 378,
+   "workday": 442,
+   "smartrecruiters": 374,
    "greenhouse": 325,
    "teamtailor": 323,
-   "successfactors": 312,
-   "workable": 196,
+   "successfactors": 294,
+   "workable": 197,
    "oracle": 140,
-   "wellfound": 133,
+   "wellfound": 129,
    "zoho_recruit": 107,
    "lever": 99,
    "recruitee": 99,
    "phenom": 88,
    "bamboohr": 79,
    "manatal": 76,
+   "breezy": 76,
    "personio": 75,
-   "breezy": 75,
    "jazzhr": 48,
    "join_com": 46,
-   "pinpoint": 46,
-   "eightfold": 37,
+   "pinpoint": 45,
+   "eightfold": 36,
    "gem": 36,
-   "avature": 30,
+   "avature": 31,
    "career_site": 28
   },
   "covered_boards": 71993,
@@ -2215,7 +2215,7 @@
  },
  "boards": {
   "tracked": 320,
-  "ok": 307,
+  "ok": 297,
   "failed": [
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
@@ -2223,9 +2223,39 @@
     "error": "FetchError: 403 Forbidden https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web"
    },
    {
+    "key": "generic:https://zerowasteeurope.eu/join-us/donate/",
+    "company": "Zero Waste Europe",
+    "error": "FetchError: 403 Forbidden https://zerowasteeurope.eu/join-us/donate/"
+   },
+   {
+    "key": "generic:https://niok.hu/karrier/",
+    "company": "NIOK",
+    "error": "FetchError: 403 Forbidden https://niok.hu/karrier/"
+   },
+   {
+    "key": "generic:https://tudatosvasarlo.hu/karrier-dolgozz-velunk/",
+    "company": "Tudatos Vásárlók Egyesülete",
+    "error": "FetchError: URLError https://tudatosvasarlo.hu/karrier-dolgozz-velunk/"
+   },
+   {
     "key": "greenhouse-eu:orbisk",
     "company": "Orbisk",
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/orbisk/jobs"
+   },
+   {
+    "key": "generic:https://cascale.org/about-us/careers/",
+    "company": "Better Buying Institute",
+    "error": "FetchError: RemoteDisconnected https://cascale.org/about-us/careers/"
+   },
+   {
+    "key": "generic:https://wwf.hu/karrier/",
+    "company": "WWF Hungary",
+    "error": "FetchError: 403 Forbidden https://wwf.hu/karrier/"
+   },
+   {
+    "key": "generic:https://ultinous.com/careers/",
+    "company": "Ultinous",
+    "error": "FetchError: 403 Forbidden https://ultinous.com/careers/"
    },
    {
     "key": "ashby:raycast",
@@ -2268,6 +2298,31 @@
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
    },
    {
+    "key": "generic:https://soler.hu/karrier/",
+    "company": "Soler (iOkos)",
+    "error": "FetchError: 403 Forbidden https://soler.hu/karrier/"
+   },
+   {
+    "key": "generic:https://smartcharging.hu/karrier/",
+    "company": "Smart Charging Kft.",
+    "error": "FetchError: 403 Forbidden https://smartcharging.hu/karrier/"
+   },
+   {
+    "key": "generic:https://bcsdh.hu/en/member-news/joint-effort-in-the-business-sphere-to-support-the-proportional-composition-of-leading-bodies-and-the-participation-of-women/",
+    "company": "Compocity",
+    "error": "FetchError: URLError https://bcsdh.hu/en/member-news/joint-effort-in-the-business-sphere-to-support-the-proportional-composition-of-"
+   },
+   {
+    "key": "generic:https://linistry.com/about-us/career/",
+    "company": "Linistry",
+    "error": "FetchError: 403 Forbidden https://linistry.com/about-us/career/"
+   },
+   {
+    "key": "generic:https://www.prnewswire.com/news-releases/financial-services-latest-news/joint-ventures-list/",
+    "company": "Prnewswire",
+    "error": "FetchError: 403 Forbidden https://www.prnewswire.com/news-releases/financial-services-latest-news/joint-ventures-list/"
+   },
+   {
     "key": "greenhouse:mojio",
     "company": "Mojio",
     "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/mojio/jobs"
@@ -2297,10 +2352,10 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 21,
-  "results": 113,
+  "queries": 0,
+  "results": 0,
   "boards_found": 0,
-  "jobs": 27,
+  "jobs": 0,
   "errors": 0
  },
  "leads": {
@@ -2447,9 +2502,9 @@
   }
  },
  "tidy": {
-  "merged": 15,
-  "stale": 1,
-  "nameless": 13
+  "merged": 147,
+  "stale": 49,
+  "nameless": 5
  },
  "countries": {
   "AL": "Albania",
