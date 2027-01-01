@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31T21:57:40+00:00",
- "duration_s": 241,
+ "updated": "2027-01-01T12:56:15+00:00",
+ "duration_s": 169,
  "full": false,
  "counts": {
-  "open": 3952,
-  "new_today": 48,
-  "hu_yes": 109,
+  "open": 3995,
+  "new_today": 7,
+  "hu_yes": 107,
   "alerts": 0,
-  "closed_recent": 1352
+  "closed_recent": 1204
  },
  "sources": [
   {
@@ -289,7 +289,7 @@
    "search": false,
    "adapter": "arbeitnow",
    "ok": true,
-   "count": 21,
+   "count": 23,
    "error": null,
    "note": null,
    "impact": false,
@@ -703,7 +703,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 160,
+   "count": 161,
    "error": null,
    "note": null,
    "impact": true,
@@ -739,7 +739,7 @@
    "search": true,
    "adapter": "generic",
    "ok": true,
-   "count": 43,
+   "count": 44,
    "error": null,
    "note": null,
    "impact": false,
@@ -836,7 +836,7 @@
    "direct": "https://www.idealist.org/en/jobs?q=product%20designer&locationType=REMOTE",
    "closed": false,
    "why": "ok",
-   "via": "sitemap: 2040 pages, 8 design, 8 opened"
+   "via": "sitemap: 2013 pages, 8 design, 8 opened"
   },
   {
    "id": "impactroles",
@@ -900,15 +900,15 @@
    "enabled": true,
    "search": true,
    "adapter": "generic",
-   "ok": false,
+   "ok": true,
    "count": 0,
-   "error": "FetchError: 403 Forbidden https://www.devex.com/jobs/search?query=designer",
+   "error": null,
    "note": null,
    "impact": true,
    "direct": "https://www.devex.com/jobs/search?query=product%20designer",
    "closed": false,
    "why": "blocked",
-   "via": null
+   "via": "page"
   },
   {
    "id": "developmentaid",
@@ -2214,8 +2214,8 @@
   "on": true
  },
  "boards": {
-  "tracked": 319,
-  "ok": 305,
+  "tracked": 320,
+  "ok": 307,
   "failed": [
    {
     "key": "generic:https://careers.vinted.com/?gh_src=xo3s2xe2teu&amp;utm_source=vinted&amp;utm_medium=web",
@@ -2243,11 +2243,6 @@
     "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/grammarly/jobs"
    },
    {
-    "key": "generic:https://nextcloud.com/jobs/",
-    "company": "Nextcloud",
-    "error": "FetchError: URLError https://nextcloud.com/jobs/"
-   },
-   {
     "key": "ashby:deel",
     "company": "Deel",
     "error": "FetchError: 404 Not Found https://api.ashbyhq.com/posting-api/job-board/deel?includeCompensation=true"
@@ -2273,11 +2268,6 @@
     "error": "FetchError: 404 Not Found https://tt.teamtailor.com/jobs.rss"
    },
    {
-    "key": "generic:https://linistry.com/about-us/career/",
-    "company": "Linistry",
-    "error": "FetchError: URLError https://linistry.com/about-us/career/"
-   },
-   {
     "key": "greenhouse:mojio",
     "company": "Mojio",
     "error": "FetchError: 404 Not Found https://boards-api.greenhouse.io/v1/boards/mojio/jobs"
@@ -2293,7 +2283,7 @@
     "error": "FetchError: URLError https://boards-api.eu.greenhouse.io/v1/boards/doccla/jobs"
    }
   ],
-  "discovered": 66
+  "discovered": 67
  },
  "portfolios": {
   "funds_read": 24,
@@ -2307,21 +2297,21 @@
  },
  "search": {
   "provider": "serper",
-  "queries": 0,
-  "results": 0,
+  "queries": 21,
+  "results": 113,
   "boards_found": 0,
-  "jobs": 0,
+  "jobs": 27,
   "errors": 0
  },
  "leads": {
-  "funding": 26,
-  "gigs": 39,
-  "dates_checked": 2,
+  "funding": 27,
+  "gigs": 37,
+  "dates_checked": 1,
   "old_stories_dropped": 0,
   "sources": {
    "Google News (en): Supply-chain transparency": {
     "ok": true,
-    "count": 2,
+    "count": 1,
     "error": null
    },
    "Google News (en): Worker rights": {
@@ -2341,37 +2331,37 @@
    },
    "Google News (en): Repair, resale & rental": {
     "ok": true,
-    "count": 11,
+    "count": 12,
     "error": null
    },
    "Google News (en): Recycling & waste": {
     "ok": true,
-    "count": 3,
+    "count": 2,
     "error": null
    },
    "Google News (en): Digital minimalism": {
     "ok": true,
-    "count": 7,
+    "count": 6,
     "error": null
    },
    "Google News (en): Mobility": {
     "ok": true,
-    "count": 1,
+    "count": 0,
     "error": null
    },
    "Google News (en): NGO & civic platforms": {
     "ok": true,
-    "count": 11,
+    "count": 15,
     "error": null
    },
    "Google News (en): Food & alt protein": {
     "ok": true,
-    "count": 1,
+    "count": 2,
     "error": null
    },
    "Google News (en): Climate & nature": {
     "ok": true,
-    "count": 8,
+    "count": 7,
     "error": null
    },
    "Google News (en): Impact & social": {
@@ -2381,17 +2371,17 @@
    },
    "Google News (en): (Hungarian OR Budapest) startup (raises ": {
     "ok": true,
-    "count": 2,
+    "count": 3,
     "error": null
    },
    "Google News (en): (CEE OR \"Central Europe\" OR Poland OR Cz": {
     "ok": true,
-    "count": 1,
+    "count": 2,
     "error": null
    },
    "Google News (hu): startup (befektetés OR tőkebevonás OR mi": {
     "ok": true,
-    "count": 9,
+    "count": 12,
     "error": null
    },
    "Google News (hu): Climate & nature": {
@@ -2439,27 +2429,27 @@
     "count": 20,
     "error": null
    },
-   "Design Gigs for Good": {
-    "ok": true,
-    "count": 20,
-    "error": null
-   },
    "ReliefWeb": {
     "ok": true,
-    "count": 3,
+    "count": 2,
     "error": null
    },
    "EU tenders (TED)": {
     "ok": true,
     "count": 13,
     "error": null
+   },
+   "Design Gigs for Good": {
+    "ok": true,
+    "count": 20,
+    "error": null
    }
   }
  },
  "tidy": {
-  "merged": 146,
-  "stale": 47,
-  "nameless": 4
+  "merged": 15,
+  "stale": 1,
+  "nameless": 13
  },
  "countries": {
   "AL": "Albania",
